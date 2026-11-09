@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=AI SWE OS
+GenericName=Engineering roadmap and focus tracker
+Comment=42-week AI engineering roadmap with SQLite progress and a focus timer
+Exec="@PYTHON@" "@ROOT@/app.py" start
+TryExec=@PYTHON@
+Path=@ROOT@
+Icon=@ROOT@/assets/icon.svg
+Terminal=false
+Categories=Development;
+Keywords=ai;roadmap;python;typescript;focus;study;
+StartupWMClass=127.0.0.1.AI-SWE-OS
+Actions=Stop;Status;
+
+[Desktop Action Stop]
+Name=Stop background server
+Exec="@PYTHON@" "@ROOT@/app.py" stop
+
+[Desktop Action Status]
+Name=Show server status
+Exec="@PYTHON@" "@ROOT@/app.py" status

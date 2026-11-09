@@ -1,0 +1,34 @@
+# AI SWE OS
+
+> A 42-week, build-first curriculum for becoming a high-quality software engineer in the AI era: deep Python and TypeScript, real shipped applications, agents and evals, and a computer vision specialization. Ships as a local desktop app with SQLite persistence and a focus mode.
+
+## Start here
+
+- [The plan](PLAN.md): the thesis, operating system, focus protocol, phase gates, mastery checklists, projects and career strategy.
+- [Curriculum index](CURRICULUM.md): all 42 modules, 251 tasks, deliverables and readings in one Markdown file.
+- [Desktop app guide](APP.md): run the SQLite-backed app window, data paths, backup and troubleshooting.
+- [The tracker](index.html): the dependency-free web app; browser storage when no local server is running.
+- [README](README.md): how to run, customize and back up.
+
+## App commands
+
+- `./app.py` — start the local server and open the app window.
+- `./install-app.sh` — add AI SWE OS to the applications menu and desktop.
+- `./uninstall-app.sh` — remove both launchers; progress is untouched.
+- `./app.py stop` — stop the background server.
+- `./app.py status` — show URL, database and last save.
+
+## Core sources
+
+- [Stanford CS146S](https://themodernsoftware.dev): the course this plan is built around.
+- [CS146S assignments](https://github.com/mihail911/modern-software-dev-assignments): the public lab code.
+- [MIT Missing Semester](https://missing.csail.mit.edu/): shell, git, editors and debugging.
+- [Learn Git Branching](https://learngitbranching.js.org/?locale=en_US): the interactive Git course used in week one.
+- [CS231n](https://cs231n.github.io/): computer vision foundations.
+- [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): workflows versus agents.
+
+## Notes
+
+- Progress persists in `.data/ai-swe-os.db` when the desktop app runs; the browser copy is a mirror.
+- All library resources are free unless explicitly marked Paid.
+- Focus mode stores sessions, intentions and parked distractions in SQLite.
