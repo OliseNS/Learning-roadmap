@@ -1,5 +1,7 @@
 # AI SWE OS — desktop app
 
+New to the course? Start with [COURSE.md](COURSE.md). This document covers the desktop app only.
+
 The tracker runs as a real desktop app: a **local SQLite server** plus a **dedicated Chrome app window** with no tabs, no URL bar and its own profile. No Electron, no cloud, no account, no npm install.
 
 ```

@@ -1,13 +1,13 @@
 /* ------------------------------------------------------------------
-   The AI SWE Operating System — curriculum metadata
+   AI SWE OS v2.0 — curriculum metadata
    Loaded as a classic script so the site also works from file://
 ------------------------------------------------------------------- */
 window.CURRICULUM = {
   meta: {
-    title: "The AI SWE Operating System",
-    subtitle: "A 42-week build-first path from capable developer to AI-native software engineer, with a six-week computer vision specialization.",
-    version: "1.2.0",
-    weeks: 42,
+    title: "AI SWE OS",
+    subtitle: "A 24-week Python-first path to AI-native engineering, agent harnesses, MCP, computer vision, and AI consulting.",
+    version: "2.0.0",
+    weeks: 24,
     hoursPerWeek: 20
   },
 
@@ -15,79 +15,46 @@ window.CURRICULUM = {
     {
       id: "p0",
       index: "01",
-      name: "Operator",
-      weeks: "Weeks 1–3",
+      name: "Command",
+      weeks: "Weeks 1–6",
       start: 1,
-      end: 3,
+      end: 6,
       color: "#7DD3FC",
-      tagline: "Earn your tools.",
-      promise: "A fast inner loop, a terminal you can script, git you can trust, and the habit of reading real codebases."
+      tagline: "Own Python, build your own agent loop, wire MCP.",
+      promise: "Start shipping raw LLM tool loops in Week 1 while mastering Python internals, async, debugging, custom agent harnesses, and MCP from the wire up."
     },
     {
       id: "p1",
       index: "02",
-      name: "Fluency",
-      weeks: "Weeks 4–10",
-      start: 4,
-      end: 10,
-      color: "#C6F460",
-      tagline: "Make the languages disappear.",
-      promise: "Python and TypeScript deep enough that syntax stops costing you attention — types, async, packaging, runtime boundaries."
+      name: "Vision & Edge",
+      weeks: "Weeks 7–12",
+      start: 7,
+      end: 12,
+      color: "#5EEAD4",
+      tagline: "Teach machines to see — locally, fast, and in real time.",
+      promise: "Turn pixels and camera streams into real-time interactive vision apps (Waink-style gesture/face, home/edge monitors, VLM cascades) running smoothly on local hardware."
     },
     {
       id: "p2",
       index: "03",
-      name: "Builder",
-      weeks: "Weeks 11–17",
-      start: 11,
-      end: 17,
-      color: "#F5B36B",
-      tagline: "Ship software people can use.",
-      promise: "APIs, Postgres, React, auth, tests, CI, deploy and operate — two real applications, production-shaped."
+      name: "Production & AI-Leveraged Full-Stack",
+      weeks: "Weeks 13–18",
+      start: 13,
+      end: 18,
+      color: "#E5A24A",
+      tagline: "Use AI to own web & backend, and make AI systems reliable.",
+      promise: "Use AI deliberately to ship strong FastAPI + Postgres + React/TS apps while mastering evals, retrieval, security/sandboxing, and production observability."
     },
     {
       id: "p3",
       index: "04",
-      name: "AI Engineer",
-      weeks: "Weeks 18–28",
-      start: 18,
-      end: 28,
-      color: "#B7A6FF",
-      tagline: "Rebuild CS146S as a build-first lab.",
-      promise: "LLMs, prompting as experiment, agents, MCP, context engineering, agent management, security, review, app generation, ops."
-    },
-    {
-      id: "p4",
-      index: "05",
-      name: "Production",
-      weeks: "Weeks 29–33",
-      start: 29,
-      end: 33,
-      color: "#F0A6D0",
-      tagline: "Make AI systems boring.",
-      promise: "Evals, retrieval, reliability, performance and platform leverage. The difference between a demo and a product."
-    },
-    {
-      id: "p5",
-      index: "06",
-      name: "Mastery",
-      weeks: "Weeks 34–36",
-      start: 34,
-      end: 36,
-      color: "#F28B82",
-      tagline: "Prove it, then position it.",
-      promise: "A flagship capstone, a public body of work, and the interview loop to convert craft into opportunity."
-    },
-    {
-      id: "p6",
-      index: "07",
-      name: "Vision",
-      weeks: "Weeks 37–42",
-      start: 37,
-      end: 42,
-      color: "#5EEAD4",
-      tagline: "Teach machines to see.",
-      promise: "A computer vision specialization: classical pipelines, deep models, detection, VLMs and production vision — with a shipped capstone."
+      name: "Tony Stark & AI Consulting",
+      weeks: "Weeks 19–24",
+      start: 19,
+      end: 24,
+      color: "#F5B36B",
+      tagline: "Build flagship systems and advise businesses with authority.",
+      promise: "Master multi-agent economics, ship a cross-domain flagship system, learn how to scope & sell practical AI consulting, and launch your upgraded portfolio + credentials."
     }
   ],
 
@@ -96,91 +63,78 @@ window.CURRICULUM = {
       id: "python",
       name: "Python",
       target: 5,
-      blurb: "Idiomatic, typed, async, packaged, profiled. You can read the stdlib and know why it works.",
+      blurb: "Data model, strict typing, asyncio, packaging, tests and profiling — Python you can debug at the seam.",
       levels: [
-        "Writes scripts with reference tabs open.",
-        "Writes functions, classes and tests that others can follow.",
-        "Designs typed packages and async services with clean seams.",
-        "Debugs internals, profiles hot paths, sets team standards.",
-        "Reference-level: contributes tooling, mentors, knows the tradeoffs cold."
+        "Writes scripts with documentation tabs open.",
+        "Writes typed functions, classes and tests that others can follow.",
+        "Designs packages and async services with clean, tested boundaries.",
+        "Debugs runtime internals, profiles hot paths and sets team standards.",
+        "Reference-level: ships tooling and can defend every tradeoff."
       ]
     },
     {
-      id: "typescript",
-      name: "TypeScript",
+      id: "agents",
+      name: "Agents & MCP",
       target: 5,
-      blurb: "Models states so invalid ones do not compile, and validates the runtime edges types cannot reach.",
+      blurb: "Tool schemas, bounded loops, retries, budgets, traces and MCP servers you built from the protocol up.",
       levels: [
-        "Writes JS with annotations and occasional any.",
-        "Uses unions, generics and utility types confidently.",
-        "Designs type-safe APIs, schemas and full-stack contracts.",
-        "Debugs inferred types, ships libraries, knows when not to be clever.",
-        "Reference-level: authors types others depend on, teaches the system."
-      ]
-    },
-    {
-      id: "systems",
-      name: "Systems & Data",
-      target: 4,
-      blurb: "HTTP, Postgres, architecture, performance and operations. You reason about failure, not just features.",
-      levels: [
-        "Knows the request lifecycle and basic SQL.",
-        "Models data, writes migrations, reads logs and stack traces.",
-        "Designs schemas, indexes, transactions and service boundaries.",
-        "Diagnoses production issues from traces, plans and load tests.",
-        "Designs distributed systems and can defend every tradeoff."
-      ]
-    },
-    {
-      id: "ai",
-      name: "AI Engineering",
-      target: 5,
-      blurb: "LLMs, context, agents, MCP, evals, retrieval and guardrails — built, measured and defended.",
-      levels: [
-        "Uses coding assistants and reads about agents.",
-        "Writes prompts, calls APIs and builds small agent loops.",
-        "Ships agents with tools, MCP, context packs and eval suites.",
-        "Designs reliable AI systems with cost, latency and security budgets.",
+        "Uses coding agents and has read about tool calling.",
+        "Calls an LLM API and builds a small tool loop.",
+        "Ships a typed tool registry, bounded harness and MCP server/client.",
+        "Designs reliable multi-step agents with cost, latency and permission budgets.",
         "Sets the quality bar: invents eval methods and agent architectures."
       ]
     },
     {
       id: "vision",
-      name: "Computer Vision",
-      target: 4,
-      blurb: "Pixels to models to products: image pipelines, training, detection, VLMs, evaluation and deployment.",
+      name: "Computer Vision & Edge",
+      target: 5,
+      blurb: "Pixels to real-time products: OpenCV, PyTorch, YOLO, MediaPipe, VLMs, ONNX and honest FPS/latency budgets.",
       levels: [
-        "Uses pretrained models and OpenCV recipes with documentation open.",
-        "Trains and evaluates a classifier or detector on a clean, documented dataset.",
-        "Owns the full pipeline: data, metrics, failure analysis and deployment.",
-        "Designs vision systems with drift, latency, cost and privacy budgets; knows the literature.",
-        "Reference-level: contributes methods, datasets or infrastructure others build on."
+        "Runs OpenCV and pretrained-model recipes with docs open.",
+        "Trains and evaluates a classifier or detector on a clean dataset.",
+        "Owns a real-time pipeline: data, metrics, latency and failure analysis.",
+        "Designs local vision systems with drift, privacy, power and cost budgets.",
+        "Reference-level: contributes methods, datasets or edge infrastructure."
       ]
     },
     {
-      id: "shipping",
-      name: "Shipping & Quality",
+      id: "fullstack",
+      name: "AI-Leveraged Full-Stack",
       target: 4,
-      blurb: "Tests, CI, security, deploys, rollbacks. You can put software in front of strangers and keep it alive.",
+      blurb: "Spec-first delegation of FastAPI, Postgres, React/TS and streaming UIs — then auditing contracts, state and queries yourself.",
       levels: [
-        "Commits and pushes; tests when reminded.",
-        "Writes tests, uses branches and reads CI output.",
-        "Owns pipelines, threat models, deploys and rollbacks.",
-        "Sets review and release standards; incident commander.",
-        "Builds the platform other teams ship on."
+        "Can read a React app and a FastAPI route without panic.",
+        "Ships a small CRUD app with auth and a typed API boundary.",
+        "Directs AI to build features from contracts, then reviews state, SQL and UX.",
+        "Debugs streaming, auth and data-integrity failures in production-shaped apps.",
+        "Sets the architecture and review bar for a full-stack AI product."
       ]
     },
     {
-      id: "judgment",
-      name: "Judgment & Comms",
-      target: 4,
-      blurb: "Specs, design docs, tradeoffs, writing, review. The multiplier on every technical skill.",
+      id: "production",
+      name: "Production & Reliability",
+      target: 5,
+      blurb: "Evals, observability, security, sandboxing, cost budgets and deploys that fail safely.",
       levels: [
-        "Explains code informally; docs are an afterthought.",
-        "Writes clear PRs, READMEs and bug reports.",
-        "Writes specs, ADRs and reviews that change decisions.",
-        "Frames ambiguous problems; aligns a team on a plan.",
-        "Sets technical direction; trusted voice inside and outside the company."
+        "Writes tests and reads CI output when reminded.",
+        "Adds structured logs, metrics and a regression test for each bug.",
+        "Ships an eval suite, threat model and observable deploy.",
+        "Diagnoses incidents from traces, budgets and eval deltas.",
+        "Builds the platform and standards other teams ship on."
+      ]
+    },
+    {
+      id: "consulting",
+      name: "Consulting & Judgment",
+      target: 4,
+      blurb: "Workflow discovery, ROI math, build-vs-buy, scoping, client memos and the courage to say no to AI.",
+      levels: [
+        "Explains technical work informally; docs are an afterthought.",
+        "Writes clear memos, estimates and scoped proposals.",
+        "Audits a workflow, quantifies ROI and defends an architecture choice.",
+        "Runs discovery, prices risk and aligns non-technical stakeholders.",
+        "Trusted advisor: sets strategy and earns repeat business."
       ]
     }
   ],
@@ -188,285 +142,358 @@ window.CURRICULUM = {
   modules: [],
 
   habits: [
-    { id: "deep", name: "Deep work", detail: "90 minutes, one task, no tab hoarding" },
-    { id: "read", name: "Read", detail: "30 minutes of source, docs or a paper" },
-    { id: "build", name: "Commit", detail: "Ship one meaningful commit to a real repo" },
-    { id: "log", name: "Log", detail: "Three lines: what changed, what confused you, next" },
-    { id: "review", name: "Review", detail: "Read one diff or PR with intent" }
+    { id: "deep", name: "Deep work", detail: "90 minutes, one task, one tab, phone away" },
+    { id: "spec", name: "Spec before prompt", detail: "Contract, schema or acceptance checks written first" },
+    { id: "ship", name: "Ship a commit", detail: "One meaningful commit to a real repo every day" },
+    { id: "verify", name: "Verify/trace one thing", detail: "Follow one path end-to-end and explain it plainly" },
+    { id: "log", name: "3-line log", detail: "What changed, what confused you, what is next" }
   ],
 
   projects: [
     {
       id: "pr1",
-      name: "Ledger",
-      tag: "Python · CLI · SQLite",
+      name: "Jarvis Core",
+      tag: "Python · Agent Loop · MCP",
       after: "m06",
-      summary: "A typed, packaged command-line expense tracker with real persistence, tests and CI.",
-      why: "Proves language fluency: data modeling, typing, tests, packaging, CLI ergonomics.",
-      proof: "Installable with one command. README with architecture, examples and a demo GIF.",
+      summary: "From-scratch Python agent harness plus a custom MCP server/client, installable with uv tool install.",
+      why: "Proves you understand the machinery behind every agent product: schemas, loops, budgets, traces and protocol boundaries.",
+      proof: "A clean-machine install, a trace viewer, failure drills in CI, and a 3-minute demo of a real multi-step task.",
+      architecture: "A standalone Python package (`jarvis_core`) with four clean seams: (1) a typed Tool Registry that reflects Pydantic models into strict JSON schemas, (2) an explicit ReAct/tool loop enforcing max steps, token/cost caps, timeouts, and exponential backoff, (3) an MCP client + custom MCP server speaking JSON-RPC 2.0 over stdio and Streamable HTTP, and (4) an append-only JSONL trajectory logger + CLI replay viewer.",
+      milestones: [
+        "1. Spec & Core Loop (W01–W03): Raw provider API wrapper, Pydantic tool schemas, async runner with timeouts and cancellation.",
+        "2. Harness & Budgets (W04): Step/token/dollar budgets, context compaction when history grows, and structured JSONL trace logging.",
+        "3. MCP Wiring (W05): Build your own Python MCP server exposing 3 real tools + connect your harness as an MCP client.",
+        "4. Hardening & Ship (W06): Failure-drill tests (tool crash, bad args, timeout, budget hit), CI, `uv tool install`, and 3-min demo."
+      ],
+      byobNote: "Point the harness at your own side project: expose one of its real actions as a typed tool or MCP server, and use that as the demo workload.",
+      byobIdeas: [
+        "Upgrade `huh` or build a personal home/file/git operator harness that runs real local workflows via MCP.",
+        "Build a code-audit or repo-triage agent that inspects one of your own GitHub repos and files structured reports."
+      ],
+      stretch: [
+        "Add a live replay/diff CLI command that compares two runs of the same prompt side-by-side.",
+        "Support swapping models mid-loop (cheap model for routing/summarizing, frontier model for final synthesis)."
+      ],
       criteria: [
-        "mypy --strict passes and ruff is clean",
-        "Core logic has fast unit tests; persistence has integration tests; CI is green",
-        "Installable via `uv tool install` (TestPyPI is fine) and runs on a clean machine",
-        "SQLite schema with a migration path and a backup/export command",
-        "Malformed input produces a helpful message and non-zero exit code, never a traceback",
-        "README documents architecture, three real examples, and one tradeoff you would revisit"
+        "Tool registry generates strict JSON schemas and rejects invalid arguments before execution",
+        "Loop enforces max steps, token/cost budget, per-call timeout and retry with backoff",
+        "Custom MCP server and client speak JSON-RPC 2.0 over stdio, with at least one Streamable HTTP path",
+        "Every run writes a replayable JSONL trajectory with step, latency, tokens, tool result and outcome",
+        "Unit, integration and failure-drill tests pass in CI on Linux and macOS",
+        "Installs with `uv tool install` on a clean container and the README reproduces a 5-step task"
       ]
     },
     {
       id: "pr2",
-      name: "Polyglot",
-      tag: "Python + TypeScript · API",
-      after: "m10",
-      summary: "The same URL-shortener API built twice — FastAPI and a TypeScript server — behind one contract.",
-      why: "Forces judgment about type systems, ergonomics and ecosystems instead of tribal loyalty.",
-      proof: "A comparison essay with load-test numbers and a repo where both servers pass the same suite.",
+      name: "Sightline / Waink Lab",
+      tag: "CV · PyTorch · ONNX · Local",
+      after: "m12",
+      summary: "A real-time local computer vision app — a Waink-style gesture/face interaction or a home-AI monitor — with measured FPS and a latency budget.",
+      why: "Proves you can turn pixels into an interaction on real hardware, not just a notebook accuracy number.",
+      proof: "A live demo, p50/p95 FPS and latency table, a failure gallery, and a model/runtime card.",
+      architecture: "A multi-threaded local vision pipeline with strict stage budgets: (1) non-blocking camera/video capture thread with latest-frame drop queue (zero unbounded lag), (2) fast local detector/landmark stage (YOLO or MediaPipe) exported to ONNX/NCNN, (3) deterministic state machine with debounce/hysteresis for clean triggers, and (4) optional VLM escalation only on triggered events + live HUD/telemetry overlay.",
+      milestones: [
+        "1. Capture & Timing Baseline (W07): Build the threaded camera loop and log per-stage p50/p95 ms (capture, preprocess, display).",
+        "2. Detector / Landmark Trigger (W08–W09): Wire YOLO or MediaPipe face/gesture detection with hysteresis so triggers never flicker.",
+        "3. VLM Cascade or ONNX Export (W10–W11): Export to ONNX/INT8 for speed parity OR gate VLM calls behind fast local triggers with cost logging.",
+        "4. Failure Gallery & Release (W12): Collect 10 real failure frames (lighting, occlusion, motion blur), fix or document each, and ship a 5-command README."
+      ],
+      byobNote: "Use your own live vision side project if it has a camera loop: the gate is the same measured latency budget, failure gallery and one polished interaction.",
+      byobIdeas: [
+        "Your GTA-style `Waink` interactive face/gesture vision app with rock-solid landmark smoothing and sub-50ms trigger latency.",
+        "`SmartPotato` v2: local home camera with fast YOLO motion/person triggers + SigLIP2/VLM natural-language event search."
+      ],
+      stretch: [
+        "Benchmark the exact same pipeline on both your laptop CPU and a Raspberry Pi / Jetson Nano and publish the comparison table.",
+        "Add an automated regression harness that replays a 60-second test video clip in CI and asserts trigger precision/recall."
+      ],
       criteria: [
-        "Identical OpenAPI contract, diffed in CI",
-        "One black-box test suite runs against both implementations",
-        "Load test with methodology: p50, p95, RPS, memory for both",
-        "docker compose brings up both stacks with identical health checks",
-        "1,000-word comparison: where types helped, where they lied, what you would pick and why"
+        "One clear user story and a frame budget table for capture, inference, decision and display",
+        "Runs at a stated p95 FPS on named hardware with frame dropping instead of unbounded lag",
+        "Uses a detector/landmark model plus a deterministic trigger with debounce or hysteresis",
+        "Includes either a VLM cascade with cost accounting or an ONNX/quantized export with parity check",
+        "Ten documented failure cases with root cause and a fix, accepted limit or mitigation",
+        "A stranger can run it from the README in five commands and understand the 3-minute demo"
       ]
     },
     {
       id: "pr3",
-      name: "Atlas",
-      tag: "FastAPI · Postgres · React",
-      after: "m17",
-      summary: "A production-shaped multi-tenant app: auth, data isolation, accessible UI, CI/CD and observability.",
-      why: "The core proof that you can build and operate a real application, not a tutorial.",
-      proof: "A live URL, a public repo, an architecture diagram, a threat model and a short demo.",
+      name: "Production AI App",
+      tag: "FastAPI · Postgres · React/TS · Evals",
+      after: "m18",
+      summary: "A live multi-user AI web app scaffolded with AI-leveraged full-stack discipline, backed by Postgres and an automated eval suite.",
+      why: "Proves you can direct AI to build a real product while owning contracts, data integrity, security and reliability yourself.",
+      proof: "A live URL, a public repo, EXPLAIN-verified queries, an eval dashboard, a threat model and OpenTelemetry traces.",
+      architecture: "A spec-first full-stack AI service where you direct AI to scaffold fast while owning the invariants: (1) FastAPI backend with session auth, per-tenant Postgres isolation, migrations, and `EXPLAIN ANALYZE`-verified indexes, (2) hybrid retrieval (BM25 + `pgvector` HNSW + reranking) with grounded citations, (3) clean React/TypeScript UI with SSE streaming and honest loading/error states, and (4) CI-gated eval suite + OpenTelemetry spans for every LLM/tool call.",
+      milestones: [
+        "1. Contract & Schema First (W13): Write OpenAPI spec + Postgres ERD + failing contract tests before generating backend code with AI.",
+        "2. Streaming UI (W14): Direct AI to scaffold the React/TS frontend against your typed API, then audit state bugs, auth flows, and SSE reconnects.",
+        "3. Evals & Retrieval (W15–W16): Build a 30+ case golden eval set (deterministic + calibrated LLM judge) and hybrid search with citations.",
+        "4. Security & Live Ops (W17–W18): Write a STRIDE + prompt-injection threat model, add OpenTelemetry cost/latency traces, and deploy live."
+      ],
+      byobNote: "Ship your own side-project web app if it has real users or a real workflow: apply the same schema, eval, threat-model and observability gates.",
+      byobIdeas: [
+        "Harden `CoCreate` or `PragBase` with real tenant isolation, prompt-injection sandboxing, and a CI regression eval suite.",
+        "Build a personal knowledge/research copilot over your own notes, papers, and repos with grounded citations and cost tracking."
+      ],
+      stretch: [
+        "Add an admin telemetry view showing p95 latency, token cost per user, and eval pass rate over time.",
+        "Run a red-team script of 20 indirect prompt-injection attacks in CI and verify 100% are blocked by tool permission boundaries."
+      ],
       criteria: [
-        "Session auth, RBAC and tenant isolation enforced in the data layer, not just the UI",
-        "Postgres schema with migrations, seeds and indexes justified by EXPLAIN",
-        "React/TS UI passes a keyboard-only and screen-reader smoke test",
-        "Domain logic has meaningful coverage; five Playwright journeys cover the critical paths",
-        "CI runs lint, typecheck, tests, build and a preview deploy on every PR",
-        "Deployed with TLS, structured logs, metrics, traces, error tracking and /healthz",
-        "STRIDE threat model with mitigations, and a completed rollback + restore drill"
+        "Spec-first feature contracts with acceptance checks, used for at least three features",
+        "FastAPI + Postgres schema with migrations, constraints and indexes justified by EXPLAIN ANALYZE",
+        "React/TS UI that handles loading, empty, error and streaming states without lying to the user",
+        "Eval suite with a golden set and a CI gate that blocks a measured quality regression",
+        "STRIDE and prompt/indirect-injection threat model with least-privilege tool permissions",
+        "Deployed with structured logs, OpenTelemetry spans, cost/latency dashboards and /healthz"
       ]
     },
     {
       id: "pr4",
-      name: "Playground",
-      tag: "Python · Evals",
-      after: "m19",
-      summary: "A prompt laboratory: variants, golden set, automated scoring and a CI regression gate.",
-      why: "Turns prompting from vibes into an experiment you can defend with numbers.",
-      proof: "Side-by-side scoreboard, reproducible runs, and a write-up of what actually moved quality.",
+      name: "Tony Stark Flagship",
+      tag: "Agents · Vision/Hardware · Full-Stack",
+      after: "m23",
+      summary: "One cross-domain flagship system combining at least two pillars, deployed with benchmarks, evals and a demo.",
+      why: "The flagship is the interview: it proves you can integrate agents, vision, product and operations into one coherent system.",
+      proof: "A live system or reproducible local build, architecture RFC, eval and latency report, and a 3-minute walkthrough.",
+      architecture: "Your signature 'Tony Stark' system fusing at least two pillars — for example, a local/edge vision pipeline triggering a Python agent harness over MCP, OR a multi-agent full-stack product with real-time streaming, sandboxed tools, evals, and model routing. Designed from a 1-page RFC with explicit latency, accuracy, cost, and security budgets.",
+      milestones: [
+        "1. 1-Page RFC & Threat Model (W22a): Define the user problem, non-goals, system diagram, eval rubric, and failure budget before coding.",
+        "2. Working Vertical Slice (W22b): Wire the two pillars end-to-end (e.g., camera/sensor → agent/MCP → UI/action) with real telemetry.",
+        "3. Evals, Benchmarks & Hardening (W23a): Run the full eval suite, profile bottlenecks, lock down secrets/permissions, and fix top failures.",
+        "4. Public Launch & Deep Write-Up (W23b): Deploy or package as a 1-command local install, record a 3-minute demo, and publish the engineering post."
+      ],
+      byobNote: "Your side project can become the flagship if it combines two pillars and meets the RFC, eval, benchmark, security and demo gates.",
+      byobIdeas: [
+        "Home Jarvis: Local vision/audio trigger (`SmartPotato` / `Waink` tech) + custom Python MCP agent harness controlling home/desktop workflows.",
+        "Multimodal Ops Copilot: Real-time camera/screen inspection + agentic triage + FastAPI/React dashboard with full evals and audit logs."
+      ],
+      stretch: [
+        "Ship it to at least 3 real external users or testers and include a 'What broke in the wild' section in your write-up.",
+        "Open-source the core Python package or MCP server with a clean PyPI/GitHub release."
+      ],
       criteria: [
-        "At least 30 golden cases with explicit expected behavior and edge cases",
-        "Three or more prompt variants compared on accuracy, cost and latency",
-        "Structured outputs validated and repaired; failures are visible, not swallowed",
-        "Runs are seeded/cached and reproducible; a regression fails CI",
-        "Write-up with three surprising findings and what you changed because of them"
+        "A 1-page RFC with problem, users, non-goals, architecture, threat model and eval plan",
+        "At least two course pillars integrated in a working vertical slice, not a slide deck",
+        "Measured quality (eval score) and measured latency/cost with stated budgets",
+        "Security review with least privilege, secret handling and safe failure modes",
+        "Deployed or one-command local build, a 3-minute demo and a deep technical write-up",
+        "Top failure modes documented with evidence and either fixed or explicitly accepted"
       ]
     },
     {
       id: "pr5",
-      name: "Agent Zero",
-      tag: "Python · Agents · MCP",
-      after: "m21",
-      summary: "A coding agent built from scratch — tool loop, traces, permissions — plus a real MCP server.",
-      why: "You cannot manage agents you do not understand. This is the understanding.",
-      proof: "Trace viewer, ten-task eval suite and a demo of the agent doing real repository work.",
+      name: "Consulting Kit & Portfolio Upgrade",
+      tag: "Consulting · Strategy · Credentials",
+      after: "m24",
+      summary: "Two real-world Business AI Consulting Blueprints plus an upgraded olisemeka.dev and LinkedIn showcasing all earned free certificates.",
+      why: "Proves you can find a business problem, quantify it, scope a safe prototype and explain the tradeoffs to a decision-maker.",
+      proof: "Two client-ready blueprints, a portfolio with case studies, and published certificate credential URLs.",
+      architecture: "A repeatable consulting & personal-brand toolkit: (1) two end-to-end business workflow audits (current baseline, bottleneck math, explicit 'when NOT to use AI' filter, build-vs-buy, ROI model, and 2-page client architecture memo), (2) one time-boxed discovery prototype proving real time/cost savings, and (3) a unified `olisemeka.dev` + LinkedIn launch featuring all earned Anthropic/Hugging Face/Kaggle/freeCodeCamp certificates.",
+      milestones: [
+        "1. Two Real Workflow Audits (W20): Shadow or map two real business workflows (e.g., invoicing, intake, quoting, compliance) and measure baseline hours/errors.",
+        "2. Client Architecture Memos & ROI (W20–W21): Write two 2-page memos with phased scope, privacy/governance risks, token/infra cost math, and fixed-fee pricing.",
+        "3. Discovery Prototype (W21): Build a 4-hour working prototype for one of the two workflows and measure real before/after time saved.",
+        "4. Portfolio & LinkedIn Launch (W24): Unify your positioning across `olisemeka.dev` and LinkedIn, publish both case studies, and attach all verified certificate URLs."
+      ],
+      byobNote: "Use a real business you can access — a family business, employer, church, clinic or local shop — instead of a hypothetical client.",
+      byobIdeas: [
+        "Audit a local clinic, logistics shop, or contractor's intake/quoting workflow and prototype a safe, human-in-the-loop document/triage assistant.",
+        "Package a clean 'AI Workflow Audit & Prototype' service page right on `olisemeka.dev` with your two sanitized case studies."
+      ],
+      stretch: [
+        "Pitch one of the two blueprints to the actual business owner and collect real feedback (or land your first paid pilot!).",
+        "Publish one technical breakdown post on LinkedIn showing the exact before/after metrics from your discovery prototype."
+      ],
       criteria: [
-        "Hand-rolled tool loop with strict schemas, max steps, budgets and error recovery",
-        "Three tools including filesystem search and an HTTP tool, with path/permission scoping",
-        "An MCP server exposing repository search plus one action, used by a real client",
-        "Every run produces a trace you can replay and explain",
-        "Ten-task eval suite with ≥80% pass rate and documented failure modes"
-      ]
-    },
-    {
-      id: "pr6",
-      name: "Context Forge",
-      tag: "Specs · Retrieval",
-      after: "m23",
-      summary: "A spec-first workflow and context-pack builder that measurably improves agent success.",
-      why: "Context engineering is the highest-leverage skill in the course. This is the artifact that proves it.",
-      proof: "Baseline vs context-pack experiment on ten tasks, with success rate and token cost.",
-      criteria: [
-        "Spec template with acceptance criteria and non-goals, used for at least three features",
-        "AGENTS.md/CLAUDE.md plus a generated repo map that a fresh agent can navigate",
-        "Context pack builder with retrieval, citations and a hard token budget",
-        "Measured improvement over baseline: success rate, steps, tokens, cost",
-        "A case study of one feature built spec-first versus vibe-first"
-      ]
-    },
-    {
-      id: "pr7",
-      name: "Sentinel",
-      tag: "Security · Review",
-      after: "m26",
-      summary: "A review bot that combines static analysis with LLM review and resists prompt injection.",
-      why: "The scarce skill is not generating code — it is trusting it. This proves you can build the trust layer.",
-      proof: "Runs on your repos, posts inline findings, and reports precision on a seeded bug set.",
-      criteria: [
-        "GitHub webhook/app that posts review comments with file and line references",
-        "Combines semgrep/ruff/eslint with LLM review grounded in evidence",
-        "Untrusted code is handled as data; injection attempts in comments and code are neutralized",
-        "Precision and recall measured on 20 seeded bugs; false-positive budget documented",
-        "Dashboard or summary comment with severity, rationale and suggested fix"
-      ]
-    },
-    {
-      id: "pr8",
-      name: "Flagship",
-      tag: "Capstone · AI-native",
-      after: "m35",
-      summary: "An AI-native product with real users, evals in CI, cost budgets, security review and a launch.",
-      why: "One project that demonstrates the whole stack of skills at once. This is the interview.",
-      proof: "Live product, case study, demo video, architecture doc and public launch post.",
-      criteria: [
-        "Real users (≥10) or a real dataset, solving a job they actually have",
-        "Eval suite in CI; a quality regression blocks deploy",
-        "Cost and latency budgets with dashboards and alerts",
-        "Security review, threat model, rate limits and safe failure modes",
-        "Runbook, rollback drill and at least one handled incident",
-        "Launch post + 3-minute demo + architecture and tradeoff document"
-      ]
-    },
-    {
-      id: "pr9",
-      name: "Sightline",
-      tag: "Computer vision · PyTorch · Deployment",
-      after: "m42",
-      summary: "An end-to-end vision product: a documented dataset, a trained model, an eval report and a demo a domain expert can use.",
-      why: "Vision is where AI software meets the physical world. It proves you can handle data, models, metrics and deployment together.",
-      proof: "Dataset card, reproducible training, eval report with a failure gallery, live demo and model card.",
-      criteria: [
-        "Dataset card: source, license, labeling guide, splits, known gaps and biases",
-        "Reproducible training: config, seeds, environment and a one-command run",
-        "Evaluation beyond accuracy: per-class, per-slice, calibration and a failure gallery",
-        "Inference service with a stated p95 latency and cost-per-image budget; ONNX or quantization where it matters",
-        "Deployed demo plus a three-minute walkthrough a domain expert can follow",
-        "Privacy and ethics note: consent, PII in images, misuse and limitations"
+        "Two workflow audits with baseline time/cost, bottleneck evidence and a when-not-to-use-AI decision",
+        "Two 2-page architecture memos with ROI model, build-vs-buy, data/privacy risks and a phased scope",
+        "One time-boxed discovery prototype with a demo and measured result against the baseline",
+        "olisemeka.dev updated with positioning, two case studies, projects and all earned certificates",
+        "LinkedIn headline, About, featured projects and certificate credentials published and checked",
+        "A repeatable discovery checklist and pricing/scoping template you can reuse"
       ]
     }
   ],
 
+  certificates: [
+    {
+      id: "c01",
+      name: "Claude Code 101 / Agentic Coding",
+      issuer: "Anthropic Academy",
+      url: "https://anthropic.skilljar.com/",
+      week: 1,
+      module: "m01",
+      required: true,
+      note: "Finish the course inside Week 1 and paste the credential URL into the tracker; it proves terminal-agent workflow discipline."
+    },
+    {
+      id: "c02",
+      name: "Building with the Claude API",
+      issuer: "Anthropic Academy",
+      url: "https://anthropic.skilljar.com/",
+      week: 4,
+      module: "m04",
+      required: true,
+      note: "Pair the course with your own harness: structured outputs, tool use and one eval you actually run."
+    },
+    {
+      id: "c03",
+      name: "Introduction to Model Context Protocol (MCP)",
+      issuer: "Anthropic Academy",
+      url: "https://anthropic.skilljar.com/",
+      week: 5,
+      module: "m05",
+      required: true,
+      note: "Complete it after you have a working stdio server and client, so every lesson maps to code you wrote."
+    },
+    {
+      id: "c04",
+      name: "Intro to Deep Learning & Computer Vision",
+      issuer: "Kaggle Learn",
+      url: "https://www.kaggle.com/learn/computer-vision",
+      week: 8,
+      module: "m08",
+      required: true,
+      note: "Free Kaggle micro-course; finish the notebooks and connect one result to your transfer-learning run."
+    },
+    {
+      id: "c05",
+      name: "Computer Vision Course",
+      issuer: "Hugging Face",
+      url: "https://huggingface.co/learn/computer-vision-course",
+      week: 10,
+      module: "m10",
+      required: true,
+      note: "Modern CV: ViTs, detection, segmentation and multimodal VLMs. Complete the units that match your cascade."
+    },
+    {
+      id: "c06",
+      name: "AI Agents Course",
+      issuer: "Hugging Face",
+      url: "https://huggingface.co/learn/agents-course",
+      week: 15,
+      module: "m15",
+      required: true,
+      note: "Agents, tools and evaluation. Finish the final unit and record your eval score as proof."
+    },
+    {
+      id: "c07",
+      name: "Model Context Protocol (MCP) Course",
+      issuer: "Hugging Face + Anthropic",
+      url: "https://huggingface.co/learn/mcp-course",
+      week: 17,
+      module: "m17",
+      required: true,
+      note: "Production MCP architecture; pair it with the server you hardened in Arc 1 and the permissions work in Week 17."
+    },
+    {
+      id: "c08",
+      name: "LLM Course",
+      issuer: "Hugging Face",
+      url: "https://huggingface.co/learn/llm-course",
+      week: 19,
+      module: "m19",
+      required: true,
+      note: "Transformers, fine-tuning and deployment. Complete the chapters that inform your model-routing decision."
+    },
+    {
+      id: "c09",
+      name: "Scientific Computing with Python",
+      issuer: "freeCodeCamp",
+      url: "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+      week: 6,
+      module: "m06",
+      required: false,
+      note: "Optional bonus credential: five verified Python projects. Skip it if the Week 6 build already proves the skill."
+    },
+    {
+      id: "c10",
+      name: "Relational Database",
+      issuer: "freeCodeCamp",
+      url: "https://www.freecodecamp.org/learn/relational-database/",
+      week: 13,
+      module: "m13",
+      required: false,
+      note: "Optional bonus credential: verified PostgreSQL, Bash and Git. Useful if you want a formal database badge."
+    }
+  ],
+
   ongoing: [
-    { title: "Weekly open source hour", detail: "One PR, issue triage or review in a project you do not own. Keeps you fluent in codebases you did not write." },
-    { title: "Monthly essay", detail: "1,000 words on something you built, measured or broke. Writing is how you find out what you actually think." },
-    { title: "Quarterly deep dive", detail: "One week on a single hard topic: databases, compilers, distributed systems, inference. Go one layer down." },
-    { title: "Keep a lab repo", detail: "Small experiments never die in chat. Every spike gets a folder, a README and a result." },
-    { title: "Teach one thing", detail: "Explain a concept to a peer, write a tutorial, or mentor someone. Teaching exposes the gaps." },
-    { title: "Read one paper a week", detail: "Skim abstract, method, results. Keep a two-line note. Over a year that is fifty papers." }
+    { title: "Weekly shipping review", detail: "Every Friday: one demo, one benchmark and one lesson from the week. No demo means the week did not ship." },
+    { title: "Monthly business AI teardown", detail: "Audit one real workflow you can access. Estimate time, cost and error rates before proposing any AI." },
+    { title: "Keep a lab notebook", detail: "Every spike gets a folder, a README, a result and the exact command to reproduce it." },
+    { title: "One paper or course per month", detail: "Skim abstract, method and results; write two lines on what changes in your work." },
+    { title: "Quarterly hardware or vision experiment", detail: "Camera, Pi, Jetson or old PC. Measure one real constraint and publish the benchmark." },
+    { title: "Teach or advise in public", detail: "One tutorial, talk or consulting memo per quarter. Teaching exposes the gaps and builds the practice." }
   ],
 
   resources: [
-    { title: "CS146S — The Modern Software Developer", url: "https://themodernsoftware.dev", cat: "Start here", note: "The course this plan is built around. Free syllabus and slides." },
-    { title: "CS146S assignments", url: "https://github.com/mihail911/modern-software-dev-assignments", cat: "Start here", note: "Weekly assignment code. Use it as a lab, not a checklist." },
-    { title: "MIT Missing Semester", url: "https://missing.csail.mit.edu/", cat: "Start here", note: "Shell, git, editors, debugging. Watch weeks 1–4 early." },
+    { title: "Anthropic Academy — Claude Code 101 / Agentic Coding", url: "https://anthropic.skilljar.com/", cat: "Certificates", note: "Free c01 course: terminal-agent workflow, permissions and safe iteration.", cert: true },
+    { title: "Anthropic Academy — Building with the Claude API", url: "https://anthropic.skilljar.com/", cat: "Certificates", note: "Free c02 course: API fundamentals, structured outputs, tool use and agentic patterns.", cert: true },
+    { title: "Anthropic Academy — Introduction to MCP", url: "https://anthropic.skilljar.com/", cat: "Certificates", note: "Free c03 course: MCP concepts and a first Python server/client.", cert: true },
+    { title: "Kaggle Learn — Intro to Deep Learning & Computer Vision", url: "https://www.kaggle.com/learn/computer-vision", cat: "Certificates", note: "Free c04 micro-course with runnable notebooks.", cert: true },
+    { title: "Hugging Face — Computer Vision Course", url: "https://huggingface.co/learn/computer-vision-course", cat: "Certificates", note: "Free c05 course: ViTs, detection, segmentation and multimodal models.", cert: true },
+    { title: "Hugging Face — AI Agents Course", url: "https://huggingface.co/learn/agents-course", cat: "Certificates", note: "Free c06 course: agent loops, tools, evaluation and a final project.", cert: true },
+    { title: "Hugging Face + Anthropic — MCP Course", url: "https://huggingface.co/learn/mcp-course", cat: "Certificates", note: "Free c07 course: production MCP client-server architecture.", cert: true },
+    { title: "Hugging Face — LLM Course", url: "https://huggingface.co/learn/llm-course", cat: "Certificates", note: "Free c08 course: transformers, fine-tuning and deployment.", cert: true },
+    { title: "freeCodeCamp — Scientific Computing with Python", url: "https://www.freecodecamp.org/learn/scientific-computing-with-python/", cat: "Certificates", note: "Free optional c09 credential: five verified Python projects.", cert: true },
+    { title: "freeCodeCamp — Relational Database", url: "https://www.freecodecamp.org/learn/relational-database/", cat: "Certificates", note: "Free optional c10 credential: PostgreSQL, Bash and Git projects.", cert: true },
+
+    { title: "MIT Missing Semester", url: "https://missing.csail.mit.edu/", cat: "Start here", note: "Shell, editors, debugging and data wrangling. Watch Weeks 1–4 before anything else." },
+    { title: "uv documentation", url: "https://docs.astral.sh/uv/", cat: "Start here", note: "The Python project, environment and tool manager used all course long." },
+    { title: "The Python Tutorial", url: "https://docs.python.org/3/tutorial/", cat: "Start here", note: "Read it once properly; the data model and typing pages are the backbone of Arc 1." },
     { title: "roadmap.sh — Python", url: "https://roadmap.sh/python", cat: "Start here", note: "A map of topics, not a curriculum. Use it to find gaps." },
-    { title: "roadmap.sh — TypeScript", url: "https://roadmap.sh/typescript", cat: "Start here", note: "Same caveat: map, not plan." },
-    { title: "CS50x — Harvard", url: "https://cs50.harvard.edu/x/", cat: "Start here", note: "Free, rigorous CS foundations if your basics have gaps." },
-    { title: "The Odin Project", url: "https://www.theodinproject.com/", cat: "Start here", note: "Free full-stack curriculum. Use it only where you lack foundations." },
+    { title: "Karpathy — Deep Dive into LLMs", url: "https://www.youtube.com/watch?v=7xTGNNLPyMI", cat: "Start here", note: "The mental model lecture for tokens, context and tool use. Watch at 1.25x." },
 
-    { title: "The Python Tutorial", url: "https://docs.python.org/3/tutorial/", cat: "Python", note: "Read it once properly. It is better than most books." },
-    { title: "Fluent Python (2nd ed.)", url: "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/", cat: "Python", note: "The data model chapters are the core of Python fluency.", free: false },
-    { title: "Python typing spec", url: "https://typing.readthedocs.io/en/latest/", cat: "Python", note: "When a type error confuses you, the answer is here." },
-    { title: "mypy docs", url: "https://mypy.readthedocs.io/en/stable/", cat: "Python", note: "Strict mode, config, and what each flag buys you." },
-    { title: "Pyright", url: "https://microsoft.github.io/pyright/", cat: "Python", note: "Faster checker with sharper inference. Know both." },
-    { title: "Pydantic v2", url: "https://docs.pydantic.dev/latest/", cat: "Python", note: "Parse, don't validate. The boundary layer for Python services." },
-    { title: "asyncio", url: "https://docs.python.org/3/library/asyncio.html", cat: "Python", note: "Event loop, tasks, cancellation. Read the task docs twice." },
-    { title: "pytest", url: "https://docs.pytest.org/en/stable/", cat: "Python", note: "Fixtures, parametrization, plugins. The default test runner." },
-    { title: "Hypothesis", url: "https://hypothesis.readthedocs.io/en/latest/", cat: "Python", note: "Property-based tests find the cases you did not imagine." },
-    { title: "uv", url: "https://docs.astral.sh/uv/", cat: "Python", note: "Environments, lockfiles, tools, builds. Replaces most of the toolchain." },
-    { title: "Ruff", url: "https://docs.astral.sh/ruff/", cat: "Python", note: "Lint and format in one fast binary. Configure it once." },
-    { title: "Python for Everybody", url: "https://www.py4e.com/", cat: "Python", note: "Free book and videos. A gentle second pass over the basics." },
-    { title: "Automate the Boring Stuff", url: "https://automatetheboringstuff.com/", cat: "Python", note: "Free online. Great for scripts, files and everyday automation." },
-    { title: "Think Python 2e", url: "https://greenteapress.com/wp/think-python-2e/", cat: "Python", note: "Free book with exercises that build real fluency." },
-    { title: "Exercism — Python", url: "https://exercism.org/tracks/python", cat: "Python", note: "Free exercises with human feedback. Use it for reps." },
+    { title: "Python Data Model", url: "https://docs.python.org/3/reference/datamodel.html", cat: "Python", note: "The protocol reference behind dunders, iteration and context managers." },
+    { title: "Python typing specification", url: "https://typing.readthedocs.io/en/latest/", cat: "Python", note: "When a type error confuses you, the answer is here." },
+    { title: "mypy documentation", url: "https://mypy.readthedocs.io/en/stable/", cat: "Python", note: "Strict mode, config and what each flag actually buys you." },
+    { title: "Pyright", url: "https://microsoft.github.io/pyright/", cat: "Python", note: "Faster checker with sharper inference. Know both checkers." },
+    { title: "Pydantic v2", url: "https://docs.pydantic.dev/latest/", cat: "Python", note: "Parse, don't validate. The runtime boundary for Python services." },
+    { title: "asyncio documentation", url: "https://docs.python.org/3/library/asyncio.html", cat: "Python", note: "Event loop, tasks and cancellation. Read the task and timeout pages twice." },
+    { title: "pytest documentation", url: "https://docs.pytest.org/en/stable/", cat: "Python", note: "Fixtures, parametrization and plugins. The default test runner." },
+    { title: "Ruff documentation", url: "https://docs.astral.sh/ruff/", cat: "Python", note: "Lint and format in one fast binary. Configure it once." },
+    { title: "Python Packaging User Guide", url: "https://packaging.python.org/en/latest/", cat: "Python", note: "pyproject.toml, entry points and wheels. Needed for the Week 6 install gate." },
 
-    { title: "TypeScript Handbook", url: "https://www.typescriptlang.org/docs/handbook/intro.html", cat: "TypeScript", note: "Read every page. It is short and it is the source." },
-    { title: "TypeScript Playground", url: "https://www.typescriptlang.org/play", cat: "TypeScript", note: "Hover the inferred types. This is how you learn type debugging." },
-    { title: "type-challenges", url: "https://github.com/type-challenges/type-challenges", cat: "TypeScript", note: "Do them in order. Struggle before reading solutions." },
-    { title: "Total TypeScript Essentials", url: "https://www.totaltypescript.com/books/total-typescript-essentials", cat: "TypeScript", note: "Free book. The generics and inference chapters are excellent." },
-    { title: "Type-Level TypeScript", url: "https://type-level-typescript.com/", cat: "TypeScript", note: "For the advanced half of the language. Know when to stop." },
-    { title: "Zod", url: "https://zod.dev/", cat: "TypeScript", note: "The runtime contract your types cannot provide." },
-    { title: "React — Learn", url: "https://react.dev/learn", cat: "TypeScript", note: "Read 'Thinking in React' and the escape hatches section." },
-    { title: "Next.js Learn", url: "https://nextjs.org/learn", cat: "TypeScript", note: "App Router, server components, caching. Do the dashboard app." },
-    { title: "MDN — JavaScript", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript", cat: "TypeScript", note: "The reference. Prefer it over random blog posts." },
-    { title: "Full Stack Open", url: "https://fullstackopen.com/en/", cat: "TypeScript", note: "Free University of Helsinki course. React, Node, testing, GraphQL." },
-    { title: "TypeScript Exercises", url: "https://typescript-exercises.github.io/", cat: "TypeScript", note: "Free, progressive exercises from annotations to generics." },
+    { title: "Anthropic — Building Effective Agents", url: "https://www.anthropic.com/engineering/building-effective-agents", cat: "Agents & MCP", note: "Workflows versus agents. The best short taxonomy before you write a loop." },
+    { title: "Anthropic — Writing Tools for Agents", url: "https://www.anthropic.com/engineering/writing-tools-for-agents", cat: "Agents & MCP", note: "Tool design is context design. Five principles you will use weekly." },
+    { title: "Anthropic — Effective Context Engineering", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", cat: "Agents & MCP", note: "Compaction, memory and the discipline that replaced prompt tricks." },
+    { title: "Claude Code Best Practices", url: "https://www.anthropic.com/engineering/claude-code-best-practices", cat: "Agents & MCP", note: "How to drive an agent through a real codebase without handing over judgment." },
+    { title: "MCP — Introduction", url: "https://modelcontextprotocol.io/introduction", cat: "Agents & MCP", note: "Tools, resources, prompts and transports. Start at the protocol, not the SDK." },
+    { title: "MCP — Python SDK", url: "https://github.com/modelcontextprotocol/python-sdk", cat: "Agents & MCP", note: "Read the server and client examples, then read the transport code." },
+    { title: "JSON-RPC 2.0 specification", url: "https://www.jsonrpc.org/specification", cat: "Agents & MCP", note: "Requests, notifications, ids and error codes. MCP is this plus lifecycle." },
+    { title: "OpenAI Cookbook", url: "https://cookbook.openai.com/", cat: "Agents & MCP", note: "Practical recipes for tool use, structured outputs and evals." },
 
-    { title: "Learn Git Branching", url: "https://learngitbranching.js.org/?locale=en_US", cat: "Git", note: "The interactive Git course. Do the main and remote chapters early." },
-    { title: "Pro Git", url: "https://git-scm.com/book/en/v2", cat: "Git", note: "The free book. Chapters 2–3 and 7 are the working core." },
-    { title: "Oh My Git!", url: "https://ohmygit.org/", cat: "Git", note: "A game that makes branch, merge and rebase intuition physical." },
-    { title: "Git Immersion", url: "https://gitimmersion.com/", cat: "Git", note: "A guided lab through the commands you will actually type." },
-    { title: "GitHub Skills", url: "https://skills.github.com/", cat: "Git", note: "Short hands-on courses for PRs, Actions and Pages." },
-
-    { title: "PostgreSQL Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", cat: "Systems & data", note: "The official walkthrough. Do the exercises." },
-    { title: "Use The Index, Luke", url: "https://use-the-index-luke.com/", cat: "Systems & data", note: "Indexes explained by someone who has fixed real databases." },
-    { title: "FastAPI", url: "https://fastapi.tiangolo.com/tutorial/", cat: "Systems & data", note: "Typed APIs with OpenAPI for free. Read the dependency injection docs." },
-    { title: "Docker — Get started", url: "https://docs.docker.com/get-started/", cat: "Systems & data", note: "Multi-stage builds and non-root containers are the goal." },
-    { title: "12-Factor App", url: "https://12factor.net/", cat: "Systems & data", note: "Still the cleanest checklist for deployable services." },
-    { title: "System Design Primer", url: "https://github.com/donnemartin/system-design-primer", cat: "Systems & data", note: "Vocabulary and patterns. Pair it with real load tests." },
-    { title: "Designing Data-Intensive Applications", url: "https://dataintensive.net/", cat: "Systems & data", note: "The long-term book. One chapter a month is enough.", free: false },
-    { title: "Teach Yourself CS", url: "https://teachyourselfcs.com/", cat: "Systems & data", note: "For the gaps a bootcamp or job left behind." },
-    { title: "SQLBolt", url: "https://sqlbolt.com/", cat: "Systems & data", note: "Free interactive SQL. Finish it before your first schema." },
-    { title: "PostgreSQL Exercises", url: "https://pgexercises.com/", cat: "Systems & data", note: "Free, graded SQL practice on a real Postgres database." },
-    { title: "Docker Curriculum", url: "https://docker-curriculum.com/", cat: "Systems & data", note: "Free, practical Docker from first container to compose." },
-    { title: "Linux Journey", url: "https://linuxjourney.com/", cat: "Systems & data", note: "Free grounding in the system under your terminal." },
-
-    { title: "Karpathy — Deep Dive into LLMs", url: "https://www.youtube.com/watch?v=7xTGNNLPyMI", cat: "AI engineering", note: "The mental model lecture. Watch at 1.25x, take notes." },
-    { title: "Karpathy — Zero to Hero", url: "https://karpathy.ai/zero-to-hero.html", cat: "AI engineering", note: "Build backprop and a small GPT. Optional, transformative." },
-    { title: "Anthropic — Building Effective Agents", url: "https://www.anthropic.com/engineering/building-effective-agents", cat: "AI engineering", note: "Workflows vs agents. The best short taxonomy." },
-    { title: "Anthropic — Writing Tools for Agents", url: "https://www.anthropic.com/engineering/writing-tools-for-agents", cat: "AI engineering", note: "Tool design is context design. Five concrete principles." },
-    { title: "Anthropic — Context Engineering", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", cat: "AI engineering", note: "The discipline that replaced prompt tricks." },
-    { title: "Claude Code Best Practices", url: "https://www.anthropic.com/engineering/claude-code-best-practices", cat: "AI engineering", note: "How to drive an agent through a real codebase." },
-    { title: "MCP — Introduction", url: "https://modelcontextprotocol.io/introduction", cat: "AI engineering", note: "Tools, resources, prompts, transports. Start here." },
-    { title: "MCP — Reference servers", url: "https://github.com/modelcontextprotocol/servers", cat: "AI engineering", note: "Read the code, not just the READMEs." },
-    { title: "MCP — TypeScript SDK", url: "https://github.com/modelcontextprotocol/typescript-sdk", cat: "AI engineering", note: "Build a server in an afternoon, understand it in a week." },
-    { title: "Specs Are the New Source Code", url: "https://blog.ravi-mehta.com/p/specs-are-the-new-source-code", cat: "AI engineering", note: "The argument behind spec-first development." },
-    { title: "How Long Contexts Fail", url: "https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html", cat: "AI engineering", note: "Poisoning, distraction, confusion, conflict. Read twice." },
-    { title: "Advanced Context Engineering", url: "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md", cat: "AI engineering", note: "Practical patterns for complex codebases." },
-    { title: "Context Rot", url: "https://research.trychroma.com/context-rot", cat: "AI engineering", note: "Evidence that longer input degrades performance." },
-    { title: "Hamel — Your AI Product Needs Evals", url: "https://hamel.dev/blog/posts/evals/", cat: "AI engineering", note: "The practical guide to eval-driven development." },
-    { title: "Hamel — LLM-as-judge", url: "https://hamel.dev/blog/posts/llm-judge/", cat: "AI engineering", note: "How to make a judge you can trust, and when you cannot." },
-    { title: "Anthropic Courses", url: "https://github.com/anthropics/courses", cat: "AI engineering", note: "Free notebooks: prompting, tool use, evals and agents." },
-    { title: "OpenAI Cookbook", url: "https://cookbook.openai.com/", cat: "AI engineering", note: "Free, practical recipes. Read the evals and structured output sections." },
-    { title: "Hugging Face Agents Course", url: "https://huggingface.co/learn/agents-course", cat: "AI engineering", note: "Free course on agents, tools and evaluation." },
-    { title: "Full Stack Deep Learning", url: "https://fullstackdeeplearning.com/", cat: "AI engineering", note: "Free lectures on shipping ML systems, not just training them." },
-
-    { title: "CS231n — CNNs for Visual Recognition", url: "https://cs231n.github.io/", cat: "Computer vision", note: "The canonical course notes. Read the image classification and detection modules." },
-    { title: "OpenCV Python tutorials", url: "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html", cat: "Computer vision", note: "Color spaces, filtering, contours, geometry. Type every example." },
+    { title: "OpenCV Python tutorials", url: "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html", cat: "Computer vision", note: "Color spaces, filtering, contours and geometry. Type every example." },
     { title: "PyTorch tutorials", url: "https://pytorch.org/tutorials/", cat: "Computer vision", note: "Start with the 60-minute blitz, then the transfer-learning tutorial." },
-    { title: "fast.ai — Practical Deep Learning", url: "https://course.fast.ai/", cat: "Computer vision", note: "Top-down learning. Great for getting a real model working fast." },
-    { title: "Hugging Face Vision course", url: "https://huggingface.co/learn/computer-vision-course", cat: "Computer vision", note: "Transformers for images, from ViT to multimodal models." },
-    { title: "Karpathy — A Recipe for Training Neural Networks", url: "http://karpathy.github.io/2019/04/25/recipe/", cat: "Computer vision", note: "The debugging checklist that saves entire weeks." },
-    { title: "Ultralytics YOLO docs", url: "https://docs.ultralytics.com/", cat: "Computer vision", note: "Detection and segmentation that works. Read the validation metrics." },
-    { title: "Segment Anything", url: "https://github.com/facebookresearch/segment-anything", cat: "Computer vision", note: "Promptable segmentation. Understand the model interface, not just the demo." },
-    { title: "CLIP", url: "https://github.com/openai/CLIP", cat: "Computer vision", note: "Contrastive image-text embeddings. The basis of visual search." },
-    { title: "COCO detection evaluation", url: "https://cocodataset.org/#detection-eval", cat: "Computer vision", note: "mAP, IoU thresholds and why your metric is not accuracy." },
-    { title: "ONNX Runtime", url: "https://onnxruntime.ai/docs/", cat: "Computer vision", note: "Export, quantize and serve a model outside the training notebook." },
-    { title: "Made With ML", url: "https://madewithml.com/", cat: "Computer vision", note: "ML systems end to end: data, training, serving, monitoring." },
-    { title: "Kaggle — Computer Vision", url: "https://www.kaggle.com/learn/computer-vision", cat: "Computer vision", note: "Free short course with notebooks you can run immediately." },
-    { title: "Roboflow Docs", url: "https://docs.roboflow.com/", cat: "Computer vision", note: "Free tier and solid guides for datasets, labeling and YOLO." },
+    { title: "Ultralytics YOLO docs", url: "https://docs.ultralytics.com/", cat: "Computer vision", note: "Detection and tracking that works. Read the validation metrics section." },
+    { title: "MediaPipe docs", url: "https://ai.google.dev/edge/mediapipe/solutions/guide", cat: "Computer vision", note: "Face, hand and pose landmarks for low-latency interaction." },
+    { title: "CS231n course notes", url: "https://cs231n.github.io/", cat: "Computer vision", note: "The canonical notes on classification, CNNs and detection." },
+    { title: "ONNX Runtime docs", url: "https://onnxruntime.ai/docs/", cat: "Computer vision", note: "Export, quantize and serve a model outside the training notebook." },
+    { title: "Karpathy — A Recipe for Training Neural Networks", url: "http://karpathy.github.io/2019/04/25/recipe/", cat: "Computer vision", note: "The debugging checklist that saves entire weeks of loss-curve guessing." },
+    { title: "COCO detection evaluation", url: "https://cocodataset.org/#detection-eval", cat: "Computer vision", note: "mAP, IoU thresholds and why accuracy is the wrong metric for detection." },
 
-    { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", cat: "Security", note: "The baseline every web developer should know cold." },
-    { title: "OWASP ASVS", url: "https://owasp.org/www-project-application-security-verification-standard/", cat: "Security", note: "Level 2 is a realistic bar for a serious app." },
-    { title: "Copilot prompt-injection RCE", url: "https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/", cat: "Security", note: "A real attack chain. Understand every step." },
-    { title: "Semgrep — AI finds vulnerabilities", url: "https://semgrep.dev/blog/2025/finding-vulnerabilities-in-modern-web-apps-using-claude-code-and-openai-codex/", cat: "Security", note: "46 real bugs, 86% false positives. Review is the product." },
-    { title: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", cat: "Security", note: "Free, hands-on labs for every OWASP category." },
-    { title: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/", cat: "Security", note: "A deliberately insecure app. Break it, then fix it." },
+    { title: "FastAPI tutorial", url: "https://fastapi.tiangolo.com/tutorial/", cat: "Full-stack & production", note: "Typed APIs with OpenAPI for free. Read dependency injection and background tasks." },
+    { title: "PostgreSQL tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", cat: "Full-stack & production", note: "The official walkthrough. Do the exercises before designing a schema." },
+    { title: "Use The Index, Luke", url: "https://use-the-index-luke.com/", cat: "Full-stack & production", note: "Indexes explained by someone who has fixed real databases." },
+    { title: "React — Learn", url: "https://react.dev/learn", cat: "Full-stack & production", note: "Read Thinking in React and the state/escape-hatch sections." },
+    { title: "MDN — HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP", cat: "Full-stack & production", note: "The reference for methods, status codes, caching and headers." },
+    { title: "Docker — Get started", url: "https://docs.docker.com/get-started/", cat: "Full-stack & production", note: "Multi-stage builds and non-root containers are the goal." },
+    { title: "The Twelve-Factor App", url: "https://12factor.net/", cat: "Full-stack & production", note: "Still the cleanest checklist for deployable services." },
+    { title: "Hamel — Your AI Product Needs Evals", url: "https://hamel.dev/blog/posts/evals/", cat: "Full-stack & production", note: "The practical guide to eval-driven development and failure taxonomies." },
 
-    { title: "Google SRE Book", url: "https://sre.google/sre-book/introduction/", cat: "Operations", note: "Read the introduction and the postmortem chapter." },
-    { title: "OpenTelemetry", url: "https://opentelemetry.io/docs/", cat: "Operations", note: "Traces, metrics, logs. Instrument the LLM calls, not just the HTTP." },
-    { title: "Prometheus", url: "https://prometheus.io/docs/introduction/overview/", cat: "Operations", note: "Metrics and alerting. Counters, histograms, SLOs." },
-    { title: "Grafana", url: "https://grafana.com/docs/", cat: "Operations", note: "Dashboards that answer a question, not decorate a wall." },
-    { title: "Google SRE Workbook", url: "https://sre.google/workbook/table-of-contents/", cat: "Operations", note: "Free companion to the SRE book. SLOs and incident practice." },
-    { title: "The Twelve-Factor App", url: "https://12factor.net/", cat: "Operations", note: "Free and short. The checklist for deployable services." },
+    { title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", cat: "Security & ops", note: "The baseline every web and AI product engineer should know cold." },
+    { title: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", cat: "Security & ops", note: "Free hands-on labs for injection, auth and access-control failures." },
+    { title: "OpenTelemetry documentation", url: "https://opentelemetry.io/docs/", cat: "Security & ops", note: "Traces, metrics and logs. Instrument LLM calls, not just HTTP." },
+    { title: "Google SRE Book", url: "https://sre.google/sre-book/introduction/", cat: "Security & ops", note: "Read the introduction and postmortem chapter. Reliability is a feature." },
+    { title: "Prometheus documentation", url: "https://prometheus.io/docs/introduction/overview/", cat: "Security & ops", note: "Counters, histograms and SLOs. Measure p95, not averages." },
 
-    { title: "Code Reviews: Just Do It", url: "https://blog.codinghorror.com/code-reviews-just-do-it/", cat: "Craft & career", note: "The classic case for review." },
-    { title: "How to Review Code Effectively", url: "https://github.blog/developer-skills/github/how-to-review-code-effectively-a-github-staff-engineers-philosophy/", cat: "Craft & career", note: "A staff engineer's review philosophy." },
-    { title: "Google Engineering Practices", url: "https://google.github.io/eng-practices/", cat: "Craft & career", note: "Code review and small CLs. Adopt the small-PR culture." },
-    { title: "The Pragmatic Engineer", url: "https://blog.pragmaticengineer.com/", cat: "Craft & career", note: "How the industry actually works, beyond the code." },
-    { title: "NeetCode Roadmap", url: "https://neetcode.io/roadmap", cat: "Craft & career", note: "Free interview roadmap. Use it to structure practice, not to cram." },
-    { title: "CSES Problem Set", url: "https://cses.fi/problemset/", cat: "Craft & career", note: "Free, high-quality algorithm practice with a real judge." },
-    { title: "Refactoring Guru", url: "https://refactoring.guru/refactoring", cat: "Craft & career", note: "Free patterns and refactorings with clear examples." }
+    { title: "Google Engineering Practices", url: "https://google.github.io/eng-practices/", cat: "Consulting & career", note: "Code review and small changes. Adopt the small-PR culture." },
+    { title: "Patrick McKenzie — Don't End the Week with Nothing", url: "https://www.kalzumeus.com/2012/01/23/improving-your-consulting-business/", cat: "Consulting & career", note: "Why shipped artifacts and written proof beat claimed skills." },
+    { title: "Stripe Atlas — Guides", url: "https://stripe.com/atlas/guides", cat: "Consulting & career", note: "Free, practical guides on pricing, positioning and selling technical work." },
+    { title: "Paul Graham — Essays", url: "https://paulgraham.com/articles.html", cat: "Consulting & career", note: "Read Do Things That Don't Scale and How to Do Great Work." },
+    { title: "Anthropic — Economic Index", url: "https://www.anthropic.com/economic-index", cat: "Consulting & career", note: "Evidence about where AI is actually used at work. Useful for client conversations." }
   ]
 };

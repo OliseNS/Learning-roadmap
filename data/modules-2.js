@@ -1,198 +1,184 @@
-/* Modules 11–17 — Phase 2 (Builder) */
+/* Modules 07–12 — Arc 02 (p1) Vision & Edge */
 window.CURRICULUM.modules.push(
   {
-    id: "m11", week: 11, phase: "p2",
-    title: "HTTP & API Design",
-    focus: "Design APIs people can use without reading your source.",
-    why: "The API is the product. Most backend bugs are contract bugs wearing a costume.",
+    id: "m07", week: 7, phase: "p1",
+    title: "Pixels, Video Streams & Classical CV (OpenCV)",
+    focus: "Color spaces, filtering, contours, geometry, real-time camera/video loops, frame dropping and threading, plus measuring real FPS and latency.",
+    why: "Before deep learning, you need to see the frame. Most slow vision apps fail on capture, buffering and measurement, not model accuracy.",
     outcomes: [
-      "Model resources and relationships before writing handlers",
-      "Choose status codes and error shapes clients can rely on",
-      "Make writes idempotent and safe to retry",
-      "Publish an OpenAPI contract and test against it"
+      "Convert and filter frames deliberately in the right color space",
+      "Build a camera loop that drops frames instead of lagging",
+      "Measure capture, processing and display latency separately",
+      "Use contours and geometry for a real interaction"
     ],
-    skills: ["systems", "shipping", "judgment"],
+    skills: ["vision", "python"],
+    sideProjectBridge: "Add an instrumented camera overlay to your side project that shows FPS and per-stage latency while you interact with it.",
     tasks: [
-      { id: "t1", type: "study", title: "HTTP semantics and resource modeling", est: 90, detail: "Methods, status codes, caching headers, conditional requests, REST tradeoffs." },
-      { id: "t2", type: "build", title: "A FastAPI service with a real error model", est: 180, detail: "CRUD, validation, consistent error envelope, pagination, filtering, sorting." },
-      { id: "t3", type: "build", title: "OpenAPI as the contract", est: 120, detail: "Generate a client, write contract tests, decide a versioning strategy." },
-      { id: "t4", type: "drill", title: "Idempotency, retries and rate limits", est: 120, detail: "Idempotency keys on writes, budgeted retries, a rate limiter that fails politely." },
-      { id: "t5", type: "review", title: "Review three public API docs", est: 60, detail: "Find five things that would confuse a competent client developer." },
-      { id: "t6", type: "write", title: "Your API design checklist", est: 60, detail: "Ten questions to answer before the first handler is written." }
+      { id: "t1", type: "study", title: "Pixels, color spaces and filtering", est: 240, detail: "Read/write frames, BGR versus RGB versus HSV, blur, threshold, morphology and edges; explain one kernel." },
+      { id: "t2", type: "build", title: "Instrumented camera loop", est: 300, detail: "OpenCV capture plus FPS meter plus per-stage latency; run five minutes without unbounded memory." },
+      { id: "t3", type: "drill", title: "Contours, geometry and motion", est: 240, detail: "Find contours, filter by area, compute bounding boxes and centroids, and build a simple motion trigger." },
+      { id: "t4", type: "build", title: "Threaded capture with frame dropping", est: 240, detail: "A producer thread keeps the latest frame; the main loop processes the newest; queue size one; measure dropped frames." },
+      { id: "t5", type: "write", title: "Benchmark report and failure gallery", est: 180, detail: "p50/p95 FPS, a latency table, lighting and motion failures, and one fix per failure." }
     ],
-    deliverable: "A documented FastAPI service with OpenAPI and contract tests.",
-    gate: "A client developer integrates from the docs alone in under thirty minutes.",
+    deliverable: "A real-time OpenCV app with an instrumented pipeline, threaded capture and a measured benchmark report.",
+    gate: "The app runs for five minutes without memory growth, reports p50/p95 FPS, and you can explain where every millisecond goes.",
     resources: [
-      { t: "FastAPI", u: "https://fastapi.tiangolo.com/tutorial/" },
-      { t: "MDN — HTTP", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP" },
-      { t: "OpenAPI", u: "https://spec.openapis.org/oas/latest.html" }
+      { t: "OpenCV Python tutorials", u: "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" },
+      { t: "OpenCV — VideoCapture", u: "https://docs.opencv.org/4.x/dd/d43/tutorial_py_video_display.html" },
+      { t: "PyImageSearch — FPS", u: "https://pyimagesearch.com/2015/12/28/increasing-raspberry-pi-fps-with-python-and-opencv/" },
+      { t: "NumPy quickstart", u: "https://numpy.org/doc/stable/user/quickstart.html" }
     ]
   },
+
   {
-    id: "m12", week: 12, phase: "p2",
-    title: "Postgres & Data Modeling",
-    focus: "Model data so the database enforces your invariants.",
-    why: "Application code drifts; constraints do not. Most performance disasters are schema decisions made casually.",
+    id: "m08", week: 8, phase: "p1",
+    title: "PyTorch & Deep Vision Mechanics",
+    focus: "Tensors, autograd, Datasets/DataLoaders, training and validation loops, transfer learning, debugging loss curves and memory profiling.",
+    why: "You cannot trust a vision model you cannot train, evaluate or debug. This week makes the mechanics visible instead of notebook magic.",
     outcomes: [
-      "Design a normalized schema with real constraints",
-      "Read EXPLAIN plans and justify indexes",
-      "Reason about transactions, isolation and deadlocks",
-      "Ship reversible migrations"
+      "Write a training and validation loop without a framework",
+      "Use transfer learning on a small real dataset",
+      "Diagnose overfit, underfit and data leakage from curves",
+      "Profile memory and fix one training bottleneck"
     ],
-    skills: ["systems", "judgment"],
+    skills: ["vision", "python"],
+    cert: "c04",
+    sideProjectBridge: "Replace a hand-written heuristic in your side project with a small fine-tuned classifier and compare accuracy and latency.",
     tasks: [
-      { id: "t1", type: "study", title: "Postgres tutorial and index fundamentals", est: 150, detail: "Joins, indexes, EXPLAIN, MVCC. Use The Index, Luke for the second half." },
-      { id: "t2", type: "build", title: "Schema for Atlas", est: 150, detail: "Entities, constraints, foreign keys, soft deletes, audit columns, tenancy boundary." },
-      { id: "t3", type: "drill", title: "Five queries: explain, index, measure", est: 120, detail: "EXPLAIN ANALYZE before and after. A chart without a plan is a guess." },
-      { id: "t4", type: "drill", title: "Transactions and isolation", est: 120, detail: "Lost updates, SELECT FOR UPDATE, serialization failures, deadlocks. Cause each on purpose." },
-      { id: "t5", type: "build", title: "Migrations with Alembic", est: 120, detail: "Forward, rollback, seed, and one zero-downtime migration pattern." },
-      { id: "t6", type: "drill", title: "Find and fix an N+1", est: 90, detail: "Detect it in logs, eager load, verify the query count." }
+      { id: "t1", type: "study", title: "Tensors, autograd and the training loop", est: 240, detail: "Build a tiny classifier from scratch; log loss and accuracy; explain backward and the optimizer step." },
+      { id: "t2", type: "build", title: "Dataset, transforms and honest splits", est: 240, detail: "Custom Dataset/DataLoader, augmentation, train/val/test split, no leakage and a class-balance audit." },
+      { id: "t3", type: "build", title: "Transfer learning on a real dataset", est: 300, detail: "Pretrained backbone, freeze/unfreeze, LR schedule, early stopping, checkpointing and a reproducible seed." },
+      { id: "t4", type: "drill", title: "Debug curves and profile memory", est: 240, detail: "Seed three failure modes (LR too high, label bug, leakage), find them from curves, and profile peak memory." },
+      { id: "t5", type: "cert", title: "Kaggle CV course and model card", est: 180, detail: "Complete c04; write a model card with data, metrics, slices, limits and intended use." }
     ],
-    deliverable: "A schema, a migration suite and a query-performance notebook.",
-    gate: "You can read an EXPLAIN plan and say why it is slow, in plain language.",
+    deliverable: "A reproducible transfer-learning project with an honest split, debugging notebook and model card.",
+    gate: "You can read a loss-curve pair and name the likely cause before touching hyperparameters; the model card states where the model fails.",
     resources: [
-      { t: "PostgreSQL Tutorial", u: "https://www.postgresql.org/docs/current/tutorial.html" },
-      { t: "Use The Index, Luke", u: "https://use-the-index-luke.com/" },
-      { t: "Alembic", u: "https://alembic.sqlalchemy.org/en/latest/" }
+      { t: "Kaggle — Intro to Deep Learning & Computer Vision", u: "https://www.kaggle.com/learn/computer-vision" },
+      { t: "PyTorch tutorials", u: "https://pytorch.org/tutorials/" },
+      { t: "PyTorch — Transfer learning", u: "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" },
+      { t: "Karpathy — Training recipe", u: "http://karpathy.github.io/2019/04/25/recipe/" }
     ]
   },
+
   {
-    id: "m13", week: 13, phase: "p2",
-    title: "Frontend Foundations",
-    focus: "React, state, forms and accessibility — the parts users actually feel.",
-    why: "AI can generate a UI quickly. Taste, accessibility and failure states are what make it good.",
+    id: "m09", week: 9, phase: "p1",
+    title: "Real-Time Detection, Tracking & Face/Gesture Pipelines",
+    focus: "YOLO detection, MediaPipe landmarks/pose/gestures, object tracking, mAP/IoU evaluation and low-latency event triggers for interactive apps.",
+    why: "Interactive vision apps live or die on the event loop: detect, track, debounce and trigger without blocking the next frame.",
     outcomes: [
-      "Own state at the right level",
-      "Build forms with real validation and keyboard flow",
-      "Pass an accessibility smoke test",
-      "Design loading, empty, error and success states"
+      "Run YOLO detection and explain mAP and IoU",
+      "Track objects across frames with stable ids",
+      "Build a face or hand landmark pipeline with gesture triggers",
+      "Hit a stated latency budget using debounce and hysteresis"
     ],
-    skills: ["typescript", "shipping"],
+    skills: ["vision", "python", "production"],
+    sideProjectBridge: "Turn one gesture or tracked object into a real control in your side project (next slide, toggle, sound, overlay) with a cooldown.",
     tasks: [
-      { id: "t1", type: "study", title: "react.dev/learn", est: 150, detail: "Thinking in React, state structure, effects, escape hatches." },
-      { id: "t2", type: "build", title: "Atlas UI: routes, data fetching, optimistic updates", est: 240 },
-      { id: "t3", type: "build", title: "Forms that respect the user", est: 120, detail: "Inline validation, helpful errors, disabled and pending states, keyboard-only flow." },
-      { id: "t4", type: "drill", title: "Accessibility pass", est: 90, detail: "Labels, focus order, contrast, landmarks, a screen-reader smoke test." },
-      { id: "t5", type: "build", title: "Design tokens and all the states", est: 120, detail: "Tokens, dark mode, empty, loading, error and partial states. No spinner purgatory." },
-      { id: "t6", type: "review", title: "Review the UI against ten heuristics", est: 60, detail: "Fix the worst three. Write down what you missed the first time." }
+      { id: "t1", type: "study", title: "Detection metrics and YOLO inference", est: 240, detail: "Run pretrained YOLO, inspect boxes and confidences, compute IoU by hand, and read the mAP definition." },
+      { id: "t2", type: "build", title: "Detection plus tracking pipeline", est: 300, detail: "YOLO plus a tracker, id stability, class filtering, annotated output and FPS measurement." },
+      { id: "t3", type: "build", title: "MediaPipe face/hand landmarks and gestures", est: 300, detail: "Landmarks, normalization, a gesture rule with debounce, and a visual debug overlay." },
+      { id: "t4", type: "drill", title: "Latency budget and event debouncing", est: 180, detail: "Profile pipeline stages, set a budget, add hysteresis and cooldown; measure false triggers per minute." },
+      { id: "t5", type: "write", title: "Evaluation report and demo clip", est: 180, detail: "Precision/recall on 50 labeled frames or clips, failure modes and a 60-second demo." }
     ],
-    deliverable: "An accessible React frontend integrated with a real API.",
-    gate: "Keyboard-only and screen-reader smoke tests pass, and nothing shifts on load.",
+    deliverable: "A real-time detection/landmark app with tracking, a debounced trigger, a latency budget and an evaluation report.",
+    gate: "The trigger fires reliably at the stated cooldown, the p95 frame time stays inside budget, and the evaluation reports false positives honestly.",
     resources: [
-      { t: "React — Learn", u: "https://react.dev/learn" },
-      { t: "web.dev — Learn", u: "https://web.dev/learn" },
-      { t: "Testing Library", u: "https://testing-library.com/docs/" }
+      { t: "Ultralytics YOLO docs", u: "https://docs.ultralytics.com/" },
+      { t: "MediaPipe solutions guide", u: "https://ai.google.dev/edge/mediapipe/solutions/guide" },
+      { t: "COCO detection evaluation", u: "https://cocodataset.org/#detection-eval" },
+      { t: "OpenCV — Object tracking", u: "https://docs.opencv.org/4.x/d9/d0e/tutorial_introduction_to_tracker.html" }
     ]
   },
+
   {
-    id: "m14", week: 14, phase: "p2",
-    title: "Full-stack TypeScript",
-    focus: "One language, two runtimes: server rendering, server actions and typed boundaries.",
-    why: "Full-stack TS is the default stack for AI products. You need to know exactly where the type safety ends.",
+    id: "m10", week: 10, phase: "p1",
+    title: "Vision-Language Models (VLMs) & Multimodal Cascades",
+    focus: "CLIP/SigLIP2 visual search, VLM structured JSON extraction, and hybrid cascades where a fast local detector triggers the VLM only when needed.",
+    why: "VLMs are powerful and expensive. The engineering win is knowing when not to call one and how to make its output machine-checkable.",
     outcomes: [
-      "Separate server and client responsibilities deliberately",
-      "Use server actions and streaming without mystery",
-      "Implement sessions and protected routes",
-      "Debug hydration and caching bugs"
+      "Build image-text embeddings and a visual search index",
+      "Extract schema-valid JSON from a VLM with a repair loop",
+      "Design a cascade with an explicit trigger policy",
+      "Measure accuracy, cost and latency saved against always-VLM"
     ],
-    skills: ["typescript", "systems", "shipping"],
+    skills: ["vision", "agents", "production"],
+    cert: "c05",
+    sideProjectBridge: "Add a natural-language search box or a VLM explanation layer to your vision side project, but only trigger it when the cheap detector is unsure.",
     tasks: [
-      { id: "t1", type: "study", title: "Next.js App Router", est: 150, detail: "Rendering models, caching, server actions, streaming. Do the official course." },
-      { id: "t2", type: "build", title: "Port one Atlas flow to Next.js", est: 240, detail: "Server components, actions, validation, error boundaries." },
-      { id: "t3", type: "build", title: "Auth: sessions, middleware, CSRF", est: 150, detail: "httpOnly cookies, rotation, protected routes, safe redirects." },
-      { id: "t4", type: "drill", title: "Streaming, Suspense and error boundaries", est: 90, detail: "Make slow data feel fast. Measure perceived latency." },
-      { id: "t5", type: "drill", title: "Debug hydration and caching", est: 90, detail: "Cause three classic bugs, fix them, write the checklist." },
-      { id: "t6", type: "write", title: "When to choose Next.js versus FastAPI plus React", est: 60 }
+      { id: "t1", type: "study", title: "CLIP/SigLIP2 embeddings and visual search", est: 240, detail: "Embed 100 images and 20 text queries, rank by cosine similarity, and inspect the failure cases." },
+      { id: "t2", type: "build", title: "VLM JSON extraction with schema validation", est: 300, detail: "Prompt, JSON schema, parse and repair loop, reject invalid output, and log token cost." },
+      { id: "t3", type: "build", title: "Fast detector to VLM cascade", est: 240, detail: "Call the VLM only when detector confidence is low or the object is novel; cache results and enforce a per-minute budget." },
+      { id: "t4", type: "drill", title: "A/B always-VLM versus cascade", est: 240, detail: "Run the same 30 cases, compare accuracy, latency and cost, and write the decision rule." },
+      { id: "t5", type: "cert", title: "Hugging Face CV course and cascade write-up", est: 180, detail: "Complete c05; publish a one-page architecture and results table." }
     ],
-    deliverable: "A full-stack TypeScript slice deployed to a preview URL.",
-    gate: "You can explain what runs on the server, what ships to the browser, and why.",
+    deliverable: "A visual search or cascade demo with schema-valid VLM output, a trigger policy and an A/B cost/latency table.",
+    gate: "The cascade matches or beats always-VLM accuracy on 30 cases while cutting cost or p95 latency, and every VLM output is schema-valid.",
     resources: [
-      { t: "Next.js Learn", u: "https://nextjs.org/learn" },
-      { t: "Next.js Docs", u: "https://nextjs.org/docs" }
+      { t: "Hugging Face — Computer Vision Course", u: "https://huggingface.co/learn/computer-vision-course" },
+      { t: "OpenCLIP", u: "https://github.com/mlfoundations/open_clip" },
+      { t: "Hugging Face — SigLIP2", u: "https://huggingface.co/docs/transformers/model_doc/siglip2" },
+      { t: "Pydantic v2", u: "https://docs.pydantic.dev/latest/" }
     ]
   },
+
   {
-    id: "m15", week: 15, phase: "p2",
-    title: "Testing & CI/CD",
-    focus: "A test suite is a product feature: fast, trustworthy and hard to ignore.",
-    why: "AI makes code cheap. Verification is the bottleneck, so your safety net is the differentiator.",
+    id: "m11", week: 11, phase: "p1",
+    title: "Edge Optimization, ONNX/NCNN & Local Hardware AI",
+    focus: "PyTorch to ONNX/NCNN export, FP16/INT8 quantization, benchmarking p50/p95 FPS on CPU/old PC/Pi/Jetson and local inference servers.",
+    why: "A model that only runs in a notebook is not a product. Edge constraints teach you which accuracy and latency tradeoffs actually matter.",
     outcomes: [
-      "Define a test strategy instead of chasing coverage",
-      "Build factories and isolated test data",
-      "Cover critical journeys end to end",
-      "Make a red pipeline block merge"
+      "Export PyTorch to ONNX and validate output parity",
+      "Quantize a model and quantify the accuracy delta",
+      "Benchmark p50/p95 across at least two devices",
+      "Serve a local model with health, metrics and a stable API"
     ],
-    skills: ["shipping", "systems"],
+    skills: ["vision", "production"],
+    sideProjectBridge: "Export your side project's model to ONNX, serve it locally and replace the PyTorch call path; record the latency and memory delta.",
     tasks: [
-      { id: "t1", type: "study", title: "Test strategy: pyramid, trophy, contract tests", est: 90, detail: "What to test at each layer, and what not to test at all." },
-      { id: "t2", type: "write", title: "Atlas test strategy document", est: 90, detail: "For each layer: purpose, speed budget, data strategy, examples." },
-      { id: "t3", type: "build", title: "Factories, fixtures and a clean test database", est: 150, detail: "Migrations applied per run. No shared mutable state, no order dependence." },
-      { id: "t4", type: "build", title: "Five Playwright journeys", est: 150, detail: "Critical paths only. Trace on failure, deterministic waits, no sleeps." },
-      { id: "t5", type: "build", title: "GitHub Actions pipeline", est: 150, detail: "Lint, typecheck, unit, e2e, build, preview deploy. Required checks on main." },
-      { id: "t6", type: "drill", title: "Kill a flaky test", est: 90, detail: "Quarantine policy, retry rules, root cause. Rewrite it so it cannot flake." }
+      { id: "t1", type: "study", title: "ONNX export and runtime basics", est: 240, detail: "torch.onnx.export, dynamic axes, onnxruntime session and a parity check within tolerance." },
+      { id: "t2", type: "build", title: "FP16/INT8 quantization and accuracy delta", est: 300, detail: "Quantize static or dynamic, compare mAP or accuracy, and document what broke." },
+      { id: "t3", type: "build", title: "Benchmark p50/p95 on two devices", est: 240, detail: "Warmup, 100+ runs, batch one, CPU threads and memory; a table per device and model variant." },
+      { id: "t4", type: "build", title: "Local inference service", est: 240, detail: "FastAPI or minimal HTTP server, /healthz, /predict, metrics, timeout and graceful shutdown." },
+      { id: "t5", type: "write", title: "Hardware decision memo", est: 180, detail: "One page: device, model, latency, cost, privacy, recommendation and what would change it." }
     ],
-    deliverable: "A CI pipeline with required checks and a documented test strategy.",
-    gate: "A red pipeline blocks merge, and a broken test is fixed rather than skipped.",
+    deliverable: "An ONNX/quantized local inference service plus a two-device benchmark table and hardware memo.",
+    gate: "The exported model passes a parity check, the service reports p95 latency on named hardware, and the memo defends one device choice with numbers.",
     resources: [
-      { t: "Playwright", u: "https://playwright.dev/docs/intro" },
-      { t: "GitHub Actions", u: "https://docs.github.com/en/actions" },
-      { t: "Vitest", u: "https://vitest.dev/guide/" }
+      { t: "ONNX Runtime docs", u: "https://onnxruntime.ai/docs/" },
+      { t: "PyTorch — ONNX export", u: "https://pytorch.org/docs/stable/onnx.html" },
+      { t: "ONNX Runtime — Quantization", u: "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html" },
+      { t: "FastAPI tutorial", u: "https://fastapi.tiangolo.com/tutorial/" }
     ]
   },
+
   {
-    id: "m16", week: 16, phase: "p2",
-    title: "Secure Defaults",
-    focus: "Threat model first, then write code that fails safely.",
-    why: "The cheapest security win is designed in. AI-generated code is confidently insecure.",
+    id: "m12", week: 12, phase: "p1",
+    title: "Arc 2 Build Week: Ship Your Live Vision App",
+    focus: "Ship and benchmark a real-time local vision app (Waink, SmartPotato v2 or any vision side project) with a measured FPS/latency budget and a failure gallery.",
+    why: "This is the proof that the vision arc produced a product, not a pile of notebooks. Constraints make the design real.",
     outcomes: [
-      "Run a STRIDE threat model on your own app",
-      "Exploit and fix the OWASP classics",
-      "Enforce authorization in the data layer",
-      "Put secrets and supply-chain scanning in CI"
+      "Define and enforce an end-to-end latency budget",
+      "Ship one polished interaction instead of ten demos",
+      "Document failures with evidence and fixes",
+      "Publish a demo a stranger can run in five commands"
     ],
-    skills: ["shipping", "systems", "judgment"],
+    skills: ["vision", "production", "python"],
+    sideProjectBridge: "Use your own live vision side project if it has a camera loop; the gate is the same latency budget, failure gallery and one polished interaction.",
     tasks: [
-      { id: "t1", type: "study", title: "OWASP Top 10, ASVS level 2, STRIDE", est: 120 },
-      { id: "t2", type: "build", title: "Threat model Atlas", est: 120, detail: "Assets, trust boundaries, ten threats, mitigations, residual risk." },
-      { id: "t3", type: "drill", title: "Break your own app", est: 180, detail: "IDOR, XSS, CSRF, injection, open redirect, mass assignment. Fix each with a test." },
-      { id: "t4", type: "build", title: "Auth hardening", est: 150, detail: "Password hashing, session rotation, rate limits, lockout, MFA-ready design." },
-      { id: "t5", type: "build", title: "Secrets and supply chain", est: 120, detail: "gitleaks, dependency audit, semgrep in CI. Rotate a leaked key for practice." },
-      { id: "t6", type: "write", title: "Security checklist and incident note template", est: 60 }
+      { id: "t1", type: "build", title: "Lock the interaction spec and latency budget", est: 180, detail: "One user story, one trigger, one success metric, a frame-budget table and a failure policy." },
+      { id: "t2", type: "build", title: "Build the interactive feature end to end", est: 360, detail: "Capture to detect/landmark to decision to visible feedback; config file; no blocking calls." },
+      { id: "t3", type: "build", title: "Benchmark and build the failure gallery", est: 300, detail: "p50/p95 FPS and latency, ten failure clips, root cause and a fix or accepted limit." },
+      { id: "t4", type: "write", title: "Record the demo and write the README", est: 180, detail: "A 3-minute demo, setup in five commands, an architecture diagram and limitations." },
+      { id: "t5", type: "ship", title: "Package and run the local service", est: 240, detail: "One-command launch, health check, logs, model/runtime versions and a fresh-machine test." }
     ],
-    deliverable: "A threat model, fixed vulnerabilities and scanning in CI.",
-    gate: "You can name the trust boundary for every input and the control that protects it.",
+    deliverable: "Sightline/Waink Lab: a polished local vision app, benchmark table, failure gallery, demo video and runnable README.",
+    gate: "A stranger can run the app from the README, the p95 frame time meets the stated budget, and ten failure cases are documented with evidence.",
     resources: [
-      { t: "OWASP Top 10", u: "https://owasp.org/www-project-top-ten/" },
-      { t: "OWASP ASVS", u: "https://owasp.org/www-project-application-security-verification-standard/" },
-      { t: "Semgrep", u: "https://semgrep.dev/docs/" }
-    ]
-  },
-  {
-    id: "m17", week: 17, phase: "p2",
-    title: "Deploy & Operate",
-    focus: "Ship it, watch it, roll it back.",
-    why: "The gap between a demo and a product is operations. This is where most self-taught developers stop.",
-    outcomes: [
-      "Build a small, non-root production image",
-      "Run migrations safely against live data",
-      "Instrument logs, metrics and traces",
-      "Deploy, detect and roll back in minutes"
-    ],
-    skills: ["systems", "shipping"],
-    tasks: [
-      { id: "t1", type: "study", title: "12-Factor, SRE introduction, Docker fundamentals", est: 120 },
-      { id: "t2", type: "build", title: "Production Dockerfile", est: 120, detail: "Multi-stage, non-root, pinned, healthcheck, small. Scan it for vulnerabilities." },
-      { id: "t3", type: "build", title: "Deploy Atlas for real", est: 180, detail: "Managed Postgres, env config, TLS, custom domain, backups, a staging environment." },
-      { id: "t4", type: "build", title: "Observability", est: 180, detail: "Structured logs, request IDs, RED metrics, OpenTelemetry traces, error tracking." },
-      { id: "t5", type: "build", title: "Dashboards and alerts that wake nobody unnecessarily", est: 120, detail: "Error rate, p95 latency, saturation, queue depth. Every alert has an action." },
-      { id: "t6", type: "drill", title: "Rollback and restore drill", est: 120, detail: "Bad deploy, bad migration, database restore. Time the whole thing." }
-    ],
-    deliverable: "A live URL, a dashboard, a runbook and a completed rollback drill.",
-    gate: "You can deploy, detect and roll back a bad change in under fifteen minutes.",
-    resources: [
-      { t: "12-Factor App", u: "https://12factor.net/" },
-      { t: "Google SRE Book", u: "https://sre.google/sre-book/introduction/" },
-      { t: "OpenTelemetry", u: "https://opentelemetry.io/docs/" }
+      { t: "OpenCV Python tutorials", u: "https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html" },
+      { t: "Ultralytics YOLO docs", u: "https://docs.ultralytics.com/" },
+      { t: "MediaPipe solutions guide", u: "https://ai.google.dev/edge/mediapipe/solutions/guide" },
+      { t: "ONNX Runtime docs", u: "https://onnxruntime.ai/docs/" }
     ]
   }
 );

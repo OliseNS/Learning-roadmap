@@ -1,220 +1,179 @@
-/* Modules 29–36 — Phase 4 (Production) and Phase 5 (Mastery) */
+/* Modules 19–24 — Arc 04 (p3): Tony Stark & AI Consulting */
 window.CURRICULUM.modules.push(
   {
-    id: "m29", week: 29, phase: "p4",
-    title: "Evals That Change Decisions",
-    focus: "Evals are tests for non-deterministic systems.",
-    why: "Without evals you are guessing whether the last change helped. With bad evals you are guessing confidently.",
+    id: "m19", week: 19, phase: "p3",
+    title: "Multi-Agent Orchestration, Fine-Tuning & Model Economics",
+    focus: "Choose the simplest architecture that passes the eval, then make it cheap enough to run.",
+    why: "Multi-agent systems and fine-tunes are expensive answers to questions a workflow or a better prompt might solve. You will measure both against a single-agent baseline and build a router that spends money only where quality demands it.",
     outcomes: [
-      "Build datasets from real failures, not imagination",
-      "Calibrate an LLM judge against human labels",
-      "Cluster errors into fixable categories",
-      "Gate deploys on eval results"
+      "Decide between workflow, single agent, subagents and fine-tuning with evidence",
+      "Build an orchestrator with explicit handoff contracts, budgets and traces",
+      "Route tasks across cheap, frontier and local models by measured quality",
+      "Evaluate whether LoRA/SFT beats prompting or RAG on your own data"
     ],
-    skills: ["ai", "shipping", "judgment"],
+    skills: ["agents", "production", "python"],
+    cert: "c08",
+    sideProjectBridge: "Route your side project's cheap tasks to a local or small model and keep the frontier model for the hard 10%; measure the cost difference.",
     tasks: [
-      { id: "t1", type: "study", title: "Hamel on evals and LLM-as-judge", est: 150, detail: "Read both essays. Note where a judge is the wrong tool." },
-      { id: "t2", type: "build", title: "A dataset from real logs", est: 180, detail: "One hundred cases, stratified by difficulty and failure mode. Include the ugly ones." },
-      { id: "t3", type: "build", title: "A judge you can defend", est: 150, detail: "Rubric, pairwise comparison, human calibration on thirty cases, agreement rate." },
-      { id: "t4", type: "drill", title: "Error analysis", est: 120, detail: "Cluster failures, quantify each cluster, pick the top three fixes." },
-      { id: "t5", type: "build", title: "Eval CI", est: 150, detail: "Regression thresholds, flake handling, cost budget, a dashboard humans read." },
-      { id: "t6", type: "write", title: "Eval strategy: what you measure and what you deliberately do not", est: 90 }
+      { id: "t1", type: "study", title: "Single agent, subagents or workflow?", est: 120, detail: "Anthropic's production lessons, when orchestration multiplies cost, and a decision matrix by task properties." },
+      { id: "t2", type: "build", title: "Orchestrator and three specialist subagents", est: 210, detail: "Typed handoffs, shared artifact store, per-agent budgets, timeouts, failure handoff and a full trace." },
+      { id: "t3", type: "drill", title: "Model routing and unit economics", est: 240, detail: "Twenty tasks across cheap, frontier and local models; quality, tokens, cost and latency; rules plus fallback." },
+      { id: "t4", type: "drill", title: "Does LoRA/SFT beat prompting or RAG?", est: 180, detail: "A clean 200-example dataset, a small LoRA or hosted fine-tune, a holdout comparison and a maintenance memo." },
+      { id: "t5", type: "build", title: "Evaluate the orchestrator against a single agent", est: 180, detail: "Same tasks and tools, measure success, cost, latency, steps and human interventions; find where multi-agent loses." },
+      { id: "t6", type: "cert", title: "c08 and the model economics memo", est: 180, detail: "Complete the Hugging Face LLM course assessment, then write cost per 1k requests, margin and break-even." }
     ],
-    deliverable: "An eval suite, a calibration report and a CI gate.",
-    gate: "An eval catches a real regression before a user does.",
+    deliverable: "An orchestrated multi-agent system, a model-routing matrix and a fine-tuning decision memo, all compared to a single-agent baseline.",
+    gate: "The orchestrator beats the single agent on at least one metric without exceeding its cost cap, or you can defend why it does not; the router's savings are measured, not assumed.",
     resources: [
-      { t: "Hamel — Evals", u: "https://hamel.dev/blog/posts/evals/" },
-      { t: "Hamel — LLM-as-judge", u: "https://hamel.dev/blog/posts/llm-judge/" },
-      { t: "OpenAI Evals", u: "https://github.com/openai/evals" }
+      { t: "Anthropic — Multi-agent research system", u: "https://www.anthropic.com/engineering/multi-agent-research-system" },
+      { t: "Anthropic — Building effective agents", u: "https://www.anthropic.com/engineering/building-effective-agents" },
+      { t: "Hugging Face LLM Course", u: "https://huggingface.co/learn/llm-course" },
+      { t: "PEFT / LoRA docs", u: "https://huggingface.co/docs/peft" }
     ]
   },
   {
-    id: "m30", week: 30, phase: "p4",
-    title: "RAG & Retrieval",
-    focus: "Retrieval quality is the ceiling on answer quality.",
-    why: "Most RAG failures are retrieval failures. The model gets blamed for a search problem.",
+    id: "m20", week: 20, phase: "p3",
+    title: "AI Consulting I: Workflow Discovery, ROI & Architecture Memos",
+    focus: "Find the real bottleneck, quantify it honestly, and write the memo a decision-maker will actually read.",
+    why: "Businesses do not buy AI; they buy fewer hours, fewer errors or faster turnaround. This week you learn to find those numbers in a real workflow and to say 'don't use AI' when that is the truthful answer.",
     outcomes: [
-      "Choose chunking and metadata deliberately",
-      "Combine keyword and vector retrieval",
-      "Answer with citations or refuse",
-      "Measure retrieval quality separately from answer quality"
+      "Run a discovery interview that surfaces past behaviour and real costs",
+      "Map a workflow and rank bottlenecks with measured or sourced numbers",
+      "Build a three-scenario ROI model with explicit assumptions",
+      "Write a two-page architecture memo a non-technical owner can act on"
     ],
-    skills: ["ai", "systems"],
+    skills: ["consulting", "production", "agents"],
+    sideProjectBridge: "Audit one workflow in your own side project or job and write the same memo; the practice is the product.",
     tasks: [
-      { id: "t1", type: "study", title: "RAG patterns and pgvector", est: 120, detail: "Chunking, embeddings, hybrid search, reranking, context rot." },
-      { id: "t2", type: "build", title: "Ingestion pipeline", est: 180, detail: "Parse, chunk three ways, metadata, incremental updates, deletion." },
-      { id: "t3", type: "build", title: "Hybrid retrieval", est: 180, detail: "BM25 plus vectors plus filters, then rerank. Compare variants." },
-      { id: "t4", type: "build", title: "Answers with citations and refusals", est: 150, detail: "Every claim traceable. Say I do not know when evidence is weak." },
-      { id: "t5", type: "drill", title: "Retrieval evaluation", est: 150, detail: "Recall at k, MRR, faithfulness. Iterate on one variable at a time." },
-      { id: "t6", type: "write", title: "When not to use RAG", est: 60 }
+      { id: "t1", type: "study", title: "Discovery that finds the real workflow", est: 120, detail: "Past-behaviour questions, stakeholder maps, value-stream notation, baseline metrics and go/no-go criteria." },
+      { id: "t2", type: "drill", title: "Audit a real business workflow", est: 180, detail: "One 45-minute interview, five to seven steps, volume, minutes, rework, tools and confidence levels." },
+      { id: "t3", type: "build", title: "Three-scenario ROI model", est: 180, detail: "Time saved, error reduction, implementation and run cost, adoption sensitivity and payback months." },
+      { id: "t4", type: "write", title: "The two-page client architecture memo", est: 240, detail: "Executive summary, current state, proposed system, data flow, risks, phased plan, ROI and when not to use AI." },
+      { id: "t5", type: "drill", title: "Build-vs-buy and 12-month TCO", est: 210, detail: "Six weighted criteria, three real options, integration and exit costs, a recommendation with conditions." },
+      { id: "t6", type: "write", title: "Red-team your own memo", est: 180, detail: "Pre-mortem, five mitigations with owners, adversarial review from finance, security and ops, then revise." }
     ],
-    deliverable: "A retrieval service with an evaluation dashboard.",
-    gate: "You can show which retrieval change improved answers, and by how much.",
+    deliverable: "A current-state map, a three-scenario ROI model and a two-page client architecture memo for a real workflow.",
+    gate: "The business owner can explain the proposed change, the expected payback and the top risk in their own words after reading the memo.",
     resources: [
-      { t: "pgvector", u: "https://github.com/pgvector/pgvector" },
-      { t: "Context Rot", u: "https://research.trychroma.com/context-rot" }
+      { t: "The Mom Test", u: "https://www.momtestbook.com/" },
+      { t: "NIST AI Risk Management Framework", u: "https://www.nist.gov/itl/ai-risk-management-framework" },
+      { t: "Anthropic — Building effective agents", u: "https://www.anthropic.com/engineering/building-effective-agents" }
     ]
   },
   {
-    id: "m31", week: 31, phase: "p4",
-    title: "Agent Reliability",
-    focus: "Make agents boring: bounded, observable, recoverable.",
-    why: "Reliability is the difference between a demo and a product people trust with real work.",
+    id: "m21", week: 21, phase: "p3",
+    title: "AI Consulting II: Scoping, Rapid Prototypes & Client Delivery",
+    focus: "Turn a promising conversation into a bounded, priced, privacy-safe engagement that ships.",
+    why: "The gap between a good demo and a paid engagement is scope, governance and handover. This week you build the commercial and operational scaffolding around the technical work.",
     outcomes: [
-      "Enforce step, token, time and cost budgets",
-      "Put humans at the right checkpoints",
-      "Make tools idempotent and failures compensable",
-      "Replay a failed run from its trace"
+      "Write a scope and SOW with acceptance criteria, exclusions and change control",
+      "Build a time-boxed discovery prototype that measures one workflow",
+      "Apply data minimisation, retention and a DPIA-lite to a real engagement",
+      "Set an SLA, pitch to a decision-maker and hand over a delivery pack"
     ],
-    skills: ["ai", "systems", "shipping"],
+    skills: ["consulting", "fullstack", "production"],
+    sideProjectBridge: "Productise one thing you already built: write the offer, the demo script and the handover checklist for your side project.",
     tasks: [
-      { id: "t1", type: "study", title: "Reliability patterns and the OWASP LLM Top 10", est: 120 },
-      { id: "t2", type: "build", title: "Budgets and graceful stops", est: 120, detail: "Max steps, tokens, wall clock, cost. Stop with partial results and a useful reason." },
-      { id: "t3", type: "build", title: "Human-in-the-loop gates", est: 150, detail: "Approve, edit-then-apply, audit trail. Measure how often humans override." },
-      { id: "t4", type: "build", title: "Idempotency and compensation", est: 150, detail: "Retries without duplicate side effects. Undo for partial failures." },
-      { id: "t5", type: "drill", title: "Chaos testing", est: 150, detail: "Tool timeouts, rate limits, malformed output, context overflow. Measure recovery time." },
-      { id: "t6", type: "build", title: "Trace replay", est: 120, detail: "Reproduce a failed run from logs, fix the root cause, keep the fixture." }
+      { id: "t1", type: "write", title: "Scope, SOW and pricing", est: 120, detail: "Deliverables, acceptance criteria, milestones, exclusions, client dependencies, change control and three pricing models." },
+      { id: "t2", type: "build", title: "The 48-hour discovery prototype", est: 180, detail: "One workflow, anonymised data, happy path, a five-step demo script and measurements on ten examples." },
+      { id: "t3", type: "drill", title: "Data privacy and governance basics", est: 240, detail: "Data map, PII classification, minimisation, redaction, retention, DPIA-lite, vendor terms and a tested delete path." },
+      { id: "t4", type: "write", title: "Reliability SLA and support model", est: 180, detail: "Availability and latency targets, error budget, measurement, severities, response times, exclusions and model-deprecation clauses." },
+      { id: "t5", type: "drill", title: "Pitch to a non-technical decision-maker", est: 180, detail: "Five slides, a three-minute script in business language, a recorded run and five handled objections." },
+      { id: "t6", type: "ship", title: "Client delivery pack and handover", est: 180, detail: "Runbook, architecture, access transfer, training, acceptance checklist, known issues and next-step proposal." }
     ],
-    deliverable: "A reliable agent harness plus a chaos report.",
-    gate: "A failed run is explainable and replayable from its trace.",
+    deliverable: "A complete client pack: SOW, discovery prototype, privacy assessment, SLA, pitch deck and handover runbook.",
+    gate: "A non-technical decision-maker can repeat the offer, price and next step after a three-minute pitch; the prototype's demo data contains no real PII.",
     resources: [
-      { t: "OWASP LLM Top 10", u: "https://genai.owasp.org/llm-top-10/" },
-      { t: "Anthropic — Building Effective Agents", u: "https://www.anthropic.com/engineering/building-effective-agents" }
+      { t: "GDPR checklist", u: "https://gdpr.eu/checklist/" },
+      { t: "NIST AI RMF", u: "https://www.nist.gov/itl/ai-risk-management-framework" },
+      { t: "Google SRE — SLOs", u: "https://sre.google/sre-book/service-level-objectives/" }
     ]
   },
   {
-    id: "m32", week: 32, phase: "p4",
-    title: "Scale & Performance",
-    focus: "Latency, throughput and cost are product features.",
-    why: "AI apps get expensive and slow precisely when they start being useful.",
+    id: "m22", week: 22, phase: "p3",
+    title: "Flagship Capstone I: Spec, Architecture & Core Engine",
+    focus: "Combine two pillars into one system whose hardest path works end to end.",
+    why: "A flagship is not a bigger tutorial. It is a system with a real user, a risky core, measured behaviour and a story. This week you build the spine and prove the riskiest assumption.",
     outcomes: [
-      "Cache at the right layer with sane invalidation",
-      "Move long work to queues with backpressure",
-      "Find the bottleneck with a load test",
-      "Model cost per user at three scales"
+      "Write an RFC with non-goals, interfaces, budgets and a threat model",
+      "Stand up a repo skeleton whose contracts and CI work before features",
+      "Build the hardest vertical slice with real data and instrumentation",
+      "Create an eval and benchmark harness that can judge the flagship"
     ],
-    skills: ["systems", "shipping", "judgment"],
+    skills: ["agents", "vision", "fullstack"],
+    sideProjectBridge: "Make your flagship the side project you actually want to keep running; choose pillars that reuse W01–W21 artifacts instead of starting over.",
     tasks: [
-      { id: "t1", type: "study", title: "Caching, queueing and performance engineering", est: 120 },
-      { id: "t2", type: "build", title: "Cache layers", est: 150, detail: "Prompt cache, semantic cache, HTTP cache. Explicit invalidation and staleness rules." },
-      { id: "t3", type: "build", title: "Background jobs", est: 180, detail: "Queue, workers, progress, idempotency, dead letter, retries." },
-      { id: "t4", type: "drill", title: "Load test to failure", est: 180, detail: "Ramp until it breaks, identify the bottleneck, fix it, run again." },
-      { id: "t5", type: "drill", title: "Database and connection tuning", est: 120, detail: "Slow query log, indexes, pooling, N+1 under load." },
-      { id: "t6", type: "write", title: "Capacity and cost model", est: 90, detail: "1k, 10k and 100k users. The line where the architecture must change." }
+      { id: "t1", type: "write", title: "Flagship RFC, threat model and eval plan", est: 120, detail: "Two pillars, one user, non-goals, interfaces, failure modes, cost/latency budgets and twenty eval cases." },
+      { id: "t2", type: "build", title: "Architecture skeleton and contracts", est: 180, detail: "Repo layout, versioned interfaces, Docker Compose, CI on an empty skeleton and ADR-001." },
+      { id: "t3", type: "build", title: "Core engine vertical slice", est: 240, detail: "The hardest path with real data, one graceful degradation, per-step latency and cost, and a user walkthrough." },
+      { id: "t4", type: "build", title: "Eval and benchmark harness", est: 240, detail: "Twenty-five cases, deterministic checks, a judge, p50/p95 latency, cost per request and a failure gallery." },
+      { id: "t5", type: "drill", title: "Failure injection and observability", est: 180, detail: "Model timeout, rate limit, malformed output, database down and empty retrieval; retries, circuit breakers, traces." },
+      { id: "t6", type: "write", title: "Build log and demo script", est: 180, detail: "Decisions, dead ends, measurements, open gaps, a three-minute script and a rough recorded run." }
     ],
-    deliverable: "A load-test report, a tuned system and a capacity model.",
-    gate: "You can state your p95, cost per request and next bottleneck without checking a dashboard.",
+    deliverable: "A flagship repo with an RFC, architecture skeleton, working core slice, eval harness and measured latency/cost baseline.",
+    gate: "A stranger can run the core slice from the README, and you can state the flagship's riskiest assumption plus the evidence that it works.",
     resources: [
-      { t: "System Design Primer", u: "https://github.com/donnemartin/system-design-primer" },
-      { t: "Prometheus", u: "https://prometheus.io/docs/introduction/overview/" }
+      { t: "Google — Design docs", u: "https://www.industrialempathy.com/posts/design-docs-at-google/" },
+      { t: "OWASP Threat Dragon", u: "https://owasp.org/www-project-threat-dragon/" },
+      { t: "OpenTelemetry docs", u: "https://opentelemetry.io/docs/" }
     ]
   },
   {
-    id: "m33", week: 33, phase: "p4",
-    title: "Platform & Team Leverage",
-    focus: "Multiply other engineers, not just your own output.",
-    why: "Senior impact is measured in team throughput and system quality, not lines written.",
+    id: "m23", week: 23, phase: "p3",
+    title: "Flagship Capstone II: Evals, Hardening & Public Launch",
+    focus: "Turn a working system into a defensible one, then show it to the world.",
+    why: "Launch quality is mostly subtraction: fix the few failures that matter, remove the claims you cannot prove, and make the demo honest. This is the week the flagship becomes a credential.",
     outcomes: [
-      "Automate the checks your team forgets",
-      "Write standards people actually follow",
-      "Build a tool someone else depends on",
-      "Measure developer experience"
+      "Run repeatable evals and latency/cost benchmarks with variance reported",
+      "Fix the top failure modes and keep them fixed with regression cases",
+      "Deploy with backups, alerts, a rollback drill and a security review",
+      "Publish a 3-minute demo and a technical breakdown with reproducible numbers"
     ],
-    skills: ["shipping", "judgment", "systems"],
+    skills: ["production", "fullstack", "agents"],
+    sideProjectBridge: "Treat the launch as part of the side project's life, not a school deadline: the demo, runbook and eval report are what future users and clients see.",
     tasks: [
-      { id: "t1", type: "study", title: "Platform engineering, DORA and AI review at scale", est: 120 },
-      { id: "t2", type: "build", title: "Repository automation", est: 180, detail: "Templates, required checks, auto-labeling, preview environments, release notes." },
-      { id: "t3", type: "build", title: "Standards that fit on a page", est: 120, detail: "ADR template, style guide, definition of done, security checklist." },
-      { id: "t4", type: "build", title: "An internal tool with a user", est: 240, detail: "A library, CLI or dashboard used by at least one other person for real work." },
-      { id: "t5", type: "drill", title: "Measure before and after", est: 120, detail: "Lead time, deploy frequency, review turnaround. Attribute carefully." },
-      { id: "t6", type: "write", title: "Tech lead memo: three bets for next quarter", est: 90 }
+      { id: "t1", type: "drill", title: "Repeatable eval and latency benchmark", est: 120, detail: "Three runs, variance, p50/p95/p99 under two concurrency levels, cost per request, comparison to W22." },
+      { id: "t2", type: "drill", title: "Fix the top five failure modes", est: 240, detail: "Cluster failures, rank by impact × frequency, write a failing case per fix and prove before/after." },
+      { id: "t3", type: "build", title: "Production deploy, backups and rollback", est: 210, detail: "Provision database and secrets, migration job, health checks, five alerts, restore drill and timed rollback." },
+      { id: "t4", type: "build", title: "Security and privacy review", est: 180, detail: "Re-test authz, rate limits, injection, secrets and dependencies; check PII retention and deletion; record residual risk." },
+      { id: "t5", type: "ship", title: "The three-minute walkthrough", est: 180, detail: "Problem, live demo, architecture, eval numbers, one honest limitation, captions and a clear next step." },
+      { id: "t6", type: "write", title: "Deep technical breakdown and launch", est: 180, detail: "A 1,500-word post with diagrams, tradeoffs, eval table, failures and links; publish and request peer review." }
     ],
-    deliverable: "Tooling, standards and an impact memo.",
-    gate: "Someone else ships faster because of something you built.",
+    deliverable: "A deployed flagship with a benchmark report, hardened security posture, rollback evidence, demo video and published technical breakdown.",
+    gate: "The eval report reproduces from a clean checkout, the rollback drill completes in under ten minutes, and every number in the demo traces to a committed artifact.",
     resources: [
-      { t: "Google Engineering Practices", u: "https://google.github.io/eng-practices/" },
-      { t: "DORA", u: "https://dora.dev/" }
-    ]
-  },
-
-  {
-    id: "m34", week: 34, phase: "p5",
-    title: "Capstone: Spec & Build",
-    focus: "One ambitious AI-native product, spec-first and eval-first.",
-    why: "The capstone is the proof. It should be the best thing you have built.",
-    outcomes: [
-      "Write a spec a stranger could build from",
-      "Design architecture, threat model and evals before code",
-      "Ship a vertical slice in production shape",
-      "Put it in front of real users in week one"
-    ],
-    skills: ["ai", "shipping", "judgment", "systems"],
-    tasks: [
-      { id: "t1", type: "write", title: "Capstone spec", est: 150, detail: "Problem, users, non-goals, success metrics, risks, the job to be done." },
-      { id: "t2", type: "build", title: "Architecture, threat model and eval plan", est: 120, detail: "Before code. Diagrams, boundaries, failure modes, what good looks like." },
-      { id: "t3", type: "build", title: "Vertical slice end to end", est: 240, detail: "One user journey, production shape: auth, data, UI, logs, deploy." },
-      { id: "t4", type: "build", title: "Eval harness before more features", est: 180, detail: "Golden set, judge, CI gate. Then expand scope." },
-      { id: "t5", type: "ship", title: "Ship weekly to real users", est: 240, detail: "Feedback, traces, support. Iterate on evidence." },
-      { id: "t6", type: "write", title: "Build log: decisions, tradeoffs, surprises", est: 90 }
-    ],
-    deliverable: "A deployed vertical slice, a spec and a working eval harness.",
-    gate: "A real user completes the core job without your help.",
-    resources: [
-      { t: "The Modern Software Developer", u: "https://themodernsoftware.dev" }
+      { t: "Google SRE Workbook — Postmortems", u: "https://sre.google/workbook/postmortem-culture/" },
+      { t: "OWASP ASVS", u: "https://owasp.org/www-project-application-security-verification-standard/" },
+      { t: "OpenTelemetry docs", u: "https://opentelemetry.io/docs/" }
     ]
   },
   {
-    id: "m35", week: 35, phase: "p5",
-    title: "Capstone: Harden & Launch",
-    focus: "Harden, measure, launch and tell the story.",
-    why: "Shipping is a skill. So is explaining what you shipped and what you learned.",
+    id: "m24", week: 24, phase: "p3",
+    title: "Portfolio, Certificates & Consulting Launchpad",
+    focus: "Make the proof legible: one positioning, three case studies, all credentials, one offer.",
+    why: "Work that cannot be found does not compound. This week you turn 23 weeks of artifacts into a portfolio, a credential wall and a consulting pipeline that can run without another course.",
     outcomes: [
-      "Harden for failure and abuse",
-      "Put quality and cost on a dashboard",
-      "Run a launch and collect feedback",
-      "Write a case study worth reading"
+      "State a specific positioning backed by three proof pillars",
+      "Publish a portfolio with real case studies, demos and metrics",
+      "Verify and display every earned certificate with credential URLs",
+      "Leave with a productised offer, outreach kit and 90-day cadence"
     ],
-    skills: ["shipping", "judgment", "ai"],
+    skills: ["consulting", "production"],
+    sideProjectBridge: "Your side project becomes case study #1: write the problem, baseline, intervention and measured result while the details are fresh.",
     tasks: [
-      { id: "t1", type: "build", title: "Harden the system", est: 180, detail: "Errors, rate limits, backups, rollback, load test. Fail gracefully everywhere." },
-      { id: "t2", type: "build", title: "Security review and dependency audit", est: 150, detail: "Threat model, secrets, authz, injection, supply chain. Fix the top findings." },
-      { id: "t3", type: "build", title: "Dashboards, alerts and a runbook", est: 120, detail: "Quality, cost, latency, errors. Every alert has an owner and an action." },
-      { id: "t4", type: "build", title: "Polish for strangers", est: 150, detail: "Onboarding, empty states, docs, demo data, a 3-minute path to value." },
-      { id: "t5", type: "ship", title: "Launch publicly", est: 120, detail: "Public URL, announcement, feedback channel. Watch the first 48 hours." },
-      { id: "t6", type: "write", title: "Case study", est: 180, detail: "Problem, architecture, evals, results, incidents, what you would do differently." }
+      { id: "t1", type: "write", title: "Positioning and the three proof pillars", est: 150, detail: "One-line thesis, three evidence-backed pillars, three audience bios and a ten-gap audit of the current site." },
+      { id: "t2", type: "build", title: "Upgrade olisemeka.dev", est: 210, detail: "Home, three case studies, certificates, writing and contact; proof links, Lighthouse, SEO and accessibility." },
+      { id: "t3", type: "build", title: "LinkedIn and the verified certificate wall", est: 210, detail: "Headline, about, featured links, every credential URL checked, two case-study posts, five recommendations requested." },
+      { id: "t4", type: "write", title: "Two business AI consulting case studies", est: 210, detail: "Problem, baseline, intervention, measured outcome, architecture, ROI, what you would change; permission and anonymisation." },
+      { id: "t5", type: "write", title: "Productised offer and outreach kit", est: 180, detail: "Three offers with scope and price, a twenty-target list, a 120-word email and a weekly pipeline cadence." },
+      { id: "t6", type: "write", title: "The 90-day Tony Stark lab cadence", est: 180, detail: "Weekly deep-work and shipping blocks, output metrics, three quarterly themes and a scheduled first review." }
     ],
-    deliverable: "A live product, a case study and a demo video.",
-    gate: "You would put this in front of a hiring manager without caveats.",
+    deliverable: "An upgraded olisemeka.dev, a verified certificate wall, two published consulting case studies, a productised offer and a 90-day operating cadence.",
+    gate: "Every claim on the site links to evidence, every certificate has a working credential URL, and the offer can be explained in one sentence with a price range.",
     resources: [
-      { t: "Anthropic — Context Engineering", u: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" }
-    ]
-  },
-  {
-    id: "m36", week: 36, phase: "p5",
-    title: "Career & The Frontier",
-    focus: "Turn the program into the next role, then specialize.",
-    why: "CS146S week 10: human value moves up the stack. Position yourself there deliberately.",
-    outcomes: [
-      "Present three projects with evidence",
-      "Tell five stories with metrics",
-      "Run a real interview loop",
-      "State a thesis about where the field goes"
-    ],
-    skills: ["judgment", "shipping", "ai"],
-    tasks: [
-      { id: "t1", type: "build", title: "Portfolio with three deep projects", est: 180, detail: "README, demo, tests, architecture, writeup. No tutorial clones." },
-      { id: "t2", type: "write", title: "Resume and narrative", est: 120, detail: "Five stories with metrics. AI leverage, judgment, shipped outcomes." },
-      { id: "t3", type: "drill", title: "Interview loop preparation", est: 240, detail: "Thirty DS&A, ten system design, ten AI engineering scenarios. Timed and recorded." },
-      { id: "t4", type: "build", title: "Public body of work", est: 180, detail: "Three meaningful open-source contributions or one maintained project." },
-      { id: "t5", type: "write", title: "Thesis: where software engineering goes next", est: 150, detail: "And where you intend to sit in that picture." },
-      { id: "t6", type: "review", title: "Mock interviews and gap repair", est: 120, detail: "Get feedback from someone who hires. Fix the top three gaps." }
-    ],
-    deliverable: "Portfolio, resume, interview log and thesis essay.",
-    gate: "You can defend every line on your resume and every tradeoff in your projects.",
-    resources: [
-      { t: "The Pragmatic Engineer", u: "https://blog.pragmaticengineer.com/" },
-      { t: "Teach Yourself CS", u: "https://teachyourselfcs.com/" },
-      { t: "CS146S", u: "https://themodernsoftware.dev" }
+      { t: "Anthropic Academy", u: "https://anthropic.skilljar.com/" },
+      { t: "Hugging Face Learn", u: "https://huggingface.co/learn" },
+      { t: "Patrick McKenzie — Don't end the week with nothing", u: "https://training.kalzumeus.com/newsletters/archive/do-not-end-the-week-with-nothing" }
     ]
   }
 );

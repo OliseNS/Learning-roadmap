@@ -1,14 +1,53 @@
-# AI SWE OS
+# AI SWE OS v2.0
 
-> A 42-week, build-first curriculum for becoming a high-quality software engineer in the AI era: deep Python and TypeScript, real shipped applications, agents and evals, and a computer vision specialization. Ships as a local desktop app with SQLite persistence and a focus mode.
+> A 24-week, Python-first curriculum for becoming a “Tony Stark” AI & Vision Systems Engineer: agent harnesses from scratch, MCP, real-time computer vision, production AI, and practical consulting. Includes a side-project lab, a free certificate track, SQLite persistence and a focus mode. Zero front-end dependencies; works from `file://`.
 
 ## Start here
 
-- [The plan](PLAN.md): the thesis, operating system, focus protocol, phase gates, mastery checklists, projects and career strategy.
-- [Curriculum index](CURRICULUM.md): all 42 modules, 251 tasks, deliverables and readings in one Markdown file.
+- [How to take the course](COURSE.md): first session, weekly rhythm, Use AI Well protocol, side projects, certificates, pacing and FAQ. Read this first.
+- [The plan](PLAN.md): thesis, operating system, four arcs, mastery checklists, five projects, assessment, portfolio and career strategy.
+- [Curriculum index](CURRICULUM.md): 24 modules, task counts, deliverables, readings, free certificate table and side-project bridges.
 - [Desktop app guide](APP.md): run the SQLite-backed app window, data paths, backup and troubleshooting.
-- [The tracker](index.html): the dependency-free web app; browser storage when no local server is running.
+- [The tracker](index.html): dependency-free web app; browser storage when no local server is running.
 - [README](README.md): how to run, customize and back up.
+
+## Key facts
+
+- Duration: 24 weeks, four six-week arcs.
+- Pace: 20+ hours/week standard; ~460–520 task-hours.
+- Language: Python-first. Web/backend is learned through AI-leveraged engineering: specs, contracts, schemas and verification first.
+- Arcs: 01 Command (W1–6), 02 Vision & Edge (W7–12), 03 Production & AI-Leveraged Full-Stack (W13–18), 04 Tony Stark & AI Consulting (W19–24).
+- Projects: Jarvis Core (pr1), Sightline / Waink Lab (pr2), Production AI App (pr3), Tony Stark Flagship (pr4), Consulting Kit & Portfolio Upgrade (pr5).
+- Free certificates: 10, integrated into the matching weeks (Anthropic Academy, Hugging Face, Kaggle Learn, freeCodeCamp).
+- Tracker: tasks, proof/evidence, module gate sign-offs, free-certificate checklist, projects, notes, habits, focus sessions, SQLite or localStorage.
+
+## The Use AI Well protocol
+
+1. Spec First — write the contract, schema or dataflow before prompting for code.
+2. Trace & Explain — trace one critical path end-to-end in plain English.
+3. Break & Debug — inject one bug or edge case and diagnose it with a debugger, profiler, log or test.
+4. Prove It — close with deterministic tests, eval scores, FPS/latency benchmarks or threat-model checks.
+
+AI output is a draft until you have read it, traced it and proved it.
+
+## Side-Project Lab
+
+Every module has a `sideProjectBridge` for applying the week to an active side project. Every build week (W6, W12, W18, W22–23) accepts the default starter project or Bring-Your-Own-Build under the same acceptance criteria. The anti-derailment rule: the side project must still satisfy the current week's technical gate.
+
+## Free Certificates Track
+
+- c01 Claude Code 101 / Agentic Coding — Anthropic Academy — W01
+- c02 Building with the Claude API — Anthropic Academy — W04
+- c03 Introduction to Model Context Protocol — Anthropic Academy — W05
+- c04 Intro to Deep Learning & Computer Vision — Kaggle Learn — W08
+- c05 Computer Vision Course — Hugging Face — W10
+- c06 AI Agents Course — Hugging Face — W15
+- c07 Model Context Protocol Course — Hugging Face + Anthropic — W17
+- c08 LLM Course — Hugging Face — W19
+- c09 Scientific Computing with Python — freeCodeCamp — W06 (optional)
+- c10 Relational Database — freeCodeCamp — W13 (optional)
+
+Tick **Earned** in the tracker only after the issuer confirms; paste the public credential URL into **Skills → Free Certificates**.
 
 ## App commands
 
@@ -17,18 +56,23 @@
 - `./uninstall-app.sh` — remove both launchers; progress is untouched.
 - `./app.py stop` — stop the background server.
 - `./app.py status` — show URL, database and last save.
+- `python3 -m http.server 8000` — browser mode at <http://localhost:8000>.
+- `node tools/build-curriculum.cjs` — regenerate `CURRICULUM.md` from `data/meta.js` and `data/modules-1..4.js`.
 
 ## Core sources
 
-- [Stanford CS146S](https://themodernsoftware.dev): the course this plan is built around.
-- [CS146S assignments](https://github.com/mihail911/modern-software-dev-assignments): the public lab code.
+- [Anthropic Academy](https://anthropic.skilljar.com/): Claude Code, Claude API and MCP courses.
+- [Hugging Face Learn](https://huggingface.co/learn): agents, MCP, computer vision and LLM courses.
+- [Kaggle Learn](https://www.kaggle.com/learn): practical deep learning and computer vision.
+- [freeCodeCamp](https://www.freecodecamp.org/learn/): scientific computing with Python and relational databases.
 - [MIT Missing Semester](https://missing.csail.mit.edu/): shell, git, editors and debugging.
-- [Learn Git Branching](https://learngitbranching.js.org/?locale=en_US): the interactive Git course used in week one.
 - [CS231n](https://cs231n.github.io/): computer vision foundations.
 - [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents): workflows versus agents.
 
-## Notes
+## Data and state notes
 
+- Curriculum data: `data/meta.js` + `data/modules-1..4.js`, with `data/steps-1..4.js` and `data/briefs-1..4.js` for task guides.
+- Proof state: `evidence` maps `"m01.t1"` to a link/note; `gates` maps `"m01"` to `{ passed, note, at }`; `certs` maps `"c01"` to `{ earned, url, at }`.
 - Progress persists in `.data/ai-swe-os.db` when the desktop app runs; the browser copy is a mirror.
-- All library resources are free unless explicitly marked Paid.
-- Focus mode stores sessions, intentions and parked distractions in SQLite.
+- Library resources are free unless explicitly marked Paid.
+- Focus mode stores sessions, intentions and parked distractions.

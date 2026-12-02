@@ -141,6 +141,24 @@ CREATE TABLE IF NOT EXISTS parked (
     at TEXT NOT NULL,
     text TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS task_evidence (
+    module_id TEXT NOT NULL,
+    task_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (module_id, task_id)
+);
+CREATE TABLE IF NOT EXISTS module_gates (
+    module_id TEXT PRIMARY KEY,
+    passed INTEGER NOT NULL DEFAULT 0,
+    note TEXT NOT NULL DEFAULT '',
+    at TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS certificates (
+    cert_id TEXT PRIMARY KEY,
+    earned INTEGER NOT NULL DEFAULT 0,
+    url TEXT NOT NULL DEFAULT '',
+    at TEXT NOT NULL DEFAULT ''
+);
 CREATE TABLE IF NOT EXISTS meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -249,6 +267,27 @@ def load_state() -> dict | None:
             for row in conn.execute("SELECT id, at, text FROM parked ORDER BY at DESC, rowid DESC LIMIT 500")
         ]
 
+        evidence = {
+            f"{row['module_id']}.{row['task_id']}": row["text"]
+            for row in conn.execute("SELECT module_id, task_id, text FROM task_evidence")
+        }
+        gates = {
+            row["module_id"]: {
+                "passed": bool(row["passed"]),
+                "note": row["note"],
+                "at": row["at"],
+            }
+            for row in conn.execute("SELECT module_id, passed, note, at FROM module_gates")
+        }
+        certs = {
+            row["cert_id"]: {
+                "earned": bool(row["earned"]),
+                "url": row["url"],
+                "at": row["at"],
+            }
+            for row in conn.execute("SELECT cert_id, earned, url, at FROM certificates")
+        }
+
         return {
             "v": 1,
             "startedAt": settings["started_at"],
@@ -264,6 +303,9 @@ def load_state() -> dict | None:
             "sessions": sessions,
             "focusSessions": focus_sessions,
             "parked": parked,
+            "evidence": evidence,
+            "gates": gates,
+            "certs": certs,
         }
     finally:
         conn.close()
@@ -400,6 +442,43 @@ def sanitize_state(raw: object) -> dict:
         if len(parked) >= 500:
             break
 
+    evidence: list[tuple[str, str, str]] = []
+    for key, value in dict_value(raw.get("evidence")).items():
+        if not isinstance(key, str) or key.count(".") != 1:
+            continue
+        module_id, task_id = key.split(".", 1)
+        if not (valid_id(module_id) and valid_id(task_id)):
+            continue
+        body = text_value(value, 4000).strip()
+        if body:
+            evidence.append((module_id, task_id, body))
+
+    gates: list[tuple[str, int, str, str]] = []
+    for module_id, gate in dict_value(raw.get("gates")).items():
+        if not valid_id(module_id) or not isinstance(gate, dict):
+            continue
+        gates.append(
+            (
+                module_id,
+                1 if gate.get("passed") else 0,
+                text_value(gate.get("note"), 2000),
+                text_value(gate.get("at"), 64),
+            )
+        )
+
+    certs: list[tuple[str, int, str, str]] = []
+    for cert_id, cert in dict_value(raw.get("certs")).items():
+        if not valid_id(cert_id) or not isinstance(cert, dict):
+            continue
+        certs.append(
+            (
+                cert_id,
+                1 if cert.get("earned") else 0,
+                text_value(cert.get("url"), 2000).strip(),
+                text_value(cert.get("at"), 64),
+            )
+        )
+
     return {
         "v": 1,
         "startedAt": started_at,
@@ -415,6 +494,9 @@ def sanitize_state(raw: object) -> dict:
         "sessions": sessions,
         "focusSessions": focus_sessions,
         "parked": parked,
+        "evidence": evidence,
+        "gates": gates,
+        "certs": certs,
     }
 
 
@@ -436,6 +518,9 @@ def save_state(raw: object) -> str:
                 conn.execute("DELETE FROM sessions")
                 conn.execute("DELETE FROM focus_sessions")
                 conn.execute("DELETE FROM parked")
+                conn.execute("DELETE FROM task_evidence")
+                conn.execute("DELETE FROM module_gates")
+                conn.execute("DELETE FROM certificates")
 
                 conn.execute(
                     "INSERT INTO settings(id, started_at, hours_per_week, theme, focus_target) "
@@ -478,6 +563,18 @@ def save_state(raw: object) -> str:
                 )
                 conn.executemany(
                     "INSERT INTO parked(id, at, text) VALUES(?, ?, ?)", clean["parked"]
+                )
+                conn.executemany(
+                    "INSERT INTO task_evidence(module_id, task_id, text) VALUES(?, ?, ?)",
+                    clean["evidence"],
+                )
+                conn.executemany(
+                    "INSERT INTO module_gates(module_id, passed, note, at) VALUES(?, ?, ?, ?)",
+                    clean["gates"],
+                )
+                conn.executemany(
+                    "INSERT INTO certificates(cert_id, earned, url, at) VALUES(?, ?, ?, ?)",
+                    clean["certs"],
                 )
                 conn.execute(
                     "INSERT INTO meta(key, value) VALUES('updated_at', ?) "

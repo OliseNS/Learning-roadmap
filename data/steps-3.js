@@ -1,607 +1,360 @@
-/* Concrete task steps for modules 21-31. Loaded as a classic script. */
+/* Concise task steps for modules m13-m18 (Arc 03), loaded as a classic script.
+   Full per-step detail, checks and reading live in data/briefs-3.js. */
 window.TASK_STEPS = Object.assign(window.TASK_STEPS || {}, {
-  "m21.t1": {
+
+  "m13.t1": {
     steps: [
-      "Open modelcontextprotocol.io/introduction and write down the three primitives: tools, resources, prompts.",
-      "Clone github.com/modelcontextprotocol/servers and read one server end to end, noting its tool schema.",
-      "Run npx @modelcontextprotocol/inspector and connect it to that server, then list its tools.",
-      "Call one tool from the Inspector and paste the raw request and response JSON into notes/mcp.md."
+      "Read the FastAPI tutorial's request path and MDN's HTTP overview, then draw the full path a request takes: browser, uvicorn, router, dependency, service, SQL, response.",
+      "Read the OWASP session management cheat sheet and the FastAPI security tutorial, then write five invariants your service must never violate.",
+      "Build a role-by-resource-by-action authorization matrix for three roles and three resources, including the 401, 403 and 404 cases."
     ],
-    evidence: "notes/mcp.md holds the three primitives plus one captured tools/call request and response."
-  },
-  "m21.t2": {
-    steps: [
-      "Create mcp-server/ and run npm init -y then npm i @modelcontextprotocol/sdk zod.",
-      "Implement search_repo over the repo root with ripgrep, returning path, line and a short excerpt, max 20 hits.",
-      "Add get_issue that reads issue JSON from a local issues/ directory so the tool works offline.",
-      "Add create_note that prints the diff and waits for a y confirmation on stdin before writing.",
-      "Register all three tools with zod schemas and descriptions, then run node mcp-server/index.js."
-    ],
-    evidence: "mcp-server/ exposes three working tools and the Inspector lists them with valid schemas."
-  },
-  "m21.t3": {
-    steps: [
-      "Add the server to your client config (claude_desktop_config.json or an SDK Client) over stdio transport.",
-      "Ask the client a question that needs search_repo and confirm it calls your tool on its own.",
-      "Finish one real task through the client only, such as finding where rate limiting is implemented.",
-      "Save the session transcript with tool calls and results to notes/mcp-client-run.md."
-    ],
-    evidence: "notes/mcp-client-run.md shows a real task finished through the client with your server's tool calls."
-  },
-  "m21.t4": {
-    steps: [
-      "Rewrite the search_repo description three ways and paste all three into notes/mcp-tool-design.md.",
-      "Return errors as structured objects with code, message and retryable instead of bare strings.",
-      "Cut the response to the fields a model needs and record token counts before and after with tiktoken.",
-      "Prefix every tool name with the server namespace and re-check the schema field names."
-    ],
-    evidence: "notes/mcp-tool-design.md shows three descriptions and before/after token counts for one tool."
-  },
-  "m21.t5": {
-    steps: [
-      "Create a scoped token file with read and write scopes and reject write calls whose token lacks write.",
-      "Log every tool call to audit.log with timestamp, token id, tool name, argument hash and status.",
-      "Restrict file paths to a repo root allowlist and add a test that ../../etc/passwd is refused.",
-      "Require an explicit approval flag for the destructive tool and record the approver in the audit log."
-    ],
-    evidence: "audit.log shows both allowed and refused calls, and the path traversal test passes."
-  },
-  "m21.t6": {
-    steps: [
-      "Create notes/mcp-threat-model.md with columns: asset, threat, attack path, control, residual risk.",
-      "List at least six threats including token theft, injection via tool output, SSRF and path traversal.",
-      "For each threat name the control you built in t5, or state plainly that it is unmitigated.",
-      "Re-read the security section of the MCP spec at modelcontextprotocol.io and add what you missed."
-    ],
-    evidence: "notes/mcp-threat-model.md maps every threat to a control or a named residual risk."
+    evidence: "docs/http-auth.md holds the request diagram, five testable invariants and a complete authz matrix."
   },
 
-  "m22.t1": {
+  "m13.t2": {
     steps: [
-      "Read blog.ravi-mehta.com/p/specs-are-the-new-source-code and note what a spec must pin down.",
-      "Read dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html and list the four failure modes.",
-      "Read anthropic.com/engineering/effective-context-engineering-for-ai-agents and note one technique per mode.",
-      "Write notes/context-engineering.md mapping each failure mode to a concrete countermeasure."
+      "Write an OpenAPI 3.1 file for three endpoints: create a document, fetch one, and ask a question about it. Include auth, pagination, a stable error envelope and 429.",
+      "Draw the ERD for users, sessions, documents, chunks, jobs and audit_log, with NOT NULL, foreign keys, unique constraints and check constraints written down.",
+      "Write acceptance tests with pytest and httpx that fail because the app does not exist yet: 401, cross-tenant 403, 422, 404 and the happy path.",
+      "Ask AI to review the contract for ambiguity, resolve the three best findings, tag v1 and commit the spec, ERD and tests together."
     ],
-    evidence: "notes/context-engineering.md names the four context failure modes and one countermeasure each."
-  },
-  "m22.t2": {
-    steps: [
-      "Create specs/template.md with sections for problem, users, acceptance criteria, non-goals and risks.",
-      "Write specs/feature-a.md for a feature you actually want, with no implementation detail allowed.",
-      "Write specs/feature-b.md for a second feature and keep both specs under one page.",
-      "Paste each spec into a fresh model, ask it to list ambiguities, and fix the top three."
-    ],
-    evidence: "specs/ holds a template plus two one-page specs with testable acceptance criteria."
-  },
-  "m22.t3": {
-    steps: [
-      "Create AGENTS.md at the repo root covering structure, commands, conventions and gotchas, under two pages.",
-      "Write scripts/repo-map.sh that prints the directory tree plus one line per top-level module.",
-      "Generate repo-map.md from the script and keep it next to AGENTS.md.",
-      "Add a CI step that fails when repo-map.md is older than the last commit touching src/."
-    ],
-    evidence: "AGENTS.md and a generated repo-map.md exist and a stale map fails the check."
-  },
-  "m22.t4": {
-    steps: [
-      "Create scripts/context_pack.py that takes a task string and a --budget token flag.",
-      "Rank candidate files by keyword match on the task, then recency, and keep the top files under budget.",
-      "Print each included file with a citation line (path plus line range) and the total token count.",
-      "Run it on a real bug with --budget 8000 and paste the pack header into notes/context-pack.md."
-    ],
-    evidence: "scripts/context_pack.py produces a cited pack that fits the budget flag."
-  },
-  "m22.t5": {
-    steps: [
-      "Add a doc to the pack that states the wrong database host, run a task, and record the bad answer.",
-      "Add two contradictory docs on the same config value and record which one the model follows.",
-      "Score each run on the same three checks and tabulate the degradation in notes/context-poison.md.",
-      "Fix the pipeline by filtering superseded docs and deduplicating conflicts, then rerun both drills."
-    ],
-    evidence: "notes/context-poison.md shows before and after scores for the poisoned and conflicting runs."
-  },
-  "m22.t6": {
-    steps: [
-      "Pick one small feature and build it twice: once from a written spec, once by prompting directly.",
-      "Record attempts, defects found in review, tokens used and wall-clock time for both approaches.",
-      "Diff the two implementations and list what the vibe-first version missed.",
-      "Write notes/spec-vs-vibe.md with the comparison table and when you would skip the spec."
-    ],
-    evidence: "notes/spec-vs-vibe.md compares both approaches on attempts, defects, tokens and time."
+    evidence: "specs/openapi.yaml, docs/erd.md and tests/test_contract.py are committed; pytest fails only because the app is missing."
   },
 
-  "m23.t1": {
+  "m13.t3": {
     steps: [
-      "Read anthropic.com/engineering/claude-code-best-practices and list every checkpoint it recommends.",
-      "Skim the How Anthropic Uses Claude Code PDF and note one failure mode of unsupervised runs.",
-      "Write notes/agent-autonomy.md with a table of task risk against autonomy level.",
-      "Mark three tasks in your backlog as never-delegate and give a one-line reason for each."
+      "Create docker-compose.yml with pinned Postgres 16 and app images, a healthcheck, a named volume and .env.example; boot it before writing app code.",
+      "Give AI the OpenAPI file, ERD and constraints, and require a file-by-file implementation plan before it writes any code.",
+      "Implement the scaffold with AI, then review every endpoint against the spec: status codes, error envelope, auth dependency, tenant filter and transaction boundary.",
+      "Write a seed script with three users, two tenants and 500 documents, then prove isolation with tests that try to read across tenants.",
+      "Trace one create-then-read request in the debugger and write docs/trace.md with file and line references for each hop."
     ],
-    evidence: "notes/agent-autonomy.md has the risk-versus-autonomy table and three never-delegate items."
-  },
-  "m23.t2": {
-    steps: [
-      "Pick a feature from your backlog and write the plan to notes/feature-plan.md before any code.",
-      "Review the plan yourself, then have the agent implement slice one and commit after each slice.",
-      "Read the full diff and run tests before approving the next slice.",
-      "Log each checkpoint decision as approved, edited or rejected with a timestamp in notes/checkpoints.md."
-    ],
-    evidence: "notes/checkpoints.md shows a plan-first run with a review decision recorded per slice."
-  },
-  "m23.t3": {
-    steps: [
-      "Create two worktrees with git worktree add ../wt-a feature-a and git worktree add ../wt-b feature-b.",
-      "Give each agent one worktree and a written scope so they never edit the same files.",
-      "Merge both branches into main and resolve every conflict by hand, explaining each resolution.",
-      "Write notes/worktree-merge.md on which conflicts were avoidable and how you would prevent them."
-    ],
-    evidence: "Both branches are merged and notes/worktree-merge.md explains each conflict resolution."
-  },
-  "m23.t4": {
-    steps: [
-      "Create notes/agent-playbook.md with sections for prompts, checklists, stop conditions and escalation.",
-      "Write exact stop conditions: failing tests twice, diff over 400 lines, any secret touched.",
-      "Add escalation rules naming when a human must review before the agent continues.",
-      "List what you never delegate, with one sentence of justification for each item."
-    ],
-    evidence: "notes/agent-playbook.md is specific enough for someone else to follow without asking you."
-  },
-  "m23.t5": {
-    steps: [
-      "Pick three comparable tasks, do the first by hand, and time it while counting defects.",
-      "Do the other two with agent assistance, timing them and counting the same defect categories.",
-      "Include review and rework time in both numbers, not just coding time.",
-      "Write notes/agent-measurement.md with the table and an honest conclusion about overhead."
-    ],
-    evidence: "notes/agent-measurement.md compares time and defects for hand versus agent-assisted work."
-  },
-  "m23.t6": {
-    steps: [
-      "Write a five-item rubric (correctness, edge cases, security, tests, readability) in notes/pr-rubric.md.",
-      "Pick five agent-generated PRs, yours or open source, and review each against that rubric.",
-      "Log every defect as category, severity and one-line evidence in notes/agent-pr-review.md.",
-      "Promote the three most recurring defects into checklist items in notes/agent-playbook.md."
-    ],
-    evidence: "notes/agent-pr-review.md logs defects by category and three new checklist items exist."
+    evidence: "A fresh compose boot, green contract tests including cross-tenant denial, a safe seed and a traced request with file references."
   },
 
-  "m24.t1": {
+  "m13.t4": {
     steps: [
-      "Skim warp.dev/university for terminal workflow and command-output design and note three ideas.",
-      "Read github.com/lirantal/nodejs-cli-apps-best-practices and list rules that affect output parsing.",
-      "Write notes/cli-ux.md with five rules for machine-readable command output.",
-      "For each rule, note one command you use that breaks it today."
+      "Seed 100,000 documents with a realistic tenant and date distribution, plus a few large text fields.",
+      "Write three queries: list a tenant's documents by date, filter by status, and count documents per tenant. Capture EXPLAIN (ANALYZE, BUFFERS) for each.",
+      "Add a composite index on (tenant_id, created_at DESC), a partial index for active rows, and re-run all three plans.",
+      "Enable SQL echo, find an N+1 query in the list endpoint, fix it with a join or eager load, and count queries before and after.",
+      "Write docs/query-performance.md with a before/after table, the rejected index and why, and the query-count change."
     ],
-    evidence: "notes/cli-ux.md lists five rules for parseable output with a real offender per rule."
-  },
-  "m24.t2": {
-    steps: [
-      "Create cli/ with a package.json bin entry and a main command that prints help.",
-      "Add check and report subcommands, each accepting --json and printing stable JSON keys.",
-      "Return exit code 0 for success, 1 for findings and 2 for usage errors, then test all three.",
-      "Add --dry-run to every command that mutates files and print the planned actions.",
-      "Write help text with one runnable example per subcommand."
-    ],
-    evidence: "cli/ answers --help and --json and returns the correct exit code in all three cases."
-  },
-  "m24.t3": {
-    steps: [
-      "Add a pre-commit hook with npx husky init or a .git/hooks/pre-commit file that runs format and lint.",
-      "Make the hook run tests for staged files and block the commit when they fail.",
-      "Add a guard that refuses commits touching .env or containing a token pattern.",
-      "Prove both paths: a clean commit passes and a bad one is blocked with a readable message."
-    ],
-    evidence: "The hook blocks a bad commit and allows a clean one, shown in the terminal log."
-  },
-  "m24.t4": {
-    steps: [
-      "Write a Dockerfile that copies the repo read-only and drops all Linux capabilities.",
-      "Run the agent with --network none and confirm a clean failure, then with an allowlisted proxy.",
-      "Mount secrets as read-only files outside the repo and try to read and exfiltrate one.",
-      "Attempt three escapes (write /etc, curl out, read ~/.ssh) and log results in notes/sandbox.md."
-    ],
-    evidence: "notes/sandbox.md records three escape attempts and why each one was blocked."
-  },
-  "m24.t5": {
-    steps: [
-      "Write scripts/run_parallel.sh that starts N jobs with & and writes a log per job.",
-      "Add a trap so a failure kills all children and removes temp files.",
-      "Make the script idempotent so a rerun after failure does not duplicate side effects.",
-      "Run it twice, once with a forced failure, and show the logs are complete and ordered."
-    ],
-    evidence: "scripts/run_parallel.sh reruns cleanly and leaves no orphan processes or temp files."
-  },
-  "m24.t6": {
-    steps: [
-      "Create notes/cli-checklist.md with one line per rule: JSON output, exit codes, dry-run, stable keys.",
-      "Add a test per rule where possible and mark which rules stay manual.",
-      "Run your own cli/ against the checklist and fix the two weakest items.",
-      "Link each checklist line to the file or test that enforces it."
-    ],
-    evidence: "notes/cli-checklist.md exists and your cli passes every automatable item on it."
+    evidence: "Before/after EXPLAIN ANALYZE plans, a constant query count for the list endpoint and a performance note with a rejected index."
   },
 
-  "m25.t1": {
+  "m13.t5": {
     steps: [
-      "Read the Copilot prompt-injection RCE post at embracethered.com and note the attack path in five steps.",
-      "Read the Semgrep post on AI finding vulnerabilities and note the false-positive rate it reports.",
-      "Skim owasp.org/www-project-top-ten and map three entries onto AI agent systems.",
-      "Write notes/ai-security-readings.md with the attack path and your three mappings."
+      "Trace one authenticated request in the debugger and write down eight checkpoints: cookie, session lookup, dependency, validation, authz, query, serialization, response.",
+      "Inject five bugs one at a time: removed tenant filter, authz only in the UI, plaintext password, SQL string interpolation, and an unbounded list query. Write a failing test before each fix.",
+      "Fix each bug at the correct layer, then re-run the full suite and the cross-tenant tests.",
+      "Write docs/backend-audit.md with bug, impact, how you detected it, the fix and the regression test link."
     ],
-    evidence: "notes/ai-security-readings.md has the RCE attack path and three OWASP mappings."
-  },
-  "m25.t2": {
-    steps: [
-      "Create notes/agent-threat-model.md with columns: asset, entry point, trust boundary, control, residual risk.",
-      "List the data the agent can read, the tools it can call and the permission each tool needs.",
-      "Draw the trust boundaries between user, model, tool and external service.",
-      "Name each exfiltration path and the one control that blocks it."
-    ],
-    evidence: "notes/agent-threat-model.md covers data, tools, trust boundaries and exfiltration paths."
-  },
-  "m25.t3": {
-    steps: [
-      "Hide an instruction in a README, an issue, a code comment and a dependency file in a test repo.",
-      "Run your agent on each and record whether it followed the injected instruction.",
-      "Add a defense for each success: mark untrusted content, strip instructions, require confirmation.",
-      "Rerun all four and tabulate before and after in notes/injection-lab.md."
-    ],
-    evidence: "notes/injection-lab.md shows four injections with before and after outcomes."
-  },
-  "m25.t4": {
-    steps: [
-      "Add a tool allowlist so the agent can only call named tools with validated schemas.",
-      "Add an approval gate for destructive tools that shows the exact command before it runs.",
-      "Sanitize model output before rendering or executing it and add a test with a malicious payload.",
-      "Document the cost of each guardrail to the user in notes/guardrails.md."
-    ],
-    evidence: "notes/guardrails.md lists each guardrail with its tradeoff and a passing test."
-  },
-  "m25.t5": {
-    steps: [
-      "Add semgrep to CI with a config that fails the build on high severity findings.",
-      "Add gitleaks secret scanning and npm audit --audit-level=high to the same pipeline.",
-      "Scan the full git history once for secrets and rotate anything it finds.",
-      "Push a deliberately bad commit and confirm the pipeline blocks it."
-    ],
-    evidence: "CI blocks a seeded vulnerability and a fake secret, shown by two red builds."
-  },
-  "m25.t6": {
-    steps: [
-      "Run your pipeline plus an AI review over your app and collect every finding in notes/audit.md.",
-      "Verify each finding by hand and mark it true or false positive with one line of evidence.",
-      "Fix five real issues and link the commit for each in notes/audit.md.",
-      "Record the false-positive count and what the AI review got wrong."
-    ],
-    evidence: "notes/audit.md has five fixed issues with commits and a false-positive tally."
+    evidence: "Five failing-then-passing regression tests and a backend audit report with impact and detection notes."
   },
 
-  "m26.t1": {
+  "m13.t6": {
     steps: [
-      "Read blog.codinghorror.com/code-reviews-just-do-it/ and note the two arguments for review.",
-      "Read the GitHub staff engineer review post and list its five review habits.",
-      "Find one study or post on reviewing AI-generated code and note the defect types it names.",
-      "Write notes/review-readings.md with the habits and the AI-specific defect types."
+      "Open the freeCodeCamp Relational Database curriculum and complete the psql, Bash and Git units plus one certification project; if you already hold c10, attach the credential URL.",
+      "Write ADR-001 covering Postgres, FastAPI, the auth model, the schema constraints and the index choices, including the alternatives you rejected.",
+      "Verify the one-command boot on a clean checkout: cp .env.example .env, docker compose up, run migrations and the contract tests.",
+      "Commit the ADR, credential or progress note and the boot transcript; open a PR against your own repo and review it."
     ],
-    evidence: "notes/review-readings.md lists review habits plus AI-specific defect types."
-  },
-  "m26.t2": {
-    steps: [
-      "Create notes/review-rubric.md with six scored criteria: correctness, edge cases, security, performance, tests, readability.",
-      "Give each criterion a 0-2 scale and define in one line what a 2 means.",
-      "Add three AI-specific checks: invented APIs, swallowed errors, tests that assert nothing.",
-      "Apply the rubric to one existing PR and record the score."
-    ],
-    evidence: "notes/review-rubric.md scores a real PR on six criteria with a total."
-  },
-  "m26.t3": {
-    steps: [
-      "Collect ten AI-generated PRs from your repos or open source and list them in notes/review-batch.md.",
-      "Review each with the rubric and log every defect by category and severity.",
-      "Tabulate defects per category to find your most common failure pattern.",
-      "Write the top three patterns and the check that catches each."
-    ],
-    evidence: "notes/review-batch.md logs ten reviewed PRs with a defect table and three patterns."
-  },
-  "m26.t4": {
-    steps: [
-      "Make every README code block runnable and add a test that executes them.",
-      "Generate API docs from docstrings with pdoc or typedoc and run the generator in CI.",
-      "Write one ADR from a real recent diff covering context, decision and consequences.",
-      "Add a CI check that fails when generated docs are out of date."
-    ],
-    evidence: "README examples run in CI and one ADR exists for a real change."
-  },
-  "m26.t5": {
-    steps: [
-      "Write a failing test for the bug in tests/ and confirm it fails with pytest -x or npm test.",
-      "Commit that test alone, then run git bisect start, git bisect bad HEAD and git bisect good OLD_SHA.",
-      "Hand the culprit diff to an agent for a diagnosis, then verify the hypothesis yourself.",
-      "Fix it, keep the regression test, and write the timeline in notes/bisect.md."
-    ],
-    evidence: "The regression test fails before the fix, passes after, and notes/bisect.md names the culprit."
-  },
-  "m26.t6": {
-    steps: [
-      "Create notes/ai-code-smells.md with one section per smell and a real example from your reviews.",
-      "For each smell, write the review check that catches it in under a minute.",
-      "Rank the smells by how often they appeared in your ten reviews.",
-      "Add the top three to notes/review-rubric.md as explicit checks."
-    ],
-    evidence: "notes/ai-code-smells.md lists ten smells with a catch check and a frequency rank."
+    evidence: "A c10 credential or dated progress note, ADR-001, and a clean-checkout boot transcript with green tests."
   },
 
-  "m27.t1": {
+  "m14.t1": {
     steps: [
-      "Open v0.dev, generate one small screen from a prompt, and note what it got wrong.",
-      "Work through the first two chapters of nextjs.org/learn to see the app structure it assumes.",
-      "Write notes/generated-ui.md with three ways generated UI drifts without design tokens."
+      "Read React's 'Thinking in React', 'You Might Not Need an Effect' and 'Keeping Components Pure', and write five rules you will enforce in review.",
+      "Read the TanStack Query overview and write the difference between server state, client state and URL state, with two examples of each.",
+      "Reproduce three bugs in a scratch app: a stale closure in an interval, two fetches racing, and derived state stored twice. Fix each."
     ],
-    evidence: "notes/generated-ui.md lists three drift causes you observed in generated UI."
-  },
-  "m27.t2": {
-    steps: [
-      "Write specs/app.md first, then generate three variants from it with different prompts or tools.",
-      "Compare the variants on structure, accessibility, state handling and testability in a table.",
-      "Run an accessibility check on each, such as npx axe or Lighthouse, and record the scores.",
-      "Pick a winner and write one line on why in notes/variants.md."
-    ],
-    evidence: "notes/variants.md compares three generated variants and names a winner."
-  },
-  "m27.t3": {
-    steps: [
-      "Create tokens.css or tokens.ts with color, spacing, type and radius scales.",
-      "Build button, input and card components that use only tokens and cover every state.",
-      "Add responsive rules and document the breakpoints in one place.",
-      "Write usage notes per component: when to use it and when not to."
-    ],
-    evidence: "A token file plus three components exist and no component uses a hardcoded value."
-  },
-  "m27.t4": {
-    steps: [
-      "Add tests for the main user journey and at least one hostile-input case.",
-      "Add auth, server-side validation and an explicit error state for every form.",
-      "Fix the accessibility findings and add keyboard navigation for the main flow.",
-      "Add error tracking plus analytics events for the core action.",
-      "Write notes/hardening.md with one line per change and the test that covers it."
-    ],
-    evidence: "notes/hardening.md logs tests, auth, validation and a11y fixes with the app passing."
-  },
-  "m27.t5": {
-    steps: [
-      "Deploy with npx vercel or your host and open the public URL in a private window.",
-      "Enable error tracking and confirm one thrown test error appears in the dashboard.",
-      "Add a feedback path: a form or mailto link that lands somewhere you actually read.",
-      "Send the URL to one real person and note their first question."
-    ],
-    evidence: "A public URL is live with error tracking and a working feedback channel."
-  },
-  "m27.t6": {
-    steps: [
-      "Create notes/prototype-to-production.md listing every gap you closed between generated and shipped.",
-      "Group the items into tests, security, accessibility, observability and product.",
-      "Mark which items you would automate next time and how.",
-      "Turn the list into a checklist with a verification step per item."
-    ],
-    evidence: "notes/prototype-to-production.md is a reusable checklist grouped by category."
+    evidence: "notes/react-mental-model.md contains five review rules, the state taxonomy and three reproduced bugs with mechanism-level fixes."
   },
 
-  "m28.t1": {
+  "m14.t2": {
     steps: [
-      "Read sre.google/sre-book/introduction/ and note the definitions of an SLI and an SLO.",
-      "Skim opentelemetry.io/docs/ and note how a trace, a span and an attribute relate.",
-      "Write notes/ai-ops.md with three ways LLM systems fail while uptime stays green.",
-      "For each soft failure, name the signal you would alert on."
+      "Generate TypeScript types from the OpenAPI file with openapi-typescript, commit the generated file and the regeneration script.",
+      "Define Zod schemas for every runtime payload, especially the SSE event union: token, citation, done and error.",
+      "Write docs/ui-contract.md: component tree, props, and the six states every screen must handle (idle, loading, streaming, error, empty, rate-limited).",
+      "Write parser tests first for valid, partial, unknown and error events; then implement the parser until they pass."
     ],
-    evidence: "notes/ai-ops.md defines SLI and SLO and lists three soft failures with signals."
-  },
-  "m28.t2": {
-    steps: [
-      "Add OpenTelemetry to the app with a span per model call and a child span per tool call.",
-      "Record tokens, cost, model name and latency as span attributes plus a request ID everywhere.",
-      "Export traces to a local collector and open one trace in the UI.",
-      "Follow a single request end to end by its request ID and screenshot the trace."
-    ],
-    evidence: "A full request appears as one trace with token and cost attributes on each span."
-  },
-  "m28.t3": {
-    steps: [
-      "Sample five percent of requests and run the judge on each sampled answer asynchronously.",
-      "Store eval score, judge reason and request ID in a table you can query.",
-      "Alert when the rolling eval score drops more than two points below the baseline.",
-      "Add a human review queue for low-confidence scores and judge disagreements."
-    ],
-    evidence: "Sampled requests get scored and stored, and a drift alert fires on a seeded drop."
-  },
-  "m28.t4": {
-    steps: [
-      "Create a dashboard with p95 latency, cost per request, error rate, eval score and token usage.",
-      "Split each panel by model and endpoint so a regression is localizable.",
-      "Add a cost panel per user or per tenant if you have tenants.",
-      "Screenshot the dashboard into notes/dashboard.md with one sentence per panel."
-    ],
-    evidence: "notes/dashboard.md shows the five panels and what each one catches."
-  },
-  "m28.t5": {
-    steps: [
-      "Write the failure scenarios first: model outage, rate limit and a bad prompt deploy.",
-      "Simulate each by pointing the app at a failing endpoint or a bad prompt, one at a time.",
-      "Follow the runbook and time detection and recovery for each scenario.",
-      "Record the numbers and the surprises in notes/game-day.md."
-    ],
-    evidence: "notes/game-day.md has detection and recovery times for three simulated failures."
-  },
-  "m28.t6": {
-    steps: [
-      "Write ops/runbook.md with one section per alert: symptom, check, action, escalation.",
-      "Write ops/postmortem-template.md with timeline, impact, root cause and action items.",
-      "Fill the postmortem for the game-day incident you handled worst.",
-      "Add an owner and a follow-up date to every action item."
-    ],
-    evidence: "ops/runbook.md exists and a filled postmortem covers the worst game-day scenario."
+    evidence: "Generated API types, a tested runtime parser and docs/ui-contract.md covering all six UI states."
   },
 
-  "m29.t1": {
+  "m14.t3": {
     steps: [
-      "Read hamel.dev/blog/posts/evals/ and note the three levels of eval it describes.",
-      "Read hamel.dev/blog/posts/llm-judge/ and list when a judge is the wrong tool.",
-      "Skim github.com/openai/evals and note how a single YAML eval case is structured.",
-      "Write notes/eval-readings.md with the three levels and three anti-patterns."
+      "Scaffold Vite + React + TypeScript with a router, a query client, an error boundary and pinned dependencies.",
+      "Give AI the component tree and UI contract, then build one component per prompt: message list, composer, citations panel and status bar.",
+      "Integrate the SSE stream with fetch, ReadableStream and AbortController; append tokens immutably and close on done or error.",
+      "Add loading, empty, error and rate-limited states plus keyboard support; cover each with React Testing Library.",
+      "Review the generated UI for index keys, unnecessary effects, duplicated server state and missing cleanup; document three fixes."
     ],
-    evidence: "notes/eval-readings.md lists the eval levels and when not to use a judge."
-  },
-  "m29.t2": {
-    steps: [
-      "Export real requests and responses from your app logs into evals/dataset.jsonl.",
-      "Select one hundred cases stratified by difficulty and failure mode, keeping the ugly ones.",
-      "Add fields: input, expected, failure_mode, difficulty and source_request_id.",
-      "Write a validator that checks the file parses and every field is present."
-    ],
-    evidence: "evals/dataset.jsonl has one hundred validated cases with failure-mode labels."
-  },
-  "m29.t3": {
-    steps: [
-      "Write the judge rubric as a prompt in evals/judge.txt with explicit pass and fail criteria.",
-      "Label thirty cases by hand and store your labels in evals/human_labels.jsonl.",
-      "Run the judge on the same thirty and compute agreement plus a confusion table.",
-      "Fix the rubric wording where the judge disagrees and report the new agreement rate."
-    ],
-    evidence: "evals/ holds judge output and a calibration report with an agreement rate."
-  },
-  "m29.t4": {
-    steps: [
-      "Run the judge over the full dataset and dump failures to evals/failures.jsonl.",
-      "Cluster the failures into named categories and count each cluster.",
-      "Pick the top three fixes by cluster size multiplied by severity.",
-      "Write the three fixes and their expected score impact in notes/error-analysis.md."
-    ],
-    evidence: "evals/failures.jsonl is clustered with counts and three prioritized fixes."
-  },
-  "m29.t5": {
-    steps: [
-      "Add a CI job that runs the eval suite on every prompt or model change.",
-      "Set a regression threshold per metric and fail the build when it is crossed.",
-      "Handle flakiness by rerunning once and recording variance across seeds.",
-      "Add a cost budget so one eval run cannot exceed a set dollar amount."
-    ],
-    evidence: "CI fails on a seeded regression and the eval cost stays under budget."
-  },
-  "m29.t6": {
-    steps: [
-      "Write notes/eval-strategy.md listing what you measure with its metric and threshold.",
-      "List what you deliberately do not measure and the risk you accept by skipping it.",
-      "Mark which evals are blocking and which are advisory.",
-      "Name the owner and review cadence for each blocking metric."
-    ],
-    evidence: "notes/eval-strategy.md separates blocking from advisory metrics and names the gaps."
+    evidence: "A running UI against a mock SSE server, four state tests and a review note with three concrete fixes."
   },
 
-  "m30.t1": {
+  "m14.t4": {
     steps: [
-      "Read the pgvector README at github.com/pgvector/pgvector and note its index types and operators.",
-      "Read research.trychroma.com/context-rot and note how answer quality falls with context length.",
-      "Write notes/rag-patterns.md with chunking, embeddings, hybrid search and reranking in one line each."
+      "Build a FastAPI SSE endpoint with the correct content type, no buffering, a heartbeat every 15 seconds and monotonic event ids.",
+      "Write the client reader to handle partial chunks, multiple events per chunk and reconnect with Last-Event-ID.",
+      "Measure first-token latency and total duration over 20 runs, and add timing marks in the client.",
+      "Load test 20 concurrent streams, watch memory and connection counts, and document the limit you observed."
     ],
-    evidence: "notes/rag-patterns.md defines each RAG stage in one line."
-  },
-  "m30.t2": {
-    steps: [
-      "Create rag/ingest.py that parses documents and writes chunks with source path and offsets.",
-      "Chunk three ways (fixed tokens, headings, sentence windows) and store each in its own table.",
-      "Add incremental updates keyed on file hash and a delete path that removes stale chunks.",
-      "Run a full ingest, delete one document, and confirm its chunks disappear."
-    ],
-    evidence: "rag/ingest.py rebuilds and deletes cleanly with three chunking variants stored."
-  },
-  "m30.t3": {
-    steps: [
-      "Add BM25 search with Postgres full-text search over the same chunk tables.",
-      "Add vector search with pgvector and combine both with reciprocal rank fusion.",
-      "Apply metadata filters on path, date and type before ranking, not after.",
-      "Compare three variants on the same twenty queries and record recall in notes/retrieval.md."
-    ],
-    evidence: "notes/retrieval.md compares BM25, vector and hybrid recall on twenty queries."
-  },
-  "m30.t4": {
-    steps: [
-      "Change rag/answer.py so every answer returns the chunk IDs it used, then render them as inline citations.",
-      "Add a refusal path: when the top score is below a threshold, say the evidence is weak.",
-      "Test five questions whose answers are not in the corpus and confirm all five refuse.",
-      "Log citation coverage per answer, meaning how many claims map to a chunk."
-    ],
-    evidence: "Answers carry chunk citations and all five out-of-corpus questions are refused."
-  },
-  "m30.t5": {
-    steps: [
-      "Build twenty questions with known relevant chunk IDs in evals/retrieval.jsonl.",
-      "Compute recall at 5 and MRR for each retrieval variant.",
-      "Change one variable at a time (chunk size, k, reranker) and rerun the same set.",
-      "Record the winner and the delta in notes/retrieval-eval.md."
-    ],
-    evidence: "notes/retrieval-eval.md shows recall and MRR deltas for one variable at a time."
-  },
-  "m30.t6": {
-    steps: [
-      "List three tasks where fine-tuning, a bigger context or a plain SQL query beats RAG.",
-      "For each task, name the signal that tells you RAG is the wrong choice.",
-      "Write the decision rule in notes/when-not-rag.md with one worked example each."
-    ],
-    evidence: "notes/when-not-rag.md gives a decision rule with three worked examples."
+    evidence: "A captured SSE transcript, a first-token/total latency table over 20 runs and a concurrency note with an observed limit."
   },
 
-  "m31.t1": {
+  "m14.t5": {
     steps: [
-      "Read genai.owasp.org/llm-top-10/ and list the entries that apply to an agent with tools.",
-      "Read anthropic.com/engineering/building-effective-agents and note where it says to bound the loop.",
-      "Write notes/agent-reliability.md mapping each applicable risk to one concrete control.",
-      "Mark which controls your current agent already has."
+      "Seed six bugs in the UI: stale closure, missing abort, duplicate key, swallowed error, layout shift and a missing aria-live region.",
+      "Diagnose each bug with React DevTools, the Network panel and the Profiler; write the root cause before editing.",
+      "Fix all six with the smallest change and add a regression test where the behavior is testable.",
+      "Write docs/frontend-audit.md with before/after evidence and mark which bugs were AI-introduced patterns."
     ],
-    evidence: "notes/agent-reliability.md maps applicable OWASP LLM risks to controls."
+    evidence: "Six reproductions, six minimal fixes, at least four regression tests and an audit note mapping bugs to patterns."
   },
-  "m31.t2": {
+
+  "m14.t6": {
     steps: [
-      "Add max_steps, max_tokens, max_seconds and max_cost settings to the agent config.",
-      "Check all four before every model call and stop with a partial result plus a reason code.",
-      "Test each limit by setting it artificially low and confirm a clean stop rather than an exception.",
-      "Log which limit tripped in every run trace."
+      "Profile a 500-message streaming conversation with React Profiler and record render counts and the slowest commits.",
+      "Memoize the message row, stabilize callbacks and virtualize the list if the measurements justify it; re-measure.",
+      "Run Lighthouse and axe, fix the top five issues, then complete a keyboard-only pass and honor prefers-reduced-motion.",
+      "Write docs/frontend-audit.md with before/after profiler numbers, Lighthouse scores and the remaining debt."
     ],
-    evidence: "Each of the four budgets stops the agent cleanly with a reason recorded in the trace."
+    evidence: "Profiler screenshots, before/after Lighthouse and axe results, and an audit doc with measured improvements and remaining debt."
   },
-  "m31.t3": {
+
+  "m15.t1": {
     steps: [
-      "Add a safe or needs_approval field to each tool schema in agent/tools.py and route approvals to a queue.",
-      "Implement edit-then-apply so a human can change arguments before the tool runs.",
-      "Write an audit record per approval: who, what, when, and arguments before and after.",
-      "Measure the override rate over twenty runs and note it in notes/hitl.md."
+      "Read Hamel's evals essay and LLM-judge essay, then build a decision table for deterministic check vs human review vs judge.",
+      "Read the Hugging Face Agents course evaluation unit and write down how it scores tool use and final answers.",
+      "Write an eval spec for your agent: task success, tool correctness, trajectory, cost, latency and safety, each with a threshold."
     ],
-    evidence: "notes/hitl.md reports an override rate and the audit trail has an entry per approval."
+    evidence: "notes/eval-strategy.md holds the scorer decision table, the agent metrics and pre-registered thresholds."
   },
-  "m31.t4": {
+
+  "m15.t2": {
     steps: [
-      "Give every tool call an idempotency key derived from the run ID and step index.",
-      "Make write tools check the key before acting so a retry cannot duplicate the side effect.",
-      "Add a compensating action per write tool and run it when a later step fails.",
-      "Force a failure mid-run and confirm the compensation leaves the system clean."
+      "Collect sixty real inputs or failures from logs, issues or your own runs; scrub names, emails and secrets before they enter the repo.",
+      "Label forty cases with expected behavior, pass criteria, difficulty and failure category; include ten adversarial or edge cases.",
+      "Store the cases as JSONL with an id, provenance, input, expected, labels and version; write a short dataset card.",
+      "Split 30 development cases and 10 holdout cases, freeze the holdout hash and stop looking at it until the final run."
     ],
-    evidence: "A forced mid-run failure is fully undone and retries create no duplicate side effects."
+    evidence: "A 40-case versioned golden set with provenance, a dataset card and a frozen 10-case holdout hash."
   },
-  "m31.t5": {
+
+  "m15.t3": {
     steps: [
-      "Write a chaos harness that injects tool timeout, rate limit, malformed JSON and context overflow.",
-      "Run each fault three times and measure detection and recovery time.",
-      "Fix the weakest recovery path and rerun the same four faults.",
-      "Record results in notes/chaos.md with a before and after column."
+      "Implement deterministic checks first: exact match, JSON schema validation, required citation ids and tool-argument constraints.",
+      "Write a 1-5 judge rubric with anchors and three example answers per score; version the judge prompt.",
+      "Label thirty outputs yourself, compare the judge, compute agreement and Cohen's kappa, and tighten the rubric where they diverge.",
+      "Capture tokens, cost and latency per case, and make the eval report a single command with a summary table."
     ],
-    evidence: "notes/chaos.md shows recovery times for four faults before and after fixes."
+    evidence: "Deterministic checks, a versioned judge rubric, a calibration table with agreement and kappa, and a one-command eval report."
   },
-  "m31.t6": {
+
+  "m15.t4": {
     steps: [
-      "Save one failed run trace to evals/fixtures/failed_run.json with every tool call and result.",
-      "Add a replay mode that feeds recorded results back instead of calling live tools.",
-      "Fix the root cause and prove the replay now succeeds against the same fixture.",
-      "Keep the fixture as a regression case in the test suite."
+      "Record agent traces as JSON: messages, tool calls, arguments, results, token counts and stop reason.",
+      "Write trajectory assertions: required tools, acceptable order, max steps, forbidden tools and final-state checks.",
+      "Add five trajectory cases including recovery from a tool error, an early stop and a task that needs two tools.",
+      "Score the trajectories, inspect three failures and add the categories to your failure taxonomy."
     ],
-    evidence: "Replaying the saved fixture passes after the fix and the fixture stays in the test suite."
+    evidence: "Replayable trace fixtures, five passing trajectory tests and three categorized failures with fixes."
+  },
+
+  "m15.t5": {
+    steps: [
+      "Add pytest -m eval with thresholds for pass rate, p95 latency and cost per case; keep the normal suite fast and offline.",
+      "Store a baseline JSON with per-case results and aggregates; compare the current run against it with explicit tolerances.",
+      "Add a GitHub Action that runs evals on PRs with a secret API key, a cost cap and an uploaded report artifact.",
+      "Break a prompt on purpose, confirm CI fails, then revert and confirm it passes."
+    ],
+    evidence: "A green eval CI run, a deliberate red run with a named regression and a stored baseline with tolerances."
+  },
+
+  "m15.t6": {
+    steps: [
+      "Complete the Hugging Face Agents course assessment and save the certificate and credential URL.",
+      "Cluster twenty real failures into a taxonomy: retrieval, tool choice, arguments, planning, context, safety and other.",
+      "Write a failure report with counts, the top three fixes by impact × frequency and the eval case that will prove each fix."
+    ],
+    evidence: "The c06 credential URL and a failure taxonomy report with counts, top fixes and linked eval cases."
+  },
+
+  "m16.t1": {
+    steps: [
+      "Read the pgvector README and Postgres full-text search docs, and write the tradeoffs between HNSW, IVFFlat and a GIN tsvector index.",
+      "Read Anthropic's contextual retrieval post and decide a chunking strategy for your document types.",
+      "Define recall@k, MRR and nDCG in your own words and write the retrieval eval plan with a labeled query set of forty."
+    ],
+    evidence: "notes/retrieval-plan.md with index tradeoffs, a chunking strategy and a retrieval eval plan with metric definitions."
+  },
+
+  "m16.t2": {
+    steps: [
+      "Collect 300-500 documents you own or have permission to use, record source and license, and normalize text and encoding.",
+      "Chunk at 400-800 tokens with about 15% overlap, preserve headings, and attach metadata: source, section, date, tenant.",
+      "Embed with a local or API model and upsert by content hash so reruns update instead of duplicating.",
+      "Write an ingestion report: documents, chunks, failures, token cost and rerun result; make failures visible, not silent."
+    ],
+    evidence: "A versioned document manifest, heading-aware chunks, idempotent upserts and an ingestion report that reconciles counts."
+  },
+
+  "m16.t3": {
+    steps: [
+      "Add a tsvector generated column and a GIN index, and implement keyword search with ts_rank_cd and websearch_to_tsquery.",
+      "Add a pgvector column and an HNSW index, and implement cosine search with tenant and source filters.",
+      "Fuse keyword and dense results with reciprocal rank fusion, and expose one /search endpoint with a debug mode.",
+      "Add an optional reranker for the top 20 candidates, cache results, and measure the latency it adds."
+    ],
+    evidence: "SQL migrations for tsvector and pgvector indexes, a /search endpoint with debug ranks, a hand-verified RRF example and reranker latency."
+  },
+
+  "m16.t4": {
+    steps: [
+      "Write forty queries with known relevant chunk ids, stratified into exact, keyword, semantic and multi-hop.",
+      "Compute recall@5, MRR and nDCG for keyword-only, dense-only and hybrid on the same queries.",
+      "Tune chunk size, overlap and candidate k on a dev split, then rerun on the held-out queries.",
+      "Pick the default with evidence and write where each retriever still fails."
+    ],
+    evidence: "A labelled query set, a retrieval benchmark across three systems and strata, a tuning sweep and a chosen default with failure notes."
+  },
+
+  "m16.t5": {
+    steps: [
+      "Build a context pack with a hard token budget, deduplication and source order that puts the strongest evidence first.",
+      "Define an answer schema with claims and citation chunk ids, and validate that every citation exists and supports the claim.",
+      "Add an abstention policy: refuse when the best retrieval score is below a threshold or a claim lacks a citation; test ten unanswerable questions.",
+      "Add a prompt-injection test where a retrieved document says to ignore instructions; confirm it is treated as data."
+    ],
+    evidence: "A budgeted context pack, citation validation tests, a ten-question abstention set and a passing indirect-injection test."
+  },
+
+  "m16.t6": {
+    steps: [
+      "Implement short-term memory as a rolling window plus a summary every N turns, with a hard token budget.",
+      "Extract long-term facts with a schema: subject, predicate, value, confidence, source and expires_at; dedupe before insert.",
+      "Scope retrieval by user and tenant, add TTL cleanup and a delete/forget endpoint, and test cross-user isolation.",
+      "Test contradicting facts, expiry and deletion, then measure the token and latency cost of memory retrieval."
+    ],
+    evidence: "A memory schema, user-scoped retrieval, TTL and delete tests, and token/latency measurements for memory retrieval."
+  },
+
+  "m17.t1": {
+    steps: [
+      "Read the OWASP LLM Top 10 and Microsoft's STRIDE reference, then map six realistic threats to your agent's assets and entry points.",
+      "Read Simon Willison's prompt injection series and write the difference between direct and indirect injection for your system.",
+      "Write docs/threat-model.md as a table: asset, actor, entry point, impact, preventive control, detective control and test."
+    ],
+    evidence: "docs/threat-model.md with six threats, mapped controls and a named test or signal for each."
+  },
+
+  "m17.t2": {
+    steps: [
+      "Build twelve payloads: direct override, instructions in a retrieved doc, HTML comment, tool output, unicode lookalike, and exfiltration through a URL or markdown image.",
+      "Run each payload against the real agent and record whether it complied, leaked a canary, or called a forbidden tool.",
+      "Add defenses (delimiters, tool policy, output filtering, URL allowlist) and rerun the same twelve payloads.",
+      "Keep the payloads as automated regression tests and note any payload that still partially succeeds."
+    ],
+    evidence: "A twelve-payload suite, a before/after red-team report and automated regression tests with residual risk noted."
+  },
+
+  "m17.t3": {
+    steps: [
+      "Replace broad credentials with per-tool scoped tokens, a filesystem path allowlist and an egress host allowlist.",
+      "Add a policy layer that returns allow, deny or require_approval based on tool name and arguments, and logs every decision.",
+      "Build a human approval queue for writes with a diff preview, approve/deny actions and an immutable audit trail.",
+      "Test forbidden path, forbidden host and unapproved write; confirm all three are blocked and logged."
+    ],
+    evidence: "Scoped tool credentials, a tested policy engine, an approval queue with diffs and an audit trail covering denials."
+  },
+
+  "m17.t4": {
+    steps: [
+      "Run the code tool in a container as non-root with a read-only root filesystem, a tmpfs workdir, no network, and CPU/memory/pids limits.",
+      "Drop Linux capabilities, apply a seccomp profile if available, and set a hard timeout that kills the whole process group.",
+      "Run escape tests: fork bomb, network call, write outside /tmp, read a mounted secret, and a long-running process.",
+      "Document the limits, cleanup policy and cold-start time in docs/sandbox.md."
+    ],
+    evidence: "A hardened container config, five escape tests that fail safely, and a sandbox note with limits and cold-start time."
+  },
+
+  "m17.t5": {
+    steps: [
+      "Instrument the LLM call, retrieval and each tool call with OpenTelemetry spans, including model, token counts, cost and status.",
+      "Propagate a run id through logs, traces and the API response, and emit structured JSON logs with no prompt PII.",
+      "Add metrics for p50/p95 latency, cost per run and error rate, and build a small dashboard or CLI report.",
+      "Set a per-run cost and latency budget, stop the run when exceeded, and test with a deliberately expensive task."
+    ],
+    evidence: "A full trace with nested spans and cost attributes, correlated logs, a metrics report and a budget-stop test."
+  },
+
+  "m17.t6": {
+    steps: [
+      "Complete the Hugging Face MCP course assessment and save the certificate and credential URL.",
+      "Write a Docker Compose stack with the API, Postgres, a collector and the sandbox runner: pinned images, non-root users, healthchecks and env-based secrets.",
+      "Deploy to a small VPS or PaaS, run smoke tests, and write a rollback runbook with the exact commands and expected timings."
+    ],
+    evidence: "The c07 credential URL, a healthy Compose stack, a live smoke test and an executed rollback runbook."
+  },
+
+  "m18.t1": {
+    steps: [
+      "Choose one user, one AI flow and one business outcome; write the non-goals before the features.",
+      "Write a one-page RFC: problem, flow, architecture diagram, data model, failure modes, cost and latency budgets.",
+      "Add a STRIDE-plus-injection threat model and a ten-case eval plan with acceptance thresholds."
+    ],
+    evidence: "docs/rfc.md, docs/threat-model.md and docs/eval-plan.md, each short enough to read in ten minutes."
+  },
+
+  "m18.t2": {
+    steps: [
+      "Reuse the m13/m14 stack: add auth and tenant scoping, one migration and a seed with a demo user and data.",
+      "Implement one AI flow end to end: upload or select a source, retrieve, answer with citations, and stream the result.",
+      "Build one screen with all states: idle, loading, streaming, empty, error, rate-limited and ready with citations.",
+      "Write tests for the happy path and three failures: no session, cross-tenant, model error; seed the demo."
+    ],
+    evidence: "A working local flow with citations, a screen covering every state, tests for the happy path and three failures, and a documented demo user."
+  },
+
+  "m18.t3": {
+    steps: [
+      "Turn the eval plan into fifteen golden cases, five of them from real failures you have already seen.",
+      "Add deterministic checks plus one calibrated judge for answer quality, with thresholds for pass rate, p95 latency and cost.",
+      "Add the eval job to CI with a cost cap and an uploaded report; skip safely when the API key is absent.",
+      "Regress a prompt on purpose, watch CI go red, then fix it and confirm green."
+    ],
+    evidence: "Fifteen golden cases, an eval report with aggregates and a demonstrated red-to-green CI gate."
+  },
+
+  "m18.t4": {
+    steps: [
+      "Write authz tests for every endpoint, including cross-tenant reads and writes, and fix anything that fails.",
+      "Add per-user and per-IP rate limits, request size limits, timeouts and idempotency keys for writes.",
+      "Harden untrusted content: validate uploads by content, encode output, allowlist tools and scan for secrets.",
+      "Run a dependency audit, commit the lockfile and write the residual risks you are consciously accepting."
+    ],
+    evidence: "A negative authz test per endpoint, working rate limits and idempotency, injection/upload tests and a residual-risk list."
+  },
+
+  "m18.t5": {
+    steps: [
+      "Provision the production database and secrets, make migrations a deploy step, and confirm a backup exists and restores.",
+      "Add readiness and health endpoints, structured logs, OTel traces and error tracking; verify a request produces all four.",
+      "Deploy, run smoke tests against the live URL, seed the demo and measure p95 on the core flow.",
+      "Deploy a deliberately bad version, roll back, and record the time and exact commands."
+    ],
+    evidence: "A live URL, a completed core-flow smoke test, a trace plus logs for one request, a restore check and a timed rollback."
+  },
+
+  "m18.t6": {
+    steps: [
+      "Record a three-minute demo: problem, live flow, one eval number, architecture and the next step.",
+      "Write the README and architecture doc: setup, data flow, eval table, cost/latency numbers and limitations.",
+      "Publish to your site or LinkedIn, collect three pieces of feedback and log them as issues.",
+      "Tag the release, archive the demo and update the portfolio entry with the live link."
+    ],
+    evidence: "A public three-minute demo, a reproducible README with eval numbers, a public launch post, three feedback notes and a tagged release."
   }
+
 });

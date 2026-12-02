@@ -25,7 +25,8 @@
     build: { label: "Build", xp: 30 },
     ship: { label: "Ship", xp: 60 },
     review: { label: "Review", xp: 12 },
-    write: { label: "Write", xp: 20 }
+    write: { label: "Write", xp: 20 },
+    cert: { label: "Cert", xp: 25 }
   };
 
   const LEVEL_STEP = 350;
@@ -61,7 +62,10 @@
       self: {},
       sessions: {},
       focusSessions: [],
-      parked: []
+      parked: [],
+      evidence: {},
+      gates: {},
+      certs: {}
     };
   }
 
@@ -131,6 +135,9 @@
     next.habits = plainObject(parsed.habits);
     next.sessions = plainObject(parsed.sessions);
     next.self = plainObject(parsed.self);
+    next.evidence = plainObject(parsed.evidence);
+    next.gates = plainObject(parsed.gates);
+    next.certs = plainObject(parsed.certs);
     next.logs = Array.isArray(parsed.logs) ? parsed.logs.filter((l) => l && l.text).slice(0, 2000) : [];
     next.focusSessions = Array.isArray(parsed.focusSessions)
       ? parsed.focusSessions.filter((s) => s && s.minutes).slice(0, 2000)
@@ -484,12 +491,23 @@
 
   function projectProgress(project) {
     const p = projectState(project.id);
-    const total = project.criteria.length;
+    const criteria = Array.isArray(project.criteria) ? project.criteria : [];
+    const total = criteria.length;
     let done = 0;
-    project.criteria.forEach((_, i) => {
+    criteria.forEach((_, i) => {
       if (p.criteria[i]) done += 1;
     });
     return { done, total, pct: total ? done / total : 0, status: p.status };
+  }
+
+  function certStats() {
+    const certs = Array.isArray(C.certificates) ? C.certificates : [];
+    let earned = 0;
+    for (const cert of certs) {
+      const entry = state.certs[cert.id];
+      if (entry && entry.earned) earned += 1;
+    }
+    return { earned, total: certs.length, pct: certs.length ? earned / certs.length : 0 };
   }
 
   function shippedCount() {
@@ -549,6 +567,44 @@
     } else {
       state.notes[moduleId] = { text, at: nowIso() };
     }
+    save();
+  }
+
+  function setEvidence(key, text) {
+    if (!key) return;
+    const clean = String(text == null ? "" : text).trim();
+    if (!clean) delete state.evidence[key];
+    else state.evidence[key] = clean.slice(0, 4000);
+    save();
+  }
+
+  function setGate(moduleId, patch) {
+    if (!moduleId) return;
+    const previous = plainObject(state.gates[moduleId]);
+    const next = Object.assign({ passed: false, note: "", at: null }, previous);
+    if (typeof patch === "boolean") {
+      next.passed = patch;
+    } else if (patch && typeof patch === "object") {
+      if ("passed" in patch) next.passed = !!patch.passed;
+      if ("note" in patch) next.note = String(patch.note == null ? "" : patch.note).slice(0, 2000);
+    }
+    next.at = nowIso();
+    state.gates[moduleId] = next;
+    save();
+  }
+
+  function setCert(certId, patch) {
+    if (!certId) return;
+    const previous = plainObject(state.certs[certId]);
+    const next = Object.assign({ earned: false, url: "", at: null }, previous);
+    if (typeof patch === "boolean") {
+      next.earned = patch;
+    } else if (patch && typeof patch === "object") {
+      if ("earned" in patch) next.earned = !!patch.earned;
+      if ("url" in patch) next.url = String(patch.url == null ? "" : patch.url).trim().slice(0, 2000);
+    }
+    next.at = nowIso();
+    state.certs[certId] = next;
     save();
   }
 
@@ -681,7 +737,7 @@
       throw new Error("That is not valid JSON.");
     }
     if (!parsed || typeof parsed !== "object") throw new Error("Expected a JSON object.");
-    if (!("tasks" in parsed) && !("logs" in parsed) && !("startedAt" in parsed)) {
+    if (!("tasks" in parsed) && !("logs" in parsed) && !("startedAt" in parsed) && !("evidence" in parsed) && !("certs" in parsed)) {
       throw new Error("This does not look like an AI SWE OS backup.");
     }
     state = mergeState(parsed);
@@ -739,11 +795,15 @@
     projectState,
     projectProgress,
     shippedCount,
+    certStats,
     focusToday,
     focusWeek,
     setTask,
     toggleTask,
     setNote,
+    setEvidence,
+    setGate,
+    setCert,
     setProjectStatus,
     toggleCriterion,
     setProjectRepo,

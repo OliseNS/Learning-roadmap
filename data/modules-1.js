@@ -1,281 +1,187 @@
-/* Modules 01–10 — Phase 0 (Operator) and Phase 1 (Fluency) */
+/* Modules 01–06 — Arc 01 (p0) Command */
 window.CURRICULUM.modules.push(
   {
     id: "m01", week: 1, phase: "p0",
-    title: "The Workbench",
-    focus: "Turn your machine into an instrument: terminal, git, editor, debugger.",
-    why: "Every hour lost to friction is charged against the whole plan. This week removes the reasons not to start.",
+    title: "AI-Native Workbench & First Raw Agent Loop",
+    focus: "Modern Python tooling (uv, ruff, pytest, debugger), the Spec → Trace → Verify workflow, and a raw LLM tool-calling loop with zero frameworks.",
+    why: "The fastest way to stop fearing agents is to build the smallest one yourself. This week sets the toolchain and the discipline the next 23 weeks depend on.",
     outcomes: [
-      "Navigate and script a Unix shell without guessing",
-      "Use git as a time machine, not a save button",
-      "Debug Python and TypeScript at a breakpoint",
-      "Rebuild your environment from one command"
+      "Run uv, ruff, pytest and a debugger as one repeatable inner loop",
+      "Turn a rough idea into a one-page spec with acceptance checks before prompting",
+      "Call an LLM with a tool schema and execute a real tool from raw JSON",
+      "Trace one tool-call round trip and explain every message in plain English"
     ],
-    skills: ["judgment", "shipping"],
+    skills: ["python", "agents"],
+    cert: "c01",
+    sideProjectBridge: "Give your active side project one read-only action (search notes, list files, fetch a status) and expose it as the first tool your raw loop can call.",
     tasks: [
-      { id: "t1", type: "setup", title: "Install and pin the toolchain", est: 90, detail: "uv, Node via fnm or bun, git, docker, ripgrep, fd, jq, a modern terminal. Record exact versions in tools.md." },
-      { id: "t2", type: "study", title: "Missing Semester: shell, scripting, editors, data wrangling", est: 150, detail: "Do the exercises. Typing the commands is the point." },
-      { id: "t3", type: "drill", title: "Terminal fluency drills", est: 90, detail: "Pipes, find/xargs, signals, job control, ssh keys. Write a cheat sheet of 20 commands you know cold." },
-      { id: "t4", type: "study", title: "Git as a time machine", est: 120, detail: "Branch, rebase, reflog, bisect, worktrees, conflict resolution. Break a repo and recover it." },
-      { id: "t5", type: "build", title: "Reproducible bootstrap", est: 180, detail: "Dotfiles repo plus one install script. Test it in a fresh container, not on your current machine." },
-      { id: "t6", type: "build", title: "Editor and debuggers configured", est: 120, detail: "Format on save, lint, test runner, breakpoints in Python and TypeScript. Screenshot both debuggers." }
+      { id: "t1", type: "setup", title: "Install and pin the AI-native toolchain", est: 150, detail: "uv, Python 3.12, ruff, pytest, git, jq, an LLM API key and a tools.md manifest with exact versions." },
+      { id: "t2", type: "cert", title: "Claude Code 101 and the Spec → Trace → Verify protocol", est: 180, detail: "Complete c01, then write a one-page spec for a tiny tool-using CLI before prompting any code." },
+      { id: "t3", type: "build", title: "Call an LLM and execute one tool from raw JSON", est: 300, detail: "No framework: one HTTP request with a tool schema, parse tool_calls, run a local function, send the result back, print the final answer." },
+      { id: "t4", type: "drill", title: "Break the loop on purpose and trace it", est: 240, detail: "Inject a malformed tool argument, a timeout and a wrong tool name. Add a readable trace of every message and fix each failure." },
+      { id: "t5", type: "build", title: "Bootstrap the workbench and record the demo", est: 240, detail: "A fresh-shell script that checks tools, runs tests and reproduces the loop; README plus a 60-second terminal recording." }
     ],
-    deliverable: "A dotfiles repo with a tested bootstrap script and a tools.md manifest.",
-    gate: "A fresh container reaches a working environment with one command, and you resolve a merge conflict without a search engine.",
+    deliverable: "agent-lab/ repo: pinned toolchain, one-page spec, raw tool-calling loop, trace log and a reproducible README demo.",
+    gate: "From a fresh terminal, one command runs the agent loop and its tests; you can explain each request/response and name two failure modes you handled.",
     resources: [
-      { t: "MIT Missing Semester", u: "https://missing.csail.mit.edu/" },
-      { t: "Pro Git", u: "https://git-scm.com/book/en/v2" },
-      { t: "Learn Git Branching", u: "https://learngitbranching.js.org/?locale=en_US" }
+      { t: "Anthropic Academy — Claude Code 101", u: "https://anthropic.skilljar.com/" },
+      { t: "uv documentation", u: "https://docs.astral.sh/uv/" },
+      { t: "Python Tutorial", u: "https://docs.python.org/3/tutorial/" },
+      { t: "Anthropic — Tool use", u: "https://docs.anthropic.com/en/docs/build-with-claude/tool-use" },
+      { t: "MIT Missing Semester", u: "https://missing.csail.mit.edu/" }
     ]
   },
+
   {
     id: "m02", week: 2, phase: "p0",
-    title: "The Inner Loop",
-    focus: "Tests, debuggers, logs, and the discipline of a ten-minute feedback loop.",
-    why: "Strong engineers are not faster typists. They find out they are wrong sooner.",
+    title: "Python Deep Dive I: Data Model, Types & Contracts",
+    focus: "Objects, protocols, iterators, context managers, strict typing (mypy/pyright), Pydantic v2 runtime boundaries and clean package architecture.",
+    why: "Frameworks hide Python. When an agent misbehaves, the bug is often a plain object contract: a mutable default, a silent coercion or a half-typed boundary.",
     outcomes: [
-      "Write tests that describe behavior, not implementation",
-      "Debug by hypothesis instead of print statements",
-      "Use structured logs to answer questions you did not anticipate",
-      "Measure and shrink your change-to-verified-fix time"
-    ],
-    skills: ["python", "typescript", "shipping"],
-    tasks: [
-      { id: "t1", type: "study", title: "Testing foundations", est: 90, detail: "Arrange-act-assert, fixtures, fakes versus mocks, the test pyramid, test smells." },
-      { id: "t2", type: "drill", title: "Test-first kata in Python and TypeScript", est: 150, detail: "String calculator, then Roman numerals. Commit after every red-green-refactor cycle." },
-      { id: "t3", type: "study", title: "A debugging protocol", est: 90, detail: "Reproduce, isolate, hypothesize, instrument, verify, then write a regression test." },
-      { id: "t4", type: "drill", title: "Break-and-fix drills", est: 150, detail: "Seed ten bugs in a small repo. Fix them with a debugger only, no print statements." },
-      { id: "t5", type: "build", title: "Structured logging and an error taxonomy", est: 120, detail: "JSON logs, request IDs, levels, and a written distinction between user, system and programmer errors." },
-      { id: "t6", type: "write", title: "Measure your loop", est: 60, detail: "Time change-to-verified-fix on three tasks. Write the baseline you will beat." }
-    ],
-    deliverable: "Two kata repos with CI, plus a written inner-loop baseline.",
-    gate: "You can name the cause of a failing test before editing code, and the suite runs in under a minute.",
-    resources: [
-      { t: "pytest", u: "https://docs.pytest.org/en/stable/" },
-      { t: "Vitest", u: "https://vitest.dev/guide/" },
-      { t: "Chrome DevTools", u: "https://developer.chrome.com/docs/devtools/" }
-    ]
-  },
-  {
-    id: "m03", week: 3, phase: "p0",
-    title: "Reading Code & First PR",
-    focus: "Learn to read systems, then make a small real contribution.",
-    why: "You will read far more code than you write. Entering someone else's codebase is the fastest way to grow.",
-    outcomes: [
-      "Map an unfamiliar repository in under two hours",
-      "Trace a request from entry point to database and back",
-      "Ship a small change with tests and a reviewable history",
-      "Write a PR a maintainer understands without asking questions"
-    ],
-    skills: ["judgment", "shipping"],
-    tasks: [
-      { id: "t1", type: "study", title: "How to read a codebase", est: 90, detail: "Entry points, seams, data flow, tests as documentation, conventions before cleverness." },
-      { id: "t2", type: "build", title: "Map an open-source repo", est: 180, detail: "Pick something you actually use. Write a one-page map with a diagram and the five files that matter." },
-      { id: "t3", type: "read", title: "Read the contribution guide and ten recent PRs", est: 60, detail: "Note review norms, commit style, CI expectations and what gets rejected." },
-      { id: "t4", type: "build", title: "Run the suite and fix one gap", est: 180, detail: "Reproduce the environment, run the tests, fix a flaky test or add a missing case." },
-      { id: "t5", type: "ship", title: "Open a real pull request", est: 240, detail: "Docs fix, bug fix or test coverage. Small, focused, tested. Respond to review." },
-      { id: "t6", type: "write", title: "What this codebase taught me", est: 45 }
-    ],
-    deliverable: "A public PR (merged or reviewed) plus a codebase map.",
-    gate: "A maintainer understands your PR without asking a clarifying question.",
-    resources: [
-      { t: "Google Engineering Practices", u: "https://google.github.io/eng-practices/" },
-      { t: "How to Review Code Effectively", u: "https://github.blog/developer-skills/github/how-to-review-code-effectively-a-github-staff-engineers-philosophy/" }
-    ]
-  },
-
-  {
-    id: "m04", week: 4, phase: "p1",
-    title: "Python: The Data Model",
-    focus: "Objects, protocols, iteration and context managers — the parts that make code feel native.",
-    why: "Python fluency is not syntax. It is knowing which protocol the runtime is about to call, and designing with it.",
-    outcomes: [
-      "Implement dunder protocols deliberately",
-      "Write iterators and generators that stream data",
-      "Use context managers for every resource",
-      "Model data with dataclasses instead of dictionaries"
+      "Implement dunder protocols so your own types behave like built-ins",
+      "Choose dataclasses, protocols and generics deliberately",
+      "Run mypy --strict with zero unexplained escapes",
+      "Validate every external payload once at a Pydantic boundary"
     ],
     skills: ["python"],
+    sideProjectBridge: "Type your side project's core domain object and add one Pydantic boundary where JSON, files or HTTP enter the system.",
     tasks: [
-      { id: "t1", type: "study", title: "Fluent Python: data model, sequences, dicts and sets", est: 150, detail: "Chapters 1–3 properly, with the exercises." },
-      { id: "t2", type: "drill", title: "Implement a custom collection", est: 90, detail: "__len__, __getitem__, __iter__, __eq__, __repr__, __contains__. Make it behave like a built-in." },
-      { id: "t3", type: "drill", title: "Generators and itertools", est: 90, detail: "Build a streaming log pipeline that never loads the file into memory." },
-      { id: "t4", type: "drill", title: "Context managers", est: 75, detail: "File, database and transaction guards, both class-based and contextlib-based." },
-      { id: "t5", type: "build", title: "Refactor a 300-line script into a package", est: 180, detail: "Dataclasses, explicit boundaries, tests. No behavior change." },
-      { id: "t6", type: "write", title: "Cheat sheet: which protocol for which behavior", est: 45 }
+      { id: "t1", type: "study", title: "Data model, protocols and iteration", est: 240, detail: "Fluent Python chapters 1–3 plus a custom collection implementing len, getitem, iter, eq, repr and contains." },
+      { id: "t2", type: "drill", title: "Context managers and resource safety", est: 240, detail: "Class-based and contextlib guards for files, database transactions and temporary model/config state; test the failure path." },
+      { id: "t3", type: "study", title: "Strict typing and runtime contracts", est: 240, detail: "mypy and pyright strict, generics, Protocols, TypedDict versus dataclass, and Pydantic v2 parse-don't-validate boundaries." },
+      { id: "t4", type: "build", title: "Refactor a 400-line script into a typed package", est: 300, detail: "No behavior change: package layout, domain dataclasses, adapters, tests and strict typing." },
+      { id: "t5", type: "write", title: "Contract review and failure memo", est: 180, detail: "Review the package for mutable defaults, coercion holes and primitive obsession; write a one-page memo with fixes." }
     ],
-    deliverable: "A py-kata repo with 20 exercises and one refactored package.",
-    gate: "You can explain __iter__ versus __next__ and when a generator beats a list, without notes.",
+    deliverable: "A typed package with strict mypy, protocol-based seams, Pydantic boundaries, tests and a one-page contract review.",
+    gate: "mypy --strict and pytest pass from a clean environment, and you can point to one bug the type checker or Pydantic caught before runtime.",
     resources: [
-      { t: "Fluent Python", u: "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/" },
-      { t: "Python Data Model", u: "https://docs.python.org/3/reference/datamodel.html" }
-    ]
-  },
-  {
-    id: "m05", week: 5, phase: "p1",
-    title: "Python: Types That Pay Rent",
-    focus: "Static typing that catches real bugs without turning code into ceremony.",
-    why: "Types are executable documentation and a refactoring engine. They pay for themselves the first time you rename a field.",
-    outcomes: [
-      "Run strict mode with zero escapes",
-      "Choose Protocol over inheritance for seams",
-      "Model an external API with pydantic at the boundary",
-      "Use property-based tests for invariants"
-    ],
-    skills: ["python", "shipping"],
-    tasks: [
-      { id: "t1", type: "study", title: "Typing spec and mypy docs", est: 120, detail: "Annotations, narrowing, protocols, generics, TypedDict, Literal, overloads." },
-      { id: "t2", type: "drill", title: "Take the kata repo to strict mode", est: 120, detail: "No Any. No type: ignore unless it carries a comment naming the invariant it protects." },
-      { id: "t3", type: "drill", title: "Protocols and generics", est: 90, detail: "Type a repository abstraction and a Result type that composes." },
-      { id: "t4", type: "build", title: "Model an external API with pydantic v2", est: 120, detail: "Parse, don't validate. Separate wire models from domain models." },
-      { id: "t5", type: "drill", title: "Property-based tests with Hypothesis", est: 90, detail: "Money and dates: round-trips, ordering, invariants. Find a bug you did not plant." },
-      { id: "t6", type: "write", title: "Typing decision guide", est: 60, detail: "Protocol versus ABC versus union. When to reach for each, with examples." }
-    ],
-    deliverable: "A strictly typed package with zero mypy errors and a published decision guide.",
-    gate: "mypy --strict passes and a deliberate type error breaks CI.",
-    resources: [
-      { t: "Python typing spec", u: "https://typing.readthedocs.io/en/latest/" },
-      { t: "mypy", u: "https://mypy.readthedocs.io/en/stable/" },
-      { t: "Pydantic", u: "https://docs.pydantic.dev/latest/" }
-    ]
-  },
-  {
-    id: "m06", week: 6, phase: "p1",
-    title: "Python: Async, Performance & Packaging",
-    focus: "Concurrency you can reason about, performance you can measure, packages others can install.",
-    why: "The jump from scripts to services is async plumbing, profiling discipline and distribution.",
-    outcomes: [
-      "Structure asyncio with timeouts, cancellation and bounded concurrency",
-      "Choose threads, processes or async with evidence",
-      "Profile before optimizing",
-      "Ship an installable package with reproducible builds"
-    ],
-    skills: ["python", "systems", "shipping"],
-    tasks: [
-      { id: "t1", type: "study", title: "asyncio in depth", est: 120, detail: "Event loop, tasks, gather, timeouts, cancellation, semaphores, structured concurrency." },
-      { id: "t2", type: "build", title: "Async fetcher with real constraints", est: 150, detail: "100 URLs, bounded concurrency, retries, timeouts, graceful shutdown, partial failure reporting." },
-      { id: "t3", type: "drill", title: "IO-bound versus CPU-bound benchmarks", est: 90, detail: "Implement the same job with async, threads and processes. Measure, then explain." },
-      { id: "t4", type: "drill", title: "Profile and fix a hot path", est: 90, detail: "cProfile first, py-spy for a live process. Record before/after." },
-      { id: "t5", type: "build", title: "Package it properly", est: 150, detail: "pyproject, ruff, mypy, pytest, docs, uv build. No setup.py archaeology." },
-      { id: "t6", type: "ship", title: "Publish v0.1 and install it clean", est: 60, detail: "TestPyPI is fine. Prove it installs in a fresh venv on another directory." }
-    ],
-    deliverable: "A published package with benchmarks and a README a stranger can follow.",
-    gate: "You can explain when asyncio makes a workload slower, and a stranger can install your package.",
-    resources: [
-      { t: "asyncio", u: "https://docs.python.org/3/library/asyncio.html" },
-      { t: "uv", u: "https://docs.astral.sh/uv/" },
-      { t: "Ruff", u: "https://docs.astral.sh/ruff/" }
+      { t: "Python Data Model", u: "https://docs.python.org/3/reference/datamodel.html" },
+      { t: "mypy documentation", u: "https://mypy.readthedocs.io/en/stable/" },
+      { t: "Pydantic v2", u: "https://docs.pydantic.dev/latest/" },
+      { t: "Python typing specification", u: "https://typing.readthedocs.io/en/latest/" }
     ]
   },
 
   {
-    id: "m07", week: 7, phase: "p1",
-    title: "TypeScript: The Type System I",
-    focus: "Structural typing, narrowing, generics, and the discipline of unknown.",
-    why: "TypeScript's power is modeling states so invalid ones cannot compile.",
+    id: "m03", week: 3, phase: "p0",
+    title: "Python Deep Dive II: Async, Concurrency & Debugging",
+    focus: "asyncio event loops, tasks, cancellation, timeouts, semaphores, CPU versus I/O bound work, real breakpoint debugging, profiling and structured JSON logs.",
+    why: "Agents fan out network calls and vision loops must never block. This week makes concurrency predictable and debugging evidence-based.",
     outcomes: [
-      "Use discriminated unions for state machines",
-      "Write generics with meaningful constraints",
-      "Narrow unknown at boundaries instead of asserting",
-      "Configure strict mode including unchecked indexed access"
+      "Reason about the event loop, tasks, cancellation and clean shutdown",
+      "Bound concurrency with semaphores, timeouts and a global deadline",
+      "Diagnose a hang or hot path with a debugger or profiler",
+      "Emit structured logs that answer new questions without new code"
     ],
-    skills: ["typescript"],
+    skills: ["python", "production"],
+    sideProjectBridge: "Find the slowest network or file operation in your side project, make it async and measure p50/p95 before and after.",
     tasks: [
-      { id: "t1", type: "study", title: "TS Handbook: everyday types through generics", est: 120 },
-      { id: "t2", type: "drill", title: "Fifteen easy type-challenges", est: 120, detail: "No solutions until you have struggled for ten minutes per challenge." },
-      { id: "t3", type: "build", title: "Model a UI state machine", est: 90, detail: "Discriminated union with exhaustive checks. Impossible states must not compile." },
-      { id: "t4", type: "build", title: "Generic typed API client", est: 120, detail: "Paths, params, responses and typed errors. No any in the public surface." },
-      { id: "t5", type: "drill", title: "Refactor a JS module to strict TS", est: 90, detail: "No any, no ts-ignore, no non-null assertions without a comment." },
-      { id: "t6", type: "write", title: "Notes: structural versus nominal, unknown versus any, satisfies versus as", est: 45 }
+      { id: "t1", type: "study", title: "Event loop, tasks, cancellation and timeouts", est: 240, detail: "Read the asyncio docs; write experiments that show blocking calls, task groups, timeouts and clean shutdown." },
+      { id: "t2", type: "drill", title: "Concurrency lab: I/O versus CPU bound", est: 240, detail: "Benchmark sequential versus gather versus process pool; cap with semaphores; measure p50/p95." },
+      { id: "t3", type: "drill", title: "Debug and profile a stuck pipeline", est: 240, detail: "Use breakpoints, faulthandler, cProfile and py-spy on a seeded deadlock and a hot loop." },
+      { id: "t4", type: "build", title: "Async tool fan-out with budgets", est: 300, detail: "Run 20 fake tool calls with per-call timeout, global deadline, retries, cancellation and JSON logs." },
+      { id: "t5", type: "write", title: "Concurrency incident write-up", est: 180, detail: "One page: symptom, evidence, root cause, fix, regression test and the rule you will keep." }
     ],
-    deliverable: "A ts-kata repo with a state machine and a typed client.",
-    gate: "strict with noUncheckedIndexedAccess passes, and you can explain why a type is not a runtime check.",
+    deliverable: "An async fan-out service with bounded concurrency plus a profiler-backed incident write-up.",
+    gate: "You can reproduce the seeded hang, name the root cause from evidence, and show the regression test that now protects it.",
     resources: [
-      { t: "TypeScript Handbook", u: "https://www.typescriptlang.org/docs/handbook/intro.html" },
-      { t: "type-challenges", u: "https://github.com/type-challenges/type-challenges" },
-      { t: "Total TypeScript", u: "https://www.totaltypescript.com/books/total-typescript-essentials" }
+      { t: "asyncio documentation", u: "https://docs.python.org/3/library/asyncio.html" },
+      { t: "pytest-asyncio", u: "https://pytest-asyncio.readthedocs.io/" },
+      { t: "py-spy", u: "https://github.com/benfred/py-spy" },
+      { t: "Python logging cookbook", u: "https://docs.python.org/3/howto/logging-cookbook.html" }
     ]
   },
+
   {
-    id: "m08", week: 8, phase: "p1",
-    title: "TypeScript: The Type System II",
-    focus: "Conditional, mapped and template-literal types — and when not to use them.",
-    why: "Advanced types are leverage in libraries and liability in application code. Learn where the line is.",
+    id: "m04", week: 4, phase: "p0",
+    title: "Build Your Own Agent Harness & Tool Engine",
+    focus: "Tool registry and JSON-schema generation, multi-step ReAct/tool loop, retries/backoff, token and step budgets, context compaction and trajectory logging.",
+    why: "Off-the-shelf agents are opaque. A harness you built gives you traces, budgets and failure modes you can defend in an interview or a client review.",
     outcomes: [
-      "Read and write conditional and mapped types",
-      "Infer types from runtime schemas",
-      "Author a declaration file for an untyped package",
-      "Navigate module resolution and project references"
+      "Generate strict tool schemas from Python functions",
+      "Run a bounded multi-step tool loop with retries and backoff",
+      "Compact context without losing task state",
+      "Replay a trajectory and explain exactly where it failed"
     ],
-    skills: ["typescript"],
+    skills: ["agents", "python"],
+    cert: "c02",
+    sideProjectBridge: "Wrap one real side-project action (search, fetch, render, summarize) as a typed tool in the harness and use it in the weekly demo.",
     tasks: [
-      { id: "t1", type: "study", title: "Type-Level TypeScript", est: 120, detail: "Conditional types, infer, mapped types, template literals, distribution." },
-      { id: "t2", type: "drill", title: "Ten medium type-challenges", est: 150 },
-      { id: "t3", type: "build", title: "Infer request and response types from a schema", est: 120, detail: "One source of truth for runtime validation and compile-time types." },
-      { id: "t4", type: "build", title: "Write a .d.ts for an untyped package", est: 90, detail: "Fork a small JS library, type it, and use it from a strict project." },
-      { id: "t5", type: "drill", title: "Set up a small monorepo", est: 120, detail: "Project references or workspaces. Fast incremental builds, one shared config." },
-      { id: "t6", type: "write", title: "Three type-level tricks worth the complexity — and three that are not", est: 90 }
+      { id: "t1", type: "study", title: "Tool design and schema contracts", est: 180, detail: "Read the Anthropic tool-use docs; design three tools with narrow inputs, good errors and read/write separation." },
+      { id: "t2", type: "build", title: "Build the registry and schema generator", est: 240, detail: "Python functions plus docstrings plus Pydantic args become JSON schema; validate arguments before execution." },
+      { id: "t3", type: "build", title: "Implement the bounded tool loop", est: 300, detail: "ReAct-style messages, max steps, token budget, retry with jitter, tool error isolation and a final answer." },
+      { id: "t4", type: "build", title: "Add context compaction and trajectory logging", est: 240, detail: "Summarize old tool results, keep task state, write JSONL traces with step, tokens, latency and outcome." },
+      { id: "t5", type: "cert", title: "Claude API patterns, evals and a harness demo", est: 240, detail: "Complete c02; add ten golden tasks and score pass rate, steps and cost." }
     ],
-    deliverable: "A typed library plus a published explainer.",
-    gate: "You debug a type error by reading the inferred type, not by guessing at annotations.",
+    deliverable: "A reusable Python harness with a typed tool registry, bounded loop, compaction, JSONL traces and a ten-task eval.",
+    gate: "The harness completes a five-step task without exceeding its step or token budget, and the trace explains every model and tool decision.",
     resources: [
-      { t: "Type-Level TypeScript", u: "https://type-level-typescript.com/" },
-      { t: "TS Playground", u: "https://www.typescriptlang.org/play" }
+      { t: "Anthropic Academy — Building with the Claude API", u: "https://anthropic.skilljar.com/" },
+      { t: "Anthropic — Writing Tools for Agents", u: "https://www.anthropic.com/engineering/writing-tools-for-agents" },
+      { t: "Anthropic — Building Effective Agents", u: "https://www.anthropic.com/engineering/building-effective-agents" },
+      { t: "Pydantic v2", u: "https://docs.pydantic.dev/latest/" }
     ]
   },
+
   {
-    id: "m09", week: 9, phase: "p1",
-    title: "Runtime Boundaries",
-    focus: "Types end at the network. Validate everything that crosses.",
-    why: "Most production bugs live where typed code meets untyped reality: JSON, env vars, user input, third-party APIs.",
+    id: "m05", week: 5, phase: "p0",
+    title: "Model Context Protocol (MCP) From the Wire Up",
+    focus: "JSON-RPC 2.0, stdio and Streamable HTTP transports, tools/resources/prompts, and building both an MCP server and client in Python.",
+    why: "MCP is how agents reach real systems. Building both ends makes you immune to SDK magic and able to debug integrations at the frame level.",
     outcomes: [
-      "Validate every external input once, at the edge",
-      "Share contracts between client and server",
-      "Handle failure as a typed value",
-      "Catch config errors at boot, not at 3 a.m."
+      "Speak JSON-RPC 2.0 correctly, including ids, notifications and error codes",
+      "Ship an MCP server over stdio with tools, resources and prompts",
+      "Connect a client over Streamable HTTP and handle reconnects and timeouts",
+      "Wire MCP tools into your Week 4 harness with permissions and traces"
     ],
-    skills: ["typescript", "systems", "shipping"],
+    skills: ["agents", "python", "production"],
+    cert: "c03",
+    sideProjectBridge: "Expose one side-project read-only resource as an MCP resource and one safe action as a tool, then call both from the harness.",
     tasks: [
-      { id: "t1", type: "study", title: "Zod in depth", est: 90, detail: "Schemas, transforms, refinements, error formatting, composing objects." },
-      { id: "t2", type: "build", title: "A shared contract package", est: 150, detail: "Zod schemas plus inferred types used by both client and server. Change once, break loudly." },
-      { id: "t3", type: "drill", title: "Failure handling: Result, timeouts, retries, AbortController", est: 120 },
-      { id: "t4", type: "build", title: "Config validation at boot", est: 75, detail: "Fail fast with a message that names the missing variable and the fix." },
-      { id: "t5", type: "build", title: "Ship a worker or serverless endpoint", est: 120, detail: "Real HTTP, real cold start, real logs." },
-      { id: "t6", type: "drill", title: "CI: bundle, typecheck, test", est: 90, detail: "tsup or vite plus vitest. Catch the boundary bugs before deploy." }
+      { id: "t1", type: "study", title: "JSON-RPC 2.0 and MCP architecture", est: 180, detail: "Requests, responses, notifications, ids, error codes, capabilities, lifecycle and transport differences." },
+      { id: "t2", type: "build", title: "Build a stdio MCP server", est: 300, detail: "Python server exposing three tools, one resource template and one prompt; test it with a raw JSON-RPC script." },
+      { id: "t3", type: "build", title: "Build the client and add Streamable HTTP", est: 300, detail: "Client handshake, list/call tools, read resources, handle notifications, reconnect and timeouts." },
+      { id: "t4", type: "build", title: "Plug MCP into the Week 4 harness", est: 240, detail: "Map MCP tools into the registry, add allowlists, timeouts and trace spans; demo a real multi-server run." },
+      { id: "t5", type: "cert", title: "MCP course and wire-level write-up", est: 180, detail: "Complete c03; capture one full JSON-RPC exchange and annotate each frame." }
     ],
-    deliverable: "A monorepo with contract, server, client and CI.",
-    gate: "A malformed payload produces a typed, logged, user-safe error — never an unhandled 500.",
+    deliverable: "A Python MCP server and client (stdio plus Streamable HTTP) wired into the harness, with an annotated JSON-RPC trace.",
+    gate: "You can hand-edit a JSON-RPC frame, predict the server response and explain every field; the harness calls the MCP tool with an enforced allowlist.",
     resources: [
-      { t: "Zod", u: "https://zod.dev/" },
-      { t: "Vite", u: "https://vite.dev/guide/" },
-      { t: "Bun", u: "https://bun.sh/docs" }
+      { t: "Anthropic Academy — Introduction to MCP", u: "https://anthropic.skilljar.com/" },
+      { t: "MCP — Introduction", u: "https://modelcontextprotocol.io/introduction" },
+      { t: "MCP — Python SDK", u: "https://github.com/modelcontextprotocol/python-sdk" },
+      { t: "JSON-RPC 2.0 specification", u: "https://www.jsonrpc.org/specification" }
     ]
   },
+
   {
-    id: "m10", week: 10, phase: "p1",
-    title: "Polyglot Judgment",
-    focus: "Build the same service twice and let the differences teach you.",
-    why: "Judgment comes from contrast. You will feel where each language's types and ecosystem help, and where they lie.",
+    id: "m06", week: 6, phase: "p0",
+    title: "Arc 1 Build Week: Ship Your Agent Harness",
+    focus: "Harden your custom Python agent harness and MCP toolkit with tests, CI, uv tool install, failure drills, a one-page architecture doc and a real side-project use.",
+    why: "A demo that runs on your laptop is not a harness. Shipping forces the seams, errors and docs that make it usable by someone else.",
     outcomes: [
-      "Ship the same API in Python and TypeScript",
-      "Enforce one contract with one test suite",
-      "Measure performance with a defensible method",
-      "Defend a language choice with evidence"
+      "Install the harness on a clean machine with uv tool install",
+      "Pass deterministic tests and failure drills in CI",
+      "Explain the architecture and one tradeoff in a one-page doc",
+      "Apply the harness to a side project or starter spec and measure the result"
     ],
-    skills: ["python", "typescript", "systems", "judgment"],
+    skills: ["agents", "production", "python"],
+    cert: "c09",
+    sideProjectBridge: "Make your side project the first real consumer of the installed harness and record the before/after time, steps and failures.",
     tasks: [
-      { id: "t1", type: "build", title: "Implement the same URL shortener twice", est: 240, detail: "FastAPI and Hono or Express. Same endpoints, same error model." },
-      { id: "t2", type: "build", title: "One contract, one black-box suite", est: 150, detail: "OpenAPI diff in CI and the same tests running against both servers." },
-      { id: "t3", type: "drill", title: "Load test both", est: 120, detail: "p50, p95, RPS, memory. Write the methodology, not just the chart." },
-      { id: "t4", type: "build", title: "Containerize both", est: 90, detail: "docker compose, identical health checks, non-root users, small images." },
-      { id: "t5", type: "write", title: "A 1,000-word comparison", est: 120, detail: "Types, ergonomics, async, tooling, hiring. Where would you pick each, and why." }
+      { id: "t1", type: "build", title: "Harden tests and run failure drills", est: 300, detail: "Unit tests for registry and loop, integration tests with a fake LLM, and drills for timeout, bad args, tool crash and budget exhaustion." },
+      { id: "t2", type: "build", title: "CI, packaging and uv tool install", est: 240, detail: "pyproject.toml, entry point, lockfile, GitHub Actions matrix, build and install from a clean container." },
+      { id: "t3", type: "build", title: "Permissions, secrets and structured logs", est: 240, detail: "Allowlist tools, redact secrets, add request ids, cost and latency fields; document the threat model." },
+      { id: "t4", type: "build", title: "Ship one real side-project feature", est: 240, detail: "Use the installed harness for a real task; record baseline versus harness time, steps and failures." },
+      { id: "t5", type: "write", title: "Architecture doc, demo and optional c09", est: 240, detail: "One-page architecture with dataflow, tradeoff and failure modes; a 3-minute demo; optionally complete c09." }
     ],
-    deliverable: "A polyglot repo plus a comparison essay.",
-    gate: "You can defend a language choice for a real project with evidence, not vibes.",
+    deliverable: "Jarvis Core v1: an installable harness plus MCP toolkit, CI, failure drills, architecture doc, demo and one real use.",
+    gate: "A clean container installs the tool, runs the eval suite and completes a five-step task; traces prove budgets, permissions and errors are handled.",
     resources: [
-      { t: "FastAPI", u: "https://fastapi.tiangolo.com/tutorial/" },
-      { t: "Hono", u: "https://hono.dev/docs/" },
-      { t: "Docker", u: "https://docs.docker.com/get-started/" }
+      { t: "freeCodeCamp — Scientific Computing with Python", u: "https://www.freecodecamp.org/learn/scientific-computing-with-python/" },
+      { t: "Python Packaging User Guide", u: "https://packaging.python.org/en/latest/" },
+      { t: "GitHub Actions documentation", u: "https://docs.github.com/en/actions" },
+      { t: "uv — Tools", u: "https://docs.astral.sh/uv/guides/tools/" }
     ]
   }
 );
