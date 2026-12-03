@@ -44,7 +44,7 @@
   --text: #151922;
   --text-soft: #2e3440;
   --muted: #525a69;
-  --faint: #757e8f;
+  --faint: #5f6878;
   --line: #dcdfe6;
   --line-strong: #c5cad4;
   --accent: #b45309;
@@ -81,7 +81,7 @@ body {
   color: var(--text);
   font-family: "Inter", "Plus Jakarta Sans", "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.65;
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -93,6 +93,15 @@ button { color: inherit; }
 a { color: inherit; }
 img, svg { display: block; }
 h1, h2, h3, h4, p { margin-top: 0; }
+code {
+  padding: 0.08em 0.34em;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
 [hidden] { display: none !important; }
 ::selection { background: var(--accent-soft); color: var(--text); }
 
@@ -506,7 +515,7 @@ kbd {
   max-width: 66ch;
   margin: 0;
   font-size: 16px;
-  line-height: 1.66;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -580,7 +589,7 @@ kbd {
   margin: 0 0 20px;
   color: var(--text-soft);
   font-size: 16px;
-  line-height: 1.74;
+  line-height: 1.65;
 }
 .mental-model p:last-child { margin-bottom: 0; }
 
@@ -1570,8 +1579,8 @@ kbd {
   .page-head h1,
   .week-head h1 { font-size: 27px; margin-bottom: 13px; }
   .week-focus,
-  .page-lede { font-size: 15.5px; line-height: 1.62; }
-  .mental-model p { font-size: 15.5px; line-height: 1.7; }
+  .page-lede { font-size: 15.5px; line-height: 1.65; }
+  .mental-model p { font-size: 15.5px; line-height: 1.65; }
   .course-section { margin-top: 38px; }
   .course-section + .course-section { padding-top: 36px; }
   .section-head { flex-wrap: wrap; gap: 8px 10px; }
@@ -1638,7 +1647,8 @@ kbd {
 
 .project-milestones {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style: none;
   display: grid;
   gap: 8px;
   font-size: 14.5px;

@@ -18,6 +18,20 @@
   const TASK_STEPS = window.TASK_STEPS || {};
   const PROJECT_EXTRAS_KEY = "aiswe-os-project-extras-v1";
 
+  // Apply the saved theme before the async store boot so the page does not
+  // paint the default theme first. The store still has the final say.
+  (function restoreThemeEarly() {
+    try {
+      const raw = localStorage.getItem("aiswe-os-v1");
+      const saved = raw ? JSON.parse(raw) : null;
+      if (saved && (saved.theme === "light" || saved.theme === "dark")) {
+        applyTheme(saved.theme);
+      }
+    } catch (err) {
+      /* applyTheme runs again after Store.init. */
+    }
+  })();
+
   const root = document.getElementById("view");
   const courseRail = document.getElementById("courseRail");
   const modalRoot = document.getElementById("modalRoot");
@@ -179,7 +193,7 @@
     document.documentElement.setAttribute("data-theme", next);
     document.documentElement.style.colorScheme = next;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "light" ? "#fbfbfd" : "#0d0f13");
+    if (meta) meta.setAttribute("content", next === "light" ? "#f4f5f7" : "#0c0e12");
     const toggle = document.getElementById("themeToggle");
     if (toggle) {
       toggle.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
@@ -608,7 +622,7 @@
         '<section class="course-section" aria-labelledby="learn-title">' +
           '<div class="section-head"><span class="section-num">01</span><h2 id="learn-title">Learn first</h2></div>' +
           '<div class="mental-model">' +
-            (mental.length ? mental.map((p) => "<p>" + esc(p) + "</p>").join("") : "<p>" + esc(m.why) + "</p>") +
+            (mental.length ? mental.map((p) => "<p>" + rich(p) + "</p>").join("") : "<p>" + rich(m.why) + "</p>") +
           "</div>" +
           '<div class="sub-block">' +
             '<h3 class="subhead">Study path</h3>' +
@@ -616,13 +630,13 @@
               studyPath.map((item) => (
                 '<li><a class="study-link" href="' + esc(item.u || item.url || "#") + '" target="_blank" rel="noopener">' +
                   '<span class="study-link-top"><span class="study-title">' + esc(item.t || item.title || "Study") + '</span><span class="study-arrow" aria-hidden="true">↗</span></span>' +
-                  (item.why ? '<span class="study-why">' + esc(item.why) + "</span>" : "") +
+                  (item.why ? '<span class="study-why">' + rich(item.why) + "</span>" : "") +
                 "</a></li>"
               )).join("") +
             "</ol>" +
           "</div>" +
           (lesson.soloRep
-            ? '<div class="solo-rep"><div class="solo-rep-head"><span class="callout-label">Solo Python rep</span><span class="solo-time">15–30 min · by hand</span></div><p>' + rich(lesson.soloRep) + "</p></div>"
+            ? '<div class="solo-rep"><div class="solo-rep-head"><span class="callout-label">Solo Python Rep</span><span class="solo-time">15–30 min · by hand</span></div><p>' + rich(lesson.soloRep) + "</p></div>"
             : "") +
         "</section>" +
 
@@ -635,11 +649,11 @@
         '<section class="course-section" aria-labelledby="gate-title">' +
           '<div class="section-head"><span class="section-num">03</span><h2 id="gate-title">Side-project bridge &amp; week gate</h2></div>' +
           (m.sideProjectBridge
-            ? '<div class="bridge-card"><span class="callout-label">Side-project bridge</span><p>' + esc(m.sideProjectBridge) + "</p></div>"
+            ? '<div class="bridge-card"><span class="callout-label">Side-project bridge</span><p>' + rich(m.sideProjectBridge) + "</p></div>"
             : "") +
           '<div class="gate-card">' +
-            '<div class="gate-row"><span class="gate-label">Deliverable</span><p>' + esc(m.deliverable) + "</p></div>" +
-            '<div class="gate-row"><span class="gate-label">Gate criteria</span><p>' + esc(m.gate) + "</p></div>" +
+            '<div class="gate-row"><span class="gate-label">Deliverable</span><p>' + rich(m.deliverable) + "</p></div>" +
+            '<div class="gate-row"><span class="gate-label">Gate criteria</span><p>' + rich(m.gate) + "</p></div>" +
             '<label class="check-line gate-check"><input type="checkbox" data-gate-passed="' + esc(m.id) + '"' + (gate.passed ? " checked" : "") + '><span class="check-box" aria-hidden="true"></span><span>Gate passed</span><span class="gate-status" data-gate-status="' + esc(m.id) + '">' + (gate.passed ? "Marked passed" : "Not yet") + "</span></label>" +
             '<label class="field-label" for="gate-note-' + esc(m.id) + '">Reflection note</label>' +
             '<textarea id="gate-note-' + esc(m.id) + '" class="text-area" data-gate-note="' + esc(m.id) + '" rows="3" placeholder="What did you prove this week? What is still shaky?">' + esc(gate.note || "") + "</textarea>" +
@@ -663,7 +677,7 @@
           "</div>" +
           '<label class="check-line cert-earned"><input type="checkbox" data-cert-earned="' + esc(cert.id) + '"' + (earned ? " checked" : "") + '><span class="check-box" aria-hidden="true"></span><span>Earned</span></label>' +
         "</div>" +
-        '<p class="cert-note">' + esc(cert.note) + "</p>" +
+        '<p class="cert-note">' + rich(cert.note) + "</p>" +
         '<div class="cert-foot">' +
           '<div class="cert-actions">' +
             '<a class="text-link" href="#/course?w=' + cert.week + '" data-week="' + cert.week + '">Week ' + pad2(cert.week) + " →</a>" +
@@ -1001,7 +1015,7 @@
     ui.returnFocus = document.activeElement;
     modalRoot.innerHTML = html;
     document.body.classList.add("modal-open");
-    const close = modalRoot.querySelector('[data-action="modal-close"]');
+    const close = modalRoot.querySelector('button[data-action="modal-close"]');
     if (close) {
       try { close.focus(); } catch (err) { /* ignore */ }
     }
